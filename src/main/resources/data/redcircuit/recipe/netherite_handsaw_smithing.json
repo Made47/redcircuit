@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "redcircuit:diamond_handsaw",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "redcircuit:netherite_handsaw",
+    "count": 1
+  }
+}

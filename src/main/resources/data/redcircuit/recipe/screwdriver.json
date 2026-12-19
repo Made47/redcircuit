@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " I",
+    "S "
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "redcircuit:screwdriver",
+    "count": 1
+  }
+}

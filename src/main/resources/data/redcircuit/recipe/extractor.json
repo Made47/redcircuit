@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PPP",
+    "CTC",
+    "CWC"
+  ],
+  "key": {
+    "P": "#minecraft:planks",
+    "C": "#c:cobblestones/normal",
+    "T": "minecraft:piston",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:extractor",
+    "count": 1
+  }
+}

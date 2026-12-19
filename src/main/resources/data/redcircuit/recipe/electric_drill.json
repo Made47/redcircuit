@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "PPP",
+    "IMI",
+    "IBI"
+  ],
+  "key": {
+    "P": "minecraft:diamond_pickaxe",
+    "I": "#c:ingots/iron",
+    "M": "redcircuit:power_circuit",
+    "B": "redcircuit:battery"
+  },
+  "result": {
+    "id": "redcircuit:electric_drill",
+    "count": 1
+  }
+}
