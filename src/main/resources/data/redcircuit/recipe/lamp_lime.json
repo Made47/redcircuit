@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GSG",
+    "GDG",
+    "GRG"
+  ],
+  "key": {
+    "G": "#c:glass_panes",
+    "S": "minecraft:glowstone_dust",
+    "D": "#c:dyes/lime",
+    "R": "#c:dusts/redstone"
+  },
+  "result": {
+    "id": "redcircuit:lamp_lime",
+    "count": 1
+  }
+}

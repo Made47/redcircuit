@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "#c:cobblestones/normal",
+  "result": {
+    "id": "minecraft:gravel",
+    "count": 1
+  },
+  "time": 100
+}

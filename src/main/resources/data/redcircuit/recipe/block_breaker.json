@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SPS",
+    "SKS",
+    "SWS"
+  ],
+  "key": {
+    "S": "#c:cobblestones/normal",
+    "P": "minecraft:piston",
+    "K": "minecraft:iron_pickaxe",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:block_breaker",
+    "count": 1
+  }
+}

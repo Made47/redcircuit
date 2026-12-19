@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ICI",
+    "IHI",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "C": "#c:chests/wooden",
+    "H": "minecraft:hopper",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:relay",
+    "count": 1
+  }
+}

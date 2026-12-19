@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "III"
+  ],
+  "key": {
+    "I": "#c:ingots/power_alloy"
+  },
+  "result": {
+    "id": "redcircuit:power_alloy_wire",
+    "count": 12
+  }
+}

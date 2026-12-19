@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:wireless_transmitter",
+    "minecraft:stone_button",
+    "#c:ingots/iron"
+  ],
+  "result": {
+    "id": "redcircuit:wireless_remote",
+    "count": 1
+  }
+}

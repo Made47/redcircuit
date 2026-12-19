@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "minecraft:pink_wool",
+    "redcircuit:signal_alloy_wire",
+    "redcircuit:signal_alloy_wire",
+    "redcircuit:signal_alloy_wire",
+    "redcircuit:signal_alloy_wire"
+  ],
+  "result": {
+    "id": "redcircuit:insulated_wire_pink",
+    "count": 4
+  }
+}

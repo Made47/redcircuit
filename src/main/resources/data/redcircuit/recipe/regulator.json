@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IFI",
+    "TCT",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "F": "redcircuit:filter",
+    "T": "redcircuit:extractor",
+    "C": "minecraft:comparator",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:regulator",
+    "count": 1
+  }
+}
