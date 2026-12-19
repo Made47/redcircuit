@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#forge:storage_blocks/azurite",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:storage_blocks/tin",
+      "required": false
+    }
+  ]
+}

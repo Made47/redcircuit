@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "#forge:gears/brass",
+      "required": false
+    },
+    {
+      "id": "#forge:gears/copper",
+      "required": false
+    },
+    {
+      "id": "#forge:gears/diamond",
+      "required": false
+    },
+    {
+      "id": "#forge:gears/gold",
+      "required": false
+    },
+    {
+      "id": "#forge:gears/iron",
+      "required": false
+    },
+    {
+      "id": "#forge:gears/netherite",
+      "required": false
+    },
+    {
+      "id": "#forge:gears/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:gears/stone",
+      "required": false
+    }
+  ]
+}

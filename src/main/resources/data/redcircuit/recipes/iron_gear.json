@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " M ",
+    "MGM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "tag": "forge:ingots/iron"
+    },
+    "G": {
+      "tag": "forge:gears/stone"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:iron_gear"
+  }
+}

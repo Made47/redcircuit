@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ISI",
+    "TPT",
+    "IWI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "S": {
+      "tag": "forge:ingots/signal_alloy"
+    },
+    "T": {
+      "item": "minecraft:redstone_torch"
+    },
+    "P": {
+      "item": "redcircuit:circuit_plate"
+    },
+    "W": {
+      "item": "redcircuit:signal_alloy_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:signal_circuit"
+  }
+}

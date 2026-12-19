@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/iron"
+    },
+    {
+      "item": "redcircuit:wire_cutters"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "redcircuit:fine_iron_wire"
+  }
+}

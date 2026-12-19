@@ -1,0 +1,17 @@
+{
+  "type": "redcircuit:alloying",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/silver"
+    },
+    {
+      "tag": "forge:dusts/azurite",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "redcircuit:power_alloy_ingot",
+    "count": 1
+  },
+  "cooktime": 200
+}

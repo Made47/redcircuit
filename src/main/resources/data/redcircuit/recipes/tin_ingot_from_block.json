@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "redcircuit:tin_block"
+    }
+  ],
+  "result": {
+    "count": 9,
+    "item": "redcircuit:tin_ingot"
+  }
+}

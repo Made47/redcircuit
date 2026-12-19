@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#forge:nuggets/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:nuggets/tin",
+      "required": false
+    }
+  ]
+}
