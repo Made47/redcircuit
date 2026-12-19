@@ -1,0 +1,103 @@
+name: Build all versions
+
+# Buduje każdą gałąź z wersją moda i zbiera wszystkie pliki .jar w jednym miejscu.
+# Uruchamianie: ręcznie (Actions -> Build all versions -> Run workflow), przy push do main
+# albo po wypchnięciu tagu v* (wtedy dodatkowo powstaje wydanie z wszystkimi .jar).
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.branch }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Forge
+          - { branch: forge-1.7.10,     java: '25' }   # gtnhgradle wymaga Gradle na Java 25
+          # NeoForge
+          - { branch: neoforge-1.21.1,  java: '21' }
+          - { branch: neoforge-26.1.2,  java: '25' }
+          - { branch: neoforge-26.4,    java: '25' }
+          - { branch: neoforge-26.4.1,  java: '25' }
+          # Fabric
+          - { branch: fabric-1.21.1,    java: '21' }
+          - { branch: fabric-26.1.2,    java: '25' }
+          - { branch: fabric-26.4,      java: '25' }
+          - { branch: fabric-26.4.1,    java: '25' }
+    steps:
+      - name: Checkout ${{ matrix.branch }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.branch }}
+
+      # Kilka JDK naraz: toolchainy Gradle (np. Java 8 dla 1.7.10) znajdą je same.
+      # Ostatnia wersja na liście jest domyślna i uruchamia Gradle.
+      - name: Setup JDK
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+            21
+            ${{ matrix.java }}
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build
+        run: |
+          chmod +x gradlew
+          ./gradlew build --stacktrace
+
+      - name: Collect jar
+        run: |
+          mkdir -p out
+          for f in build/libs/*.jar; do
+            case "$f" in *-sources.jar|*-dev.jar|*-api.jar|*-javadoc.jar) continue;; esac
+            cp "$f" "out/redcircuit-${{ matrix.branch }}.jar"
+          done
+          ls -la out
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: redcircuit-${{ matrix.branch }}
+          path: out/*.jar
+          if-no-files-found: error
+
+  collect:
+    name: Collect all jars
+    needs: build
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: jars
+          pattern: redcircuit-*
+          merge-multiple: true
+
+      - name: List
+        run: ls -la jars
+
+      - name: Upload bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: redcircuit-all-versions
+          path: jars/*.jar
+
+      - name: Release (tag v*)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh release create "${GITHUB_REF_NAME}" jars/*.jar --repo "${GITHUB_REPOSITORY}" --title "RedCircuit ${GITHUB_REF_NAME}" --generate-notes
