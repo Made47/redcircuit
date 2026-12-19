@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": "redcircuit:tin_dust",
+  "result": {
+    "id": "redcircuit:tin_ingot"
+  },
+  "experience": 0.3,
+  "cookingtime": 200
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:encased_insulated_wire_brown"
+  ],
+  "result": {
+    "id": "redcircuit:insulated_wire_brown",
+    "count": 1
+  }
+}

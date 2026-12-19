@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CTC",
+    "TWT",
+    "CTC"
+  ],
+  "key": {
+    "C": "#c:ingots/copper",
+    "T": "#c:ingots/tin",
+    "W": "redcircuit:power_alloy_wire"
+  },
+  "result": {
+    "id": "redcircuit:thermopile",
+    "count": 1
+  }
+}

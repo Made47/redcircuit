@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IPI",
+    "GOG",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "P": "minecraft:stone_pressure_plate",
+    "G": "#c:glass_blocks",
+    "O": "minecraft:observer",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:item_detector",
+    "count": 1
+  }
+}

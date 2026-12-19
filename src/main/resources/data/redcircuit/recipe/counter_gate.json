@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:circuit_plate",
+    "minecraft:comparator",
+    "minecraft:redstone_torch",
+    "redcircuit:signal_alloy_wire"
+  ],
+  "result": {
+    "id": "redcircuit:counter_gate",
+    "count": 1
+  }
+}
