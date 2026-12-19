@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "#forge:ingots/brass",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/power_alloy",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/signal_alloy",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/steel",
+      "required": false
+    },
+    {
+      "id": "#forge:ingots/tin",
+      "required": false
+    }
+  ]
+}

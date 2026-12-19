@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "#forge:dusts/azurite",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/copper",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/gold",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/iron",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/tin",
+      "required": false
+    },
+    {
+      "id": "#forge:dusts/wood",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SIS",
+    "III",
+    "SIS"
+  ],
+  "key": {
+    "S": {
+      "tag": "forge:strings"
+    },
+    "I": {
+      "tag": "redcircuit:insulated_wires"
+    }
+  },
+  "result": {
+    "count": 2,
+    "item": "redcircuit:bundled_cable"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IBI",
+    "BCB",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "B": {
+      "tag": "forge:ingots/brass"
+    },
+    "C": {
+      "item": "redcircuit:power_circuit"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:power_machine_casing"
+  }
+}

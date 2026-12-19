@@ -1,0 +1,126 @@
+package pl.geesio.redcircuit.fluid;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
+import pl.geesio.redcircuit.platform.ItemInteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.TooltipFlag;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.EntityBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import net.minecraftforge.fluids.FluidStack;
+import net.minecraftforge.fluids.FluidUtil;
+import pl.geesio.redcircuit.platform.component.SimpleFluidContent;
+import org.jetbrains.annotations.Nullable;
+import pl.geesio.redcircuit.registry.ModBlockEntities;
+import pl.geesio.redcircuit.registry.ModDataComponents;
+import pl.geesio.redcircuit.util.TickerUtil;
+
+import java.util.List;
+
+/**
+ * Zbiornik na ciecz. PPM wiadrem (lub innym pojemnikiem) nalewa/zabiera ciecz, pustą ręką pokazuje zawartość.
+ * Rury i pompy łączą się z nim z każdej strony. Komparator odczytuje poziom, świecące ciecze (lawa) dają światło.
+ */
+public class FluidTankBlock extends Block implements EntityBlock {
+
+    public FluidTankBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new FluidTankBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> type) {
+        return level.isClientSide ? null : TickerUtil.create(type, ModBlockEntities.FLUID_TANK.get(), FluidTankBlockEntity::tick);
+    }
+
+        public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
+                                              InteractionHand hand, BlockHitResult hit) {
+        if (!FluidUtil.getFluidHandler(stack).isPresent()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+        if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
+            return ItemInteractionResult.sidedSuccess(level.isClientSide);
+        }
+        return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
+    }
+
+        public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
+            player.displayClientMessage(describe(be.getTank().getFluid()), true);
+        }
+        return InteractionResult.sidedSuccess(level.isClientSide);
+    }
+
+    private static Component describe(FluidStack fs) {
+        Component name = fs.isEmpty() ? Component.translatable("message.redcircuit.pump_empty") : fs.getDisplayName();
+        return Component.translatable("message.redcircuit.pipe", name, fs.getAmount(), FluidTankBlockEntity.CAPACITY);
+    }
+
+    @Override
+    public int getLightEmission(BlockState state, BlockGetter level, BlockPos pos) {
+        return level.getBlockEntity(pos) instanceof FluidTankBlockEntity be ? be.lightLevel() : 0;
+    }
+
+    @Override
+    public boolean hasAnalogOutputSignal(BlockState state) {
+        return true;
+    }
+
+    @Override
+    public int getAnalogOutputSignal(BlockState state, Level level, BlockPos pos) {
+        if (!(level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) || be.getTank().isEmpty()) return 0;
+        return 1 + Math.round(be.fill() * 14);
+    }
+
+    @Override
+    public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.BlockGetter context, List<Component> tooltip, TooltipFlag flag) {
+        SimpleFluidContent content = ModDataComponents.FLUID.getOrDefault(stack, SimpleFluidContent.EMPTY);
+        tooltip.add(describe(content.copy()).copy().withStyle(ChatFormatting.AQUA));
+    }
+
+    @Override
+    public boolean propagatesSkylightDown(BlockState state, BlockGetter level, BlockPos pos) {
+        return true;
+    }
+
+    @Override
+    public float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
+        return 1.0f;
+    }
+
+    @Override
+    public InteractionResult use(BlockState state, Level level, BlockPos pos, Player player, net.minecraft.world.InteractionHand hand, BlockHitResult hit) {
+        pl.geesio.redcircuit.platform.ItemInteractionResult r = useItemOn(player.getItemInHand(hand), state, level, pos, player, hand, hit);
+        if (r != pl.geesio.redcircuit.platform.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION) return r.result();
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return InteractionResult.PASS;
+        return useWithoutItem(state, level, pos, player, hit);
+    }
+
+    /** Zawartość zbiornika zapisana w przedmiocie (NBT "Fluid") trafia z powrotem do bloku. */
+    @Override
+    public void setPlacedBy(Level level, BlockPos pos, BlockState state, @org.jetbrains.annotations.Nullable net.minecraft.world.entity.LivingEntity placer, ItemStack stack) {
+        super.setPlacedBy(level, pos, state, placer, stack);
+        if (level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
+            SimpleFluidContent content = ModDataComponents.FLUID.getOrDefault(stack, SimpleFluidContent.EMPTY);
+            if (!content.isEmpty()) {
+                be.getTank().setFluid(content.copy());
+                be.setChanged();
+            }
+        }
+    }
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ITI",
+    "TCT",
+    "ITI"
+  ],
+  "key": {
+    "I": {
+      "tag": "forge:ingots/iron"
+    },
+    "T": {
+      "tag": "forge:ingots/tin"
+    },
+    "C": {
+      "item": "redcircuit:signal_circuit"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:signal_machine_casing"
+  }
+}

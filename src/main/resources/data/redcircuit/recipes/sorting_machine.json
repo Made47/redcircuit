@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "redcircuit:filter"
+    },
+    {
+      "tag": "forge:chests/wooden"
+    },
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "tag": "forge:ingots/signal_alloy"
+    },
+    {
+      "tag": "forge:ingots/signal_alloy"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "redcircuit:sorting_machine"
+  }
+}

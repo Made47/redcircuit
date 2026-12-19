@@ -1,0 +1,17 @@
+{
+  "type": "redcircuit:alloying",
+  "ingredients": [
+    {
+      "tag": "forge:ingots/copper"
+    },
+    {
+      "tag": "forge:dusts/redstone",
+      "count": 4
+    }
+  ],
+  "result": {
+    "id": "redcircuit:signal_alloy_ingot",
+    "count": 1
+  },
+  "cooktime": 200
+}

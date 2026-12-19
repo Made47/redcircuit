@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "redcircuit:extractor"
+    },
+    {
+      "item": "minecraft:hopper"
+    },
+    {
+      "tag": "forge:ingots/signal_alloy"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "redcircuit:filter"
+  }
+}

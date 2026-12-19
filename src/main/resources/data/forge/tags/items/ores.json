@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#forge:ores/azurite",
+      "required": false
+    },
+    {
+      "id": "#forge:ores/silver",
+      "required": false
+    },
+    {
+      "id": "#forge:ores/tin",
+      "required": false
+    }
+  ]
+}
