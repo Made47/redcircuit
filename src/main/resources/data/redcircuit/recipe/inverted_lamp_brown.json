@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:lamp_brown",
+    "minecraft:redstone_torch"
+  ],
+  "result": {
+    "id": "redcircuit:inverted_lamp_brown",
+    "count": 1
+  }
+}

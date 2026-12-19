@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "III",
+    "CFC",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "C": "redcircuit:copper_coil",
+    "F": "minecraft:furnace",
+    "W": "redcircuit:power_alloy_wire"
+  },
+  "result": {
+    "id": "redcircuit:solid_fuel_generator",
+    "count": 1
+  }
+}

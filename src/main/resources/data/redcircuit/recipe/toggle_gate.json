@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:circuit_plate",
+    "minecraft:lever",
+    "redcircuit:signal_alloy_wire"
+  ],
+  "result": {
+    "id": "redcircuit:toggle_gate",
+    "count": 1
+  }
+}
