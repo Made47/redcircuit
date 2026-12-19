@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "#c:ingots/gold",
+  "result": {
+    "id": "redcircuit:gold_dust",
+    "count": 1
+  },
+  "time": 100
+}

@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:circuit_plate",
+    "minecraft:clock",
+    "redcircuit:signal_alloy_wire",
+    "redcircuit:signal_alloy_wire"
+  ],
+  "result": {
+    "id": "redcircuit:sequencer_gate",
+    "count": 1
+  }
+}

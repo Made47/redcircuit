@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "S S",
+    " S ",
+    "R R"
+  ],
+  "key": {
+    "S": "#c:ingots/steel",
+    "R": "#c:dyes/red"
+  },
+  "result": {
+    "id": "redcircuit:wire_cutters",
+    "count": 1
+  }
+}

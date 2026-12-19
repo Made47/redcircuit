@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "minecraft:sandstone",
+  "result": {
+    "id": "minecraft:sand",
+    "count": 4
+  },
+  "time": 100
+}
