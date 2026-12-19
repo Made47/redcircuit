@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:circuit_plate",
+    "redcircuit:signal_alloy_wire",
+    "redcircuit:signal_alloy_wire",
+    "minecraft:redstone_torch"
+  ],
+  "result": {
+    "id": "redcircuit:nor_gate",
+    "count": 1
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "#c:ores/tin",
+  "result": {
+    "id": "redcircuit:tin_dust",
+    "count": 2
+  },
+  "time": 200,
+  "bonus": {
+    "id": "redcircuit:tin_dust",
+    "count": 1
+  },
+  "bonus_chance": 0.1
+}

@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " M ",
+    "MGM",
+    " M "
+  ],
+  "key": {
+    "M": "#c:gems/diamond",
+    "G": "#c:gears/stone"
+  },
+  "result": {
+    "id": "redcircuit:diamond_gear",
+    "count": 1
+  }
+}

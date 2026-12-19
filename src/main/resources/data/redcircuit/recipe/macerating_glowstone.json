@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "minecraft:glowstone",
+  "result": {
+    "id": "minecraft:glowstone_dust",
+    "count": 4
+  },
+  "time": 100
+}

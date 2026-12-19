@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IBI",
+    "BRB",
+    "IBI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "B": "#c:ingots/power_alloy",
+    "R": "#c:storage_blocks/redstone"
+  },
+  "result": {
+    "id": "redcircuit:battery_box",
+    "count": 1
+  }
+}
