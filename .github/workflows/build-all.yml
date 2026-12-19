@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
     inputs:
       release_version:
-        description: 'Wersja wydania, np. 0.1.0 (puste = tylko build, bez wydania)'
+        description: 'Wersja wydania, np. 0.1.0 - istniejące wydanie zostanie uzupełnione (puste = tylko build)'
         required: false
         default: ''
   push:
@@ -126,4 +126,10 @@ jobs:
             echo
             echo "Mod stworzony przy pomocy sztucznej inteligencji."
           } > notes.md
-          gh release create "$TAG" jars/*.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RedCircuit ${TAG#v}" --notes-file notes.md
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            # Wydanie już istnieje: podmień/dodaj pliki .jar i odśwież opis
+            gh release upload "$TAG" jars/*.jar --repo "$GITHUB_REPOSITORY" --clobber
+            gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --notes-file notes.md
+          else
+            gh release create "$TAG" jars/*.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RedCircuit ${TAG#v}" --notes-file notes.md
+          fi
