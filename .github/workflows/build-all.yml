@@ -38,6 +38,7 @@ jobs:
           - { branch: neoforge-26.4,    java: '25' }
           - { branch: neoforge-26.4.1,  java: '25' }
           # Fabric
+          - { branch: fabric-1.20.1,    java: '25' }
           - { branch: fabric-1.21.1,    java: '21' }
           - { branch: fabric-26.1.2,    java: '25' }
           - { branch: fabric-26.2,      java: '25' }
