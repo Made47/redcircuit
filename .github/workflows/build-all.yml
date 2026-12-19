@@ -6,6 +6,11 @@ name: Build all versions
 
 on:
   workflow_dispatch:
+    inputs:
+      release_version:
+        description: 'Wersja wydania, np. 0.1.0 (puste = tylko build, bez wydania)'
+        required: false
+        default: ''
   push:
     branches: [main]
     tags: ['v*']
@@ -96,8 +101,22 @@ jobs:
           name: redcircuit-all-versions
           path: jars/*.jar
 
-      - name: Release (tag v*)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.release_version != ''
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh release create "${GITHUB_REF_NAME}" jars/*.jar --repo "${GITHUB_REPOSITORY}" --title "RedCircuit ${GITHUB_REF_NAME}" --generate-notes
+          TAG: ${{ inputs.release_version != '' && format('v{0}', inputs.release_version) || github.ref_name }}
+        run: |
+          {
+            echo "RedCircuit ${TAG#v} - pliki dla wszystkich wspieranych wersji."
+            echo
+            echo "| Plik | Loader | Minecraft |"
+            echo "|---|---|---|"
+            for f in jars/*.jar; do
+              n=$(basename "$f" .jar); n=${n#redcircuit-}
+              echo "| $(basename "$f") | ${n%%-*} | ${n#*-} |"
+            done
+            echo
+            echo "Mod stworzony przy pomocy sztucznej inteligencji."
+          } > notes.md
+          gh release create "$TAG" jars/*.jar --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "RedCircuit ${TAG#v}" --notes-file notes.md
