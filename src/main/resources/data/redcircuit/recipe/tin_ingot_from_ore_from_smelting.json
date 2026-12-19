@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": [
+    "redcircuit:tin_ore",
+    "redcircuit:deepslate_tin_ore"
+  ],
+  "result": {
+    "id": "redcircuit:tin_ingot"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

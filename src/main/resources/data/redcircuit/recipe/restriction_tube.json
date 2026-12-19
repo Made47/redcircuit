@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:tube",
+    "#c:ingots/iron"
+  ],
+  "result": {
+    "id": "redcircuit:restriction_tube",
+    "count": 1
+  }
+}

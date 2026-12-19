@@ -1,0 +1,13 @@
+{
+  "type": "redcircuit:sawing",
+  "ingredient": "#minecraft:planks",
+  "result": {
+    "id": "minecraft:stick",
+    "count": 3
+  },
+  "time": 60,
+  "bonus": {
+    "id": "redcircuit:sawdust"
+  },
+  "bonus_chance": 0.25
+}

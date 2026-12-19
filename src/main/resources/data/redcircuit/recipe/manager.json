@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IRI",
+    "CHC",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "R": "redcircuit:requester",
+    "C": "minecraft:comparator",
+    "H": "#c:chests/wooden",
+    "W": "redcircuit:power_alloy_wire"
+  },
+  "result": {
+    "id": "redcircuit:manager",
+    "count": 1
+  }
+}

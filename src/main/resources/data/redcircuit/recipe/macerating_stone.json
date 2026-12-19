@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "minecraft:stone",
+  "result": {
+    "id": "minecraft:cobblestone",
+    "count": 1
+  },
+  "time": 100
+}

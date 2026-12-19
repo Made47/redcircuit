@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "#c:ingots/copper",
+    "redcircuit:wire_cutters"
+  ],
+  "result": {
+    "id": "redcircuit:fine_copper_wire",
+    "count": 1
+  }
+}

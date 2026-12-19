@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IDI",
+    "IHI",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "D": "minecraft:dropper",
+    "H": "minecraft:hopper",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:ejector",
+    "count": 1
+  }
+}

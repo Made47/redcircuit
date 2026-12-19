@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "#c:ingots/tin",
+  "result": {
+    "id": "redcircuit:tin_dust",
+    "count": 1
+  },
+  "time": 100
+}
