@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SSS",
+    "PTP",
+    "PCP"
+  ],
+  "key": {
+    "S": "minecraft:smooth_stone",
+    "P": "#minecraft:planks",
+    "T": "minecraft:crafting_table",
+    "C": "#c:chests/wooden"
+  },
+  "result": {
+    "id": "redcircuit:blueprint_table",
+    "count": 1
+  }
+}

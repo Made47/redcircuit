@@ -1,0 +1,17 @@
+{
+  "type": "redcircuit:alloying",
+  "ingredients": [
+    {
+      "ingredient": "#c:ingots/copper",
+      "count": 3
+    },
+    {
+      "ingredient": "#c:ingots/tin"
+    }
+  ],
+  "result": {
+    "id": "redcircuit:brass_ingot",
+    "count": 4
+  },
+  "cooktime": 200
+}

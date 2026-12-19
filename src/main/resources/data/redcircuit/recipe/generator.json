@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IGI",
+    "GMG",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "G": "#c:gears/iron",
+    "M": "redcircuit:power_machine_casing",
+    "W": "redcircuit:power_alloy_wire"
+  },
+  "result": {
+    "id": "redcircuit:generator",
+    "count": 1
+  }
+}

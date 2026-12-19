@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:circuit_plate",
+    "#c:gems/quartz"
+  ],
+  "result": {
+    "id": "redcircuit:randomizer_gate",
+    "count": 1
+  }
+}

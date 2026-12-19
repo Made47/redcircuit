@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "ITI",
+    "WMW",
+    "ITI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "T": "redcircuit:tube",
+    "W": "redcircuit:power_alloy_wire",
+    "M": "redcircuit:power_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:accelerator",
+    "count": 1
+  }
+}

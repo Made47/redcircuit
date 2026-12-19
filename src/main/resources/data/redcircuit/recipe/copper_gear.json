@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " M ",
+    "MGM",
+    " M "
+  ],
+  "key": {
+    "M": "#c:ingots/copper",
+    "G": "#c:gears/stone"
+  },
+  "result": {
+    "id": "redcircuit:copper_gear",
+    "count": 1
+  }
+}

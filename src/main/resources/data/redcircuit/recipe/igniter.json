@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "NNN",
+    "IFI",
+    "IWI"
+  ],
+  "key": {
+    "N": "#c:netherracks",
+    "I": "#c:ingots/iron",
+    "F": "minecraft:flint_and_steel",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:igniter",
+    "count": 1
+  }
+}

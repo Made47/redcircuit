@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "SPS",
+    "SHS",
+    "SWS"
+  ],
+  "key": {
+    "S": "#c:cobblestones/normal",
+    "P": "minecraft:piston",
+    "H": "#c:chests/wooden",
+    "W": "redcircuit:signal_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:deployer",
+    "count": 1
+  }
+}

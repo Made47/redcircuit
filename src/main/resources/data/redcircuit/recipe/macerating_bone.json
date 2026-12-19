@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "minecraft:bone",
+  "result": {
+    "id": "minecraft:bone_meal",
+    "count": 6
+  },
+  "time": 100
+}

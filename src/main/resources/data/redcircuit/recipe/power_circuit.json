@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IBI",
+    "CGC",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "B": "#c:ingots/power_alloy",
+    "C": "redcircuit:copper_coil",
+    "G": "#c:gears/iron",
+    "W": "redcircuit:power_alloy_wire"
+  },
+  "result": {
+    "id": "redcircuit:power_circuit",
+    "count": 1
+  }
+}

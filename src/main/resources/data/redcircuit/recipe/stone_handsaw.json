@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MMS"
+  ],
+  "key": {
+    "M": "#minecraft:stone_tool_materials",
+    "S": "#c:rods/wooden"
+  },
+  "result": {
+    "id": "redcircuit:stone_handsaw",
+    "count": 1
+  }
+}

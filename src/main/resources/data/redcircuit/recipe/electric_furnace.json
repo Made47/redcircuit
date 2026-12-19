@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BBB",
+    "BFB",
+    "IMI"
+  ],
+  "key": {
+    "B": "#c:ingots/power_alloy",
+    "F": "minecraft:furnace",
+    "I": "#c:ingots/iron",
+    "M": "redcircuit:power_machine_casing"
+  },
+  "result": {
+    "id": "redcircuit:electric_furnace",
+    "count": 1
+  }
+}

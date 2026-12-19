@@ -1,0 +1,9 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "#minecraft:wool",
+  "result": {
+    "id": "minecraft:string",
+    "count": 4
+  },
+  "time": 100
+}
