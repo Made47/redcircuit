@@ -28,14 +28,20 @@ jobs:
         include:
           # Forge
           - { branch: forge-1.7.10,     java: '25' }   # gtnhgradle wymaga Gradle na Java 25
+          - { branch: forge-1.20.1,     java: '21' }
           # NeoForge
+          - { branch: neoforge-1.20.1,  java: '21' }
           - { branch: neoforge-1.21.1,  java: '21' }
           - { branch: neoforge-26.1.2,  java: '25' }
+          - { branch: neoforge-26.2,    java: '25' }
+          - { branch: neoforge-26.3,    java: '25' }
           - { branch: neoforge-26.4,    java: '25' }
           - { branch: neoforge-26.4.1,  java: '25' }
           # Fabric
           - { branch: fabric-1.21.1,    java: '21' }
           - { branch: fabric-26.1.2,    java: '25' }
+          - { branch: fabric-26.2,      java: '25' }
+          - { branch: fabric-26.3,      java: '25' }
           - { branch: fabric-26.4,      java: '25' }
           - { branch: fabric-26.4.1,    java: '25' }
     steps:
