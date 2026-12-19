@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "minecraft:netherite_upgrade_smithing_template",
+  "base": "redcircuit:diamond_gear",
+  "addition": "minecraft:netherite_ingot",
+  "result": {
+    "id": "redcircuit:netherite_gear",
+    "count": 1
+  }
+}

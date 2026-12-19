@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:circuit_plate",
+    "minecraft:clock"
+  ],
+  "result": {
+    "id": "redcircuit:timer_gate",
+    "count": 1
+  }
+}

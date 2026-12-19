@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:azurite_block"
+  ],
+  "result": {
+    "id": "redcircuit:azurite",
+    "count": 9
+  }
+}

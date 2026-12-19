@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "GGG",
+    "LBL",
+    "SSS"
+  ],
+  "key": {
+    "G": "#c:glass_blocks",
+    "L": "minecraft:lapis_lazuli",
+    "B": "#c:ingots/power_alloy",
+    "S": "minecraft:smooth_stone_slab"
+  },
+  "result": {
+    "id": "redcircuit:solar_panel",
+    "count": 1
+  }
+}
