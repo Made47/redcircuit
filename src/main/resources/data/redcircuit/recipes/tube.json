@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "CGC"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:copper_ingots"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "count": 8,
+    "item": "redcircuit:tube"
+  }
+}

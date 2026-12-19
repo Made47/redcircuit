@@ -1,0 +1,36 @@
+{
+  "values": [
+    {
+      "id": "#c:brass_gears",
+      "required": false
+    },
+    {
+      "id": "#c:copper_gears",
+      "required": false
+    },
+    {
+      "id": "#c:diamond_gears",
+      "required": false
+    },
+    {
+      "id": "#c:gold_gears",
+      "required": false
+    },
+    {
+      "id": "#c:iron_gears",
+      "required": false
+    },
+    {
+      "id": "#c:netherite_gears",
+      "required": false
+    },
+    {
+      "id": "#c:silver_gears",
+      "required": false
+    },
+    {
+      "id": "#c:stone_gears",
+      "required": false
+    }
+  ]
+}

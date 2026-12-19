@@ -1,0 +1,12 @@
+{
+  "values": [
+    {
+      "id": "#c:silver_nuggets",
+      "required": false
+    },
+    {
+      "id": "#c:tin_nuggets",
+      "required": false
+    }
+  ]
+}

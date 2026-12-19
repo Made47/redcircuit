@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "redcircuit:encased_bundled_cable"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "redcircuit:bundled_cable"
+  }
+}

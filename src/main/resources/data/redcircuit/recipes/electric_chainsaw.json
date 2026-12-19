@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "AAA",
+    "IMI",
+    "IBI"
+  ],
+  "key": {
+    "A": {
+      "item": "minecraft:diamond_axe"
+    },
+    "I": {
+      "tag": "c:iron_ingots"
+    },
+    "M": {
+      "item": "redcircuit:power_circuit"
+    },
+    "B": {
+      "item": "redcircuit:battery"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:electric_chainsaw"
+  }
+}

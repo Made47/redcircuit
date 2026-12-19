@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:azurite_ores",
+      "required": false
+    },
+    {
+      "id": "#c:silver_ores",
+      "required": false
+    },
+    {
+      "id": "#c:tin_ores",
+      "required": false
+    }
+  ]
+}

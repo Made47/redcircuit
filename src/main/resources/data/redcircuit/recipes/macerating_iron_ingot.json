@@ -1,0 +1,11 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": {
+    "tag": "c:iron_ingots"
+  },
+  "result": {
+    "id": "redcircuit:iron_dust",
+    "count": 1
+  },
+  "time": 100
+}

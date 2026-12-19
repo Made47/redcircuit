@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IPI",
+    "CMC",
+    "IBI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:iron_ingots"
+    },
+    "P": {
+      "item": "minecraft:piston"
+    },
+    "C": {
+      "item": "minecraft:chest"
+    },
+    "M": {
+      "item": "redcircuit:signal_machine_casing"
+    },
+    "B": {
+      "item": "redcircuit:bundled_cable"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:assembler"
+  }
+}

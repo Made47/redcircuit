@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    {
+      "item": "minecraft:comparator"
+    },
+    {
+      "item": "redcircuit:signal_alloy_wire"
+    },
+    {
+      "item": "redcircuit:power_alloy_wire"
+    },
+    {
+      "item": "minecraft:glass_pane"
+    },
+    {
+      "tag": "c:iron_ingots"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "item": "redcircuit:multimeter"
+  }
+}

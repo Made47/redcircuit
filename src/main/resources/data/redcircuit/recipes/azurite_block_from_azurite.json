@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "XXX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "tag": "c:azurite_dusts"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:azurite_block"
+  }
+}

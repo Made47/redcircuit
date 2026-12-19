@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " M ",
+    "MGM",
+    " M "
+  ],
+  "key": {
+    "M": {
+      "tag": "c:silver_ingots"
+    },
+    "G": {
+      "tag": "c:stone_gears"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:silver_gear"
+  }
+}

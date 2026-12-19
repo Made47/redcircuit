@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    " C ",
+    "TNT",
+    "TNT"
+  ],
+  "key": {
+    "C": {
+      "tag": "c:copper_ingots"
+    },
+    "T": {
+      "tag": "c:tin_ingots"
+    },
+    "N": {
+      "tag": "c:azurite_dusts"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:battery"
+  }
+}

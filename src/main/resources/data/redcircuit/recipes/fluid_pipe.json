@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "BGB"
+  ],
+  "key": {
+    "B": {
+      "tag": "c:brass_ingots"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "count": 8,
+    "item": "redcircuit:fluid_pipe"
+  }
+}

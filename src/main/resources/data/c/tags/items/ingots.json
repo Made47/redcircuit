@@ -1,0 +1,28 @@
+{
+  "values": [
+    {
+      "id": "#c:brass_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:power_alloy_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:signal_alloy_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:silver_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:steel_ingots",
+      "required": false
+    },
+    {
+      "id": "#c:tin_ingots",
+      "required": false
+    }
+  ]
+}

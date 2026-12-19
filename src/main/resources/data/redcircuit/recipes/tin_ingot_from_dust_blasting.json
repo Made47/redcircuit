@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "redcircuit:tin_dust"
+  },
+  "result": "redcircuit:tin_ingot",
+  "experience": 0.3,
+  "cookingtime": 100
+}

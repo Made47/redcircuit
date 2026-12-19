@@ -1,0 +1,16 @@
+{
+  "values": [
+    {
+      "id": "#c:azurite_blocks",
+      "required": false
+    },
+    {
+      "id": "#c:silver_blocks",
+      "required": false
+    },
+    {
+      "id": "#c:tin_blocks",
+      "required": false
+    }
+  ]
+}

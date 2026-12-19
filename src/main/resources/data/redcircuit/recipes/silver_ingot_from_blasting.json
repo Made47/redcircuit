@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "redcircuit:raw_silver"
+  },
+  "result": "redcircuit:silver_ingot",
+  "experience": 0.7,
+  "cookingtime": 100
+}

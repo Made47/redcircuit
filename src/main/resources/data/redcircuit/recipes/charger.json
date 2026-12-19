@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IAI",
+    "ABA",
+    "IWI"
+  ],
+  "key": {
+    "I": {
+      "tag": "c:iron_ingots"
+    },
+    "A": {
+      "tag": "c:power_alloy_ingots"
+    },
+    "B": {
+      "item": "redcircuit:battery"
+    },
+    "W": {
+      "item": "redcircuit:power_alloy_wire"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:charger"
+  }
+}

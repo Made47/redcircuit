@@ -1,0 +1,32 @@
+{
+  "values": [
+    {
+      "id": "#c:azurite_dusts",
+      "required": false
+    },
+    {
+      "id": "#c:copper_dusts",
+      "required": false
+    },
+    {
+      "id": "#c:gold_dusts",
+      "required": false
+    },
+    {
+      "id": "#c:iron_dusts",
+      "required": false
+    },
+    {
+      "id": "#c:silver_dusts",
+      "required": false
+    },
+    {
+      "id": "#c:tin_dusts",
+      "required": false
+    },
+    {
+      "id": "#c:wood_dusts",
+      "required": false
+    }
+  ]
+}
