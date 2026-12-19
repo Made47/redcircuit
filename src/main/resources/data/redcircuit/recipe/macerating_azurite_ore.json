@@ -1,0 +1,14 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": "#c:ores/azurite",
+  "result": {
+    "id": "redcircuit:azurite",
+    "count": 6
+  },
+  "time": 200,
+  "bonus": {
+    "id": "redcircuit:azurite",
+    "count": 1
+  },
+  "bonus_chance": 0.5
+}

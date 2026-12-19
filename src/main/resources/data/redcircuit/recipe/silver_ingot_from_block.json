@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:silver_block"
+  ],
+  "result": {
+    "id": "redcircuit:silver_ingot",
+    "count": 9
+  }
+}

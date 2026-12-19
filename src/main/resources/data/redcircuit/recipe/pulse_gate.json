@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "ingredients": [
+    "redcircuit:circuit_plate",
+    "minecraft:repeater",
+    "minecraft:redstone_torch"
+  ],
+  "result": {
+    "id": "redcircuit:pulse_gate",
+    "count": 1
+  }
+}

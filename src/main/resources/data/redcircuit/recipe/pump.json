@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IBI",
+    "GMG",
+    "IWI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "B": "minecraft:bucket",
+    "G": "#c:gears/brass",
+    "M": "redcircuit:power_machine_casing",
+    "W": "redcircuit:power_alloy_wire"
+  },
+  "result": {
+    "id": "redcircuit:pump",
+    "count": 1
+  }
+}
