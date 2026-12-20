@@ -49,6 +49,19 @@ public final class PipeRender {
                 case 4 -> rb.renderFaceXNeg(block, x, y, z, icon);
                 default -> rb.renderFaceXPos(block, x, y, z, icon);
             }
+            // Strona wewnętrzna tej samej ściany - widoczna przez szkło z drugiej strony rury
+            float si = SHADE[side ^ 1];
+            t.setColorOpaque_F(r * si, g * si, b * si);
+            double x0 = rb.renderMinX, x1 = rb.renderMaxX, y0 = rb.renderMinY, y1 = rb.renderMaxY, z0 = rb.renderMinZ, z1 = rb.renderMaxZ;
+            switch (side) {
+                case 0 -> { rb.renderMaxY = y0; rb.renderFaceYPos(block, x, y, z, icon); }
+                case 1 -> { rb.renderMinY = y1; rb.renderFaceYNeg(block, x, y, z, icon); }
+                case 2 -> { rb.renderMaxZ = z0; rb.renderFaceZPos(block, x, y, z, icon); }
+                case 3 -> { rb.renderMinZ = z1; rb.renderFaceZNeg(block, x, y, z, icon); }
+                case 4 -> { rb.renderMaxX = x0; rb.renderFaceXPos(block, x, y, z, icon); }
+                default -> { rb.renderMinX = x1; rb.renderFaceXNeg(block, x, y, z, icon); }
+            }
+            rb.setRenderBounds(x0, y0, z0, x1, y1, z1);
         }
     }
 }
