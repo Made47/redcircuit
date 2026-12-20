@@ -7,7 +7,8 @@
     },
     {
       "when": {
-        "north": "true"
+        "north": "true",
+        "ground_north": "false"
       },
       "apply": {
         "model": "redcircuit:block/encased_insulated_wire_lime_north"
@@ -15,7 +16,8 @@
     },
     {
       "when": {
-        "south": "true"
+        "south": "true",
+        "ground_south": "false"
       },
       "apply": {
         "model": "redcircuit:block/encased_insulated_wire_lime_south"
@@ -23,7 +25,8 @@
     },
     {
       "when": {
-        "east": "true"
+        "east": "true",
+        "ground_east": "false"
       },
       "apply": {
         "model": "redcircuit:block/encased_insulated_wire_lime_east"
@@ -31,7 +34,8 @@
     },
     {
       "when": {
-        "west": "true"
+        "west": "true",
+        "ground_west": "false"
       },
       "apply": {
         "model": "redcircuit:block/encased_insulated_wire_lime_west"
@@ -48,6 +52,27 @@
     {
       "when": {
         "down": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/encased_insulated_wire_lime_down"
+      }
+    },
+    {
+      "when": {
+        "OR": [
+          {
+            "ground_north": "true"
+          },
+          {
+            "ground_south": "true"
+          },
+          {
+            "ground_east": "true"
+          },
+          {
+            "ground_west": "true"
+          }
+        ]
       },
       "apply": {
         "model": "redcircuit:block/encased_insulated_wire_lime_down"
