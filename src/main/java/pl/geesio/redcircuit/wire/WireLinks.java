@@ -96,7 +96,7 @@ public final class WireLinks {
         return switch (l) {
             case NONE -> WireConnections.NONE;
             case STRAIGHT, DEVICE -> WireConnections.EDGE;
-            case ENCASED -> WireConnections.RISER;
+            case ENCASED -> side == ForgeDirection.DOWN ? WireConnections.GROUND : WireConnections.RISER;
             // Narożnik wewnętrzny: jedna ze ścian dociąga do krawędzi, druga się skraca.
             case INTERNAL -> side.ordinal() < dir.ordinal() ? WireConnections.EDGE : WireConnections.SHORT;
             // Narożnik zewnętrzny: jeden z przewodów zawija się za krawędź.

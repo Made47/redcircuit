@@ -16,6 +16,8 @@ public final class WireConnections {
     public static final int EXTENDED = 3;
     /** Ramię do krawędzi + pionowy łącznik do przewodu w obudowie (biegnącego środkiem bloku). */
     public static final int RISER = 4;
+    /** Ramię wchodzące do sąsiedniego przewodu w obudowie po ziemi (do środka jego bloku). */
+    public static final int GROUND = 5;
 
     public static final WireConnections EMPTY = new WireConnections(0, 0);
 

@@ -181,8 +181,18 @@ public class BlockEncasedWire extends Block implements WireTypes.IWire, ItemBloc
         List<float[]> out = new ArrayList<>();
         float a = 8 - half, b = 8 + half;
         out.add(new float[]{a, a, a, b, b, b});
+        boolean ground = false;
         for (ForgeDirection d : Dirs.ALL) {
             if (world != null && !connects(world, x, y, z, d)) continue;
+            if (world != null && d.offsetY == 0) {
+                Pos np = new Pos(x + d.offsetX, y, z + d.offsetZ);
+                if (world.getBlock(np.x, np.y, np.z) instanceof BlockFaceWire
+                        && BlockFaceWire.hasFace(world, np, ForgeDirection.DOWN)) {
+                    // Przewód leżący na ziemi obok: schodzimy do ziemi zamiast ramienia w powietrzu
+                    ground = true;
+                    continue;
+                }
+            }
             if (world == null && Dirs.axis(d) != 2) continue;   // przedmiot: ramiona wschód-zachód
             float[] box = {a, a, a, b, b, b};
             int c = Dirs.coord(d);
@@ -194,6 +204,9 @@ public class BlockEncasedWire extends Block implements WireTypes.IWire, ItemBloc
                 box[c + 3] = a;
             }
             out.add(box);
+        }
+        if (ground && (world == null || !connects(world, x, y, z, ForgeDirection.DOWN))) {
+            out.add(new float[]{a, 0, a, b, a, b});
         }
         return out;
     }
