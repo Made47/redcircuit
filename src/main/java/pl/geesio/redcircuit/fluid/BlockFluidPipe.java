@@ -65,6 +65,33 @@ public class BlockFluidPipe extends Block implements IBoxBlock {
         return out;
     }
 
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    private net.minecraft.util.IIcon runU, runV;
+
+    @Override
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public void registerBlockIcons(net.minecraft.client.renderer.texture.IIconRegister reg) {
+        super.registerBlockIcons(reg);
+        runU = reg.registerIcon(RedCircuit.MODID + ":fluid_pipe_run_u");
+        runV = reg.registerIcon(RedCircuit.MODID + ":fluid_pipe_run_v");
+    }
+
+    /** Tekstury ścian środka zależne od kierunku biegu rury (bez poprzecznych pasków na prostych odcinkach). */
+    @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
+    public net.minecraft.util.IIcon[] centerIcons(boolean[] c) {
+        // strony: 0 dół, 1 góra, 2 północ, 3 południe, 4 zachód, 5 wschód
+        boolean ax = c[4] || c[5], ay = c[0] || c[1], az = c[2] || c[3];
+        net.minecraft.util.IIcon[] out = new net.minecraft.util.IIcon[6];
+        for (int s = 0; s < 6; s++) {
+            boolean u, v;
+            if (s < 2) { u = ax; v = az; }          // góra/dół: u wzdłuż X, v wzdłuż Z
+            else if (s < 4) { u = ax; v = ay; }     // północ/południe: u wzdłuż X, v wzdłuż Y
+            else { u = az; v = ay; }                // zachód/wschód: u wzdłuż Z, v wzdłuż Y
+            out[s] = u ? runU : (v ? runV : blockIcon);
+        }
+        return out;
+    }
+
     @Override
     public boolean isOpaqueCube() {
         return false;

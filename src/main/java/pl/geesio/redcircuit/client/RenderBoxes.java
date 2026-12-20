@@ -21,6 +21,16 @@ public class RenderBoxes implements ISimpleBlockRenderingHandler {
     @Override
     public boolean renderWorldBlock(IBlockAccess world, int x, int y, int z, Block block, int modelId, RenderBlocks rb) {
         if (!(block instanceof IBoxBlock boxes)) return false;
+        if (block instanceof pl.geesio.redcircuit.fluid.BlockFluidPipe pipe) {
+            boolean[] conn = new boolean[6];
+            for (int s = 0; s < 6; s++) conn[s] = pl.geesio.redcircuit.fluid.BlockFluidPipe.connects(world, x, y, z,
+                    net.minecraftforge.common.util.ForgeDirection.getOrientation(s));
+            IIcon[] icons = rb.hasOverrideBlockTexture() ? null : pipe.centerIcons(conn);
+            List<float[]> list = boxes.renderBoxes(world, x, y, z);
+            for (int i = 0; i < list.size(); i++) PipeRender.renderBox(world, x, y, z, block, rb, list.get(i), i == 0, conn, icons);
+            rb.setRenderBounds(0, 0, 0, 1, 1, 1);
+            return true;
+        }
         for (float[] b : boxes.renderBoxes(world, x, y, z)) {
             rb.setRenderBounds(b[0] / 16.0, b[1] / 16.0, b[2] / 16.0, b[3] / 16.0, b[4] / 16.0, b[5] / 16.0);
             rb.renderStandardBlock(block, x, y, z);
