@@ -171,6 +171,7 @@ public abstract class FaceWireBlock extends Block {
             float reach = switch (r) {
                 case WireConnections.SHORT -> 8 - height;
                 case WireConnections.EXTENDED -> 8 + height;
+                case WireConnections.GROUND -> 16;
                 default -> 8;
             };
             for (int a = 0; a < 3; a++) { min[a] = 8 - hw; max[a] = 8 + hw; }
