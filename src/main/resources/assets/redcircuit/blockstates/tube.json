@@ -2,924 +2,6 @@
   "multipart": [
     {
       "when": {
-        "paint": "16",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "16",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "16",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "16",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "16",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "16",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "0",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_white_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "0",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_white_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "0",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_white_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "0",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_white_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "0",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_white_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "0",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_white_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "1",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_orange_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "1",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_orange_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "1",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_orange_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "1",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_orange_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "1",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_orange_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "1",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_orange_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "2",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_magenta_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "2",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_magenta_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "2",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_magenta_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "2",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_magenta_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "2",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_magenta_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "2",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_magenta_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "3",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_blue_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "3",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_blue_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "3",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_blue_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "3",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_blue_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "3",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_blue_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "3",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_blue_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "4",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_yellow_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "4",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_yellow_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "4",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_yellow_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "4",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_yellow_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "4",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_yellow_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "4",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_yellow_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "5",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_lime_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "5",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_lime_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "5",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_lime_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "5",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_lime_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "5",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_lime_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "5",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_lime_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "6",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_pink_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "6",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_pink_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "6",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_pink_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "6",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_pink_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "6",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_pink_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "6",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_pink_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "7",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_gray_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "7",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_gray_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "7",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_gray_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "7",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_gray_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "7",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_gray_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "7",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_gray_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "8",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_gray_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "8",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_gray_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "8",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_gray_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "8",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_gray_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "8",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_gray_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "8",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_light_gray_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "9",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_cyan_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "9",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_cyan_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "9",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_cyan_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "9",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_cyan_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "9",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_cyan_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "9",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_cyan_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "10",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_purple_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "10",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_purple_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "10",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_purple_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "10",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_purple_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "10",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_purple_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "10",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_purple_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "11",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_blue_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "11",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_blue_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "11",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_blue_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "11",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_blue_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "11",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_blue_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "11",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_blue_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "12",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_brown_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "12",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_brown_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "12",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_brown_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "12",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_brown_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "12",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_brown_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "12",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_brown_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "13",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_green_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "13",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_green_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "13",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_green_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "13",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_green_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "13",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_green_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "13",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_green_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "14",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_red_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "14",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_red_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "14",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_red_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "14",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_red_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "14",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_red_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "14",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_red_down"
-      }
-    },
-    {
-      "when": {
-        "paint": "15",
-        "north": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_black_north"
-      }
-    },
-    {
-      "when": {
-        "paint": "15",
-        "south": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_black_south"
-      }
-    },
-    {
-      "when": {
-        "paint": "15",
-        "east": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_black_east"
-      }
-    },
-    {
-      "when": {
-        "paint": "15",
-        "west": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_black_west"
-      }
-    },
-    {
-      "when": {
-        "paint": "15",
-        "up": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_black_up"
-      }
-    },
-    {
-      "when": {
-        "paint": "15",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/tube_center_black_down"
-      }
-    },
-    {
-      "when": {
         "north": "true"
       },
       "apply": {
@@ -964,6 +46,2022 @@
       },
       "apply": {
         "model": "redcircuit:block/tube_down"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_1"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_2"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_3"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_4"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_5"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_6"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_7"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_8"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_9"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_10"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_11"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_12"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_13"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_14"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_north_15"
+      }
+    },
+    {
+      "when": {
+        "paint": "0",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_white_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "1",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_orange_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "2",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_magenta_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "3",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_blue_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "4",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_yellow_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "5",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_lime_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "6",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_pink_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "7",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_gray_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "8",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_gray_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "9",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_cyan_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "10",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_purple_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "11",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_blue_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "12",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_brown_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "13",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_green_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "14",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_red_north"
+      }
+    },
+    {
+      "when": {
+        "paint": "15",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_black_north"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_1"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_2"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_3"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_4"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_5"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_6"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_7"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_8"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_9"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_10"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_11"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_12"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_13"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_14"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_south_15"
+      }
+    },
+    {
+      "when": {
+        "paint": "0",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_white_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "1",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_orange_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "2",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_magenta_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "3",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_blue_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "4",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_yellow_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "5",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_lime_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "6",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_pink_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "7",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_gray_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "8",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_gray_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "9",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_cyan_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "10",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_purple_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "11",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_blue_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "12",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_brown_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "13",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_green_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "14",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_red_south"
+      }
+    },
+    {
+      "when": {
+        "paint": "15",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_black_south"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_1"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_2"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_3"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_5"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_6"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_7"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_8"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_9"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_10"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_11"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_12"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_13"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_14"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_east_15"
+      }
+    },
+    {
+      "when": {
+        "paint": "0",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_white_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "1",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_orange_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "2",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_magenta_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "3",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_blue_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "4",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_yellow_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "5",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_lime_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "6",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_pink_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "7",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_gray_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "8",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_gray_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "9",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_cyan_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "10",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_purple_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "11",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_blue_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "12",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_brown_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "13",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_green_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "14",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_red_east"
+      }
+    },
+    {
+      "when": {
+        "paint": "15",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_black_east"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_0"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_1"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_2"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_3"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_4"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_5"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_6"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_7"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_8"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_9"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_10"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_11"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_12"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_13"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_14"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_west_15"
+      }
+    },
+    {
+      "when": {
+        "paint": "0",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_white_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "1",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_orange_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "2",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_magenta_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "3",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_blue_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "4",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_yellow_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "5",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_lime_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "6",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_pink_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "7",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_gray_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "8",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_gray_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "9",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_cyan_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "10",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_purple_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "11",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_blue_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "12",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_brown_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "13",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_green_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "14",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_red_west"
+      }
+    },
+    {
+      "when": {
+        "paint": "15",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_black_west"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_0"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_1"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_2"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_3"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_4"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_5"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_6"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_7"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_8"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_9"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_10"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_11"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_12"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_13"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_14"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_up_15"
+      }
+    },
+    {
+      "when": {
+        "paint": "0",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_white_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "1",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_orange_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "2",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_magenta_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "3",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_blue_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "4",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_yellow_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "5",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_lime_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "6",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_pink_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "7",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_gray_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "8",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_gray_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "9",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_cyan_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "10",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_purple_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "11",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_blue_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "12",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_brown_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "13",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_green_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "14",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_red_up"
+      }
+    },
+    {
+      "when": {
+        "paint": "15",
+        "up": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_black_up"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_0"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_1"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_2"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_3"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_4"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_5"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_6"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_7"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_8"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_9"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_10"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_11"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_12"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_13"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_14"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_down_15"
+      }
+    },
+    {
+      "when": {
+        "paint": "0",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_white_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "1",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_orange_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "2",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_magenta_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "3",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_blue_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "4",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_yellow_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "5",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_lime_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "6",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_pink_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "7",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_gray_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "8",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_light_gray_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "9",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_cyan_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "10",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_purple_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "11",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_blue_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "12",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_brown_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "13",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_green_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "14",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_red_down"
+      }
+    },
+    {
+      "when": {
+        "paint": "15",
+        "down": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/tube_center_black_down"
       }
     }
   ]
