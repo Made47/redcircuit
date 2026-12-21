@@ -19,6 +19,8 @@ public final class ModItems {
     public static Item circuitPlate, screwdriver;
     public static Item wirelessRemote;
     public static Item signalCircuit;
+    /** Ulepszenia zbiorników (miedziany -> żelazny, ...). */
+    public static Item[] tankUpgrades;
     public static Item battery, windmill, waterWheel, sawdust, fineCopperWire, fineIronWire, copperCoil, powerCircuit, wireCutters;
     public static Item electricDrill, electricChainsaw, multimeter, blankPlan, plan;
     public static Item stoneHandsaw, copperHandsaw, goldHandsaw, ironHandsaw, silverHandsaw, diamondHandsaw;
@@ -63,6 +65,12 @@ public final class ModItems {
 
         // Etap 7: energia
         battery = reg(new pl.geesio.redcircuit.energy.ItemBattery(), "battery");
+        String[] tiers = {"copper", "iron", "silver", "gold", "diamond", "netherite"};
+        tankUpgrades = new Item[tiers.length - 1];
+        for (int i = 0; i < tankUpgrades.length; i++) {
+            String n = tiers[i] + "_to_" + tiers[i + 1] + "_tank_upgrade";
+            tankUpgrades[i] = reg(new pl.geesio.redcircuit.fluid.ItemTankUpgrade(n, i), n);
+        }
         windmill = simple("windmill");
         windmill.setMaxStackSize(1);
         waterWheel = simple("water_wheel");

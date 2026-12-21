@@ -238,6 +238,10 @@ public final class ModRecipes {
         // Płyny (etap 8)
         add(new ItemStack(ModBlocks.fluidTank), "IGI", "G G", "IGI", 'I', "ingotCopper", 'G', "blockGlass");
         Object[] tankMats = {"ingotIron", "ingotSilver", "ingotGold", "gemDiamond", new ItemStack(net.minecraft.init.Items.nether_star)};
+        Object[] upMats = {"ingotCopper", "ingotIron", "ingotSilver", "ingotGold", "gemDiamond", new ItemStack(net.minecraft.init.Items.nether_star)};
+        for (int i = 0; i < tankUpgrades.length; i++) {
+            add(new ItemStack(tankUpgrades[i]), "MGM", "GPG", "MGM", 'M', upMats[i + 1], 'G', "blockGlass", 'P', upMats[i]);
+        }
         for (int i = 0; i < tankMats.length; i++) {
             add(new ItemStack(ModBlocks.fluidTanks[i + 1]), "IGI", "GTG", "IGI", 'I', tankMats[i], 'G', "blockGlass",
                     'T', new ItemStack(ModBlocks.fluidTanks[i]));
