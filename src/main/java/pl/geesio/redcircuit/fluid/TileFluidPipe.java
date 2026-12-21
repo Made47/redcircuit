@@ -1,6 +1,9 @@
 package pl.geesio.redcircuit.fluid;
 
 import net.minecraft.nbt.NBTTagCompound;
+import net.minecraft.network.NetworkManager;
+import net.minecraft.network.Packet;
+import net.minecraft.network.play.server.S35PacketUpdateTileEntity;
 import net.minecraft.tileentity.TileEntity;
 import net.minecraftforge.common.util.ForgeDirection;
 import net.minecraftforge.fluids.Fluid;
@@ -25,6 +28,7 @@ public class TileFluidPipe extends TileEntity implements IFluidHandler {
     @Override
     public void updateEntity() {
         if (worldObj.isRemote) return;
+        syncClient();
         for (int i = 0; i < 6; i++) if (inputCooldown[i] > 0) inputCooldown[i]--;
         if (tank.getFluidAmount() <= 0) return;
 
@@ -113,5 +117,37 @@ public class TileFluidPipe extends TileEntity implements IFluidHandler {
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from) {
         return new FluidTankInfo[]{tank.getInfo()};
+    }
+
+    // ------------------------------------------------------------------ klient (rysowanie cieczy)
+
+    private int syncKey = Integer.MIN_VALUE;
+
+    /** Wypełnienie 0..1. */
+    public float fill() {
+        return tank.getFluidAmount() / (float) CAPACITY;
+    }
+
+    /** Wysyła zawartość do klienta, gdy zmieni się rodzaj płynu albo poziom (co 1/8). */
+    private void syncClient() {
+        FluidStack fs = tank.getFluid();
+        int key = fs == null || fs.amount <= 0 || fs.getFluid() == null ? 0
+                : 31 * fs.getFluid().getID() + 1 + fs.amount * 8 / CAPACITY;
+        if (key == syncKey) return;
+        syncKey = key;
+        worldObj.markBlockForUpdate(xCoord, yCoord, zCoord);
+    }
+
+    @Override
+    public Packet getDescriptionPacket() {
+        NBTTagCompound tag = new NBTTagCompound();
+        tag.setTag("Tank", tank.writeToNBT(new NBTTagCompound()));
+        return new S35PacketUpdateTileEntity(xCoord, yCoord, zCoord, 1, tag);
+    }
+
+    @Override
+    public void onDataPacket(NetworkManager net, S35PacketUpdateTileEntity pkt) {
+        tank.setFluid(null);
+        tank.readFromNBT(pkt.func_148857_g().getCompoundTag("Tank"));
     }
 }

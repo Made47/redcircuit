@@ -26,12 +26,12 @@ public class RenderTube implements ISimpleBlockRenderingHandler {
         boolean override = rb.hasOverrideBlockTexture();
         boolean[] conn = new boolean[6];
         for (int s = 0; s < 6; s++) conn[s] = BlockTube.connects(world, x, y, z, net.minecraftforge.common.util.ForgeDirection.getOrientation(s));
+        IIcon[] icons = override ? null : tube.centerIcons(conn);
         for (int i = 0; i < boxes.size(); i++) {
-            float[] b = boxes.get(i);
-            if (i == 0 && !override) rb.setOverrideBlockTexture(tube.centerIcon(BlockTube.paint(world, x, y, z)));
-            PipeRender.renderBox(world, x, y, z, block, rb, b, i == 0, conn, null);
-            if (i == 0 && !override) rb.clearOverrideBlockTexture();
+            PipeRender.renderBox(world, x, y, z, block, rb, boxes.get(i), i == 0, conn, icons);
         }
+        IIcon paint = override ? null : tube.paintIcon(BlockTube.paint(world, x, y, z));
+        if (paint != null) PipeRender.renderOverlay(world, x, y, z, block, rb, boxes.get(0), conn, paint);
         rb.setRenderBounds(0, 0, 0, 1, 1, 1);
         return true;
     }

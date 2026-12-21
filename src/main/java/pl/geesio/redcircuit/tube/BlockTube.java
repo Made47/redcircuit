@@ -45,6 +45,7 @@ public class BlockTube extends Block {
     private IIcon base;
     @SideOnly(Side.CLIENT)
     private IIcon[] painted;
+    private IIcon[] masks;
 
     public BlockTube(boolean restriction) {
         this(restriction ? Kind.RESTRICTION : Kind.TUBE);
@@ -228,6 +229,8 @@ public class BlockTube extends Block {
     public void registerBlockIcons(IIconRegister reg) {
         base = reg.registerIcon(RedCircuit.MODID + ":" + texture());
         blockIcon = base;
+        masks = new IIcon[16];
+        for (int m = 0; m < 16; m++) masks[m] = reg.registerIcon(RedCircuit.MODID + ":" + texture() + "_c" + m);
         painted = new IIcon[16];
         String[] colors = pl.geesio.redcircuit.light.BlockLamp.COLORS;
         for (int i = 0; i < 16; i++) painted[i] = reg.registerIcon(RedCircuit.MODID + ":tube_" + colors[i]);
@@ -237,6 +240,18 @@ public class BlockTube extends Block {
     @SideOnly(Side.CLIENT)
     public IIcon getIcon(int side, int meta) {
         return base;
+    }
+
+    /** Tekstury ścian środka zależne od połączeń. */
+    @SideOnly(Side.CLIENT)
+    public IIcon[] centerIcons(boolean[] c) {
+        return pl.geesio.redcircuit.client.PipeRender.maskIcons(masks, c);
+    }
+
+    /** Nakładka farby (pierścień w szkle) albo null. */
+    @SideOnly(Side.CLIENT)
+    public IIcon paintIcon(int paint) {
+        return paint >= 0 && paint < 16 ? painted[paint] : null;
     }
 
     /** Tekstura środka rury: kolor farby albo zwykła. */

@@ -15,6 +15,51 @@ public final class PipeRender {
 
     private PipeRender() {}
 
+    /** Krawędzie tekstury (wiersz 5, wiersz 10, kolumna 5, kolumna 10) -> strona świata, wg UV RenderBlocks. */
+    private static final int[][] EDGES = {
+            {2, 3, 4, 5}, {2, 3, 4, 5}, {1, 0, 5, 4}, {1, 0, 4, 5}, {1, 0, 2, 3}, {1, 0, 3, 2},
+    };
+
+    /**
+     * Tekstury ścian środka z 16 wariantów: krawędź tylko od strony bez połączenia.
+     * 0..5 - strona zewnętrzna, 6..11 - wewnętrzna (dla N/S/W/E odbita w poziomie).
+     */
+    public static IIcon[] maskIcons(IIcon[] masks, boolean[] c) {
+        IIcon[] out = new IIcon[12];
+        for (int s = 0; s < 6; s++) {
+            int m = 0;
+            for (int i = 0; i < 4; i++) if (!c[EDGES[s][i]]) m |= 1 << i;
+            out[s] = masks[m];
+            int inner = s < 2 ? m : (m & 3) | ((m >> 2 & 1) << 3) | ((m >> 3 & 1) << 2);
+            out[s + 6] = masks[inner];
+        }
+        return out;
+    }
+
+    /** Nakładka (np. farba) na ściany środka od stron bez połączenia, minimalnie nad powierzchnią. */
+    public static void renderOverlay(IBlockAccess world, int x, int y, int z, Block block, RenderBlocks rb,
+                                     float[] box, boolean[] connected, IIcon icon) {
+        float e = 0.02F;
+        float[] b = {box[0] - e, box[1] - e, box[2] - e, box[3] + e, box[4] + e, box[5] + e};
+        rb.setRenderBounds(b[0] / 16.0, b[1] / 16.0, b[2] / 16.0, b[3] / 16.0, b[4] / 16.0, b[5] / 16.0);
+        rb.enableAO = false;
+        Tessellator t = Tessellator.instance;
+        t.setBrightness(block.getMixedBrightnessForBlock(world, x, y, z));
+        for (int side = 0; side < 6; side++) {
+            if (connected[side]) continue;
+            float s = SHADE[side];
+            t.setColorOpaque_F(s, s, s);
+            switch (side) {
+                case 0 -> rb.renderFaceYNeg(block, x, y, z, icon);
+                case 1 -> rb.renderFaceYPos(block, x, y, z, icon);
+                case 2 -> rb.renderFaceZNeg(block, x, y, z, icon);
+                case 3 -> rb.renderFaceZPos(block, x, y, z, icon);
+                case 4 -> rb.renderFaceXNeg(block, x, y, z, icon);
+                default -> rb.renderFaceXPos(block, x, y, z, icon);
+            }
+        }
+    }
+
     /**
      * @param box       prostopadłościan w pikselach
      * @param center    czy to środek rury

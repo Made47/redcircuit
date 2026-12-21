@@ -31,6 +31,8 @@ public class ClientProxy extends CommonProxy {
         RenderingRegistry.registerBlockHandler(new pl.geesio.redcircuit.client.RenderBoxes(RenderIds.boxes));
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(pl.geesio.redcircuit.fluid.TileFluidTank.class,
                 new pl.geesio.redcircuit.client.RenderFluidTank());
+        cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(pl.geesio.redcircuit.fluid.TileFluidPipe.class,
+                new pl.geesio.redcircuit.client.RenderFluidPipe());
     }
 
     @Override
