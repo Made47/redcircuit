@@ -7,8 +7,9 @@
 
 Wrzuć zip do folderu `resourcepacks` i włącz w Opcje → Paczki zasobów (nad paczką Faithful, jeśli jej używasz).
 
-Tekstury powstają z tekstur 16x moda według wytycznych Faithful 32x/64x: `python3 faithful_upscale.py <textures> <wyjście> 2|4`
-- tylko kolory z oryginalnej palety, szum scalony w czyste pola + delikatny liniowy dithering,
-- długie linie i obrysy 1 px w 32x / 2 px w 64x,
-- schodki na skosach wygładzone kolorem przejściowym z palety (anti-aliasing),
-- nity narysowane od nowa jako okrągłe z jasnym i ciemnym brzegiem.
+Tekstury są **rysowane natywnie** w 32 i 64 px (nie powiększane) przez skrypty w `generator/`,
+według wytycznych Faithful 32x/64x: linie i obrysy 1 px (32x) / 2 px (64x), depth shading, wygładzanie kształtów
+jednym kolorem przejściowym z palety, liniowy dithering na metalu, bez szumu. Z tekstur 16x odczytywany jest tylko
+układ (położenie przewodów na bramkach, skupisk rudy, rodzina paska), nie piksele.
+
+Przebudowa: `cd generator && python3 pack.py` (ścieżki do tekstur 16x na górze plików).
