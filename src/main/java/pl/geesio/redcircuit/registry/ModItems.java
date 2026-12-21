@@ -35,6 +35,11 @@ public final class ModItems {
     public static final DeferredItem<Item> POWER_CIRCUIT = ITEMS.registerSimpleItem("power_circuit");
     public static final DeferredItem<Item> SIGNAL_CIRCUIT = ITEMS.registerSimpleItem("signal_circuit");
     public static final DeferredItem<Item> WINDMILL = ITEMS.register("windmill", RegIds.item(() -> new Item(RegIds.itemProps().stacksTo(1))));
+    public static final DeferredItem<Item> COPPER_TO_IRON_TANK_UPGRADE = ITEMS.register("copper_to_iron_tank_upgrade", RegIds.item(() -> new pl.geesio.redcircuit.fluid.TankUpgradeItem(() -> ModBlocks.FLUID_TANK.get(), () -> ModBlocks.IRON_FLUID_TANK.get(), RegIds.itemProps())));
+    public static final DeferredItem<Item> IRON_TO_SILVER_TANK_UPGRADE = ITEMS.register("iron_to_silver_tank_upgrade", RegIds.item(() -> new pl.geesio.redcircuit.fluid.TankUpgradeItem(() -> ModBlocks.IRON_FLUID_TANK.get(), () -> ModBlocks.SILVER_FLUID_TANK.get(), RegIds.itemProps())));
+    public static final DeferredItem<Item> SILVER_TO_GOLD_TANK_UPGRADE = ITEMS.register("silver_to_gold_tank_upgrade", RegIds.item(() -> new pl.geesio.redcircuit.fluid.TankUpgradeItem(() -> ModBlocks.SILVER_FLUID_TANK.get(), () -> ModBlocks.GOLD_FLUID_TANK.get(), RegIds.itemProps())));
+    public static final DeferredItem<Item> GOLD_TO_DIAMOND_TANK_UPGRADE = ITEMS.register("gold_to_diamond_tank_upgrade", RegIds.item(() -> new pl.geesio.redcircuit.fluid.TankUpgradeItem(() -> ModBlocks.GOLD_FLUID_TANK.get(), () -> ModBlocks.DIAMOND_FLUID_TANK.get(), RegIds.itemProps())));
+    public static final DeferredItem<Item> DIAMOND_TO_NETHERITE_TANK_UPGRADE = ITEMS.register("diamond_to_netherite_tank_upgrade", RegIds.item(() -> new pl.geesio.redcircuit.fluid.TankUpgradeItem(() -> ModBlocks.DIAMOND_FLUID_TANK.get(), () -> ModBlocks.NETHERITE_FLUID_TANK.get(), RegIds.itemProps())));
     public static final DeferredItem<Item> WATER_WHEEL = ITEMS.register("water_wheel", RegIds.item(() -> new Item(RegIds.itemProps().stacksTo(1))));
 
     // Zębatki

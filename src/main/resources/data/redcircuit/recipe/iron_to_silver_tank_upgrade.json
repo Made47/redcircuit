@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MGM",
+    "GPG",
+    "MGM"
+  ],
+  "key": {
+    "M": "redcircuit:silver_ingot",
+    "G": "#c:glass_blocks",
+    "P": "minecraft:iron_ingot"
+  },
+  "result": {
+    "id": "redcircuit:iron_to_silver_tank_upgrade",
+    "count": 1
+  }
+}
