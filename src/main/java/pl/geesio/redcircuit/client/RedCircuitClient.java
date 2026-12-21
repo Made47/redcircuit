@@ -59,6 +59,7 @@ public class RedCircuitClient {
     private static void registerRenderers() {
         RENDERERS.registerRenderer(ModBlockEntities.TUBE, TubeRenderer::new);
         RENDERERS.registerRenderer(ModBlockEntities.FLUID_TANK, FluidTankRenderer::new);
+        RENDERERS.registerRenderer(ModBlockEntities.FLUID_PIPE, FluidPipeRenderer::new);
         RENDERERS.registerRenderer(ModBlockEntities.ACCELERATOR, TubeRenderer::new);
         RENDERERS.registerRenderer(ModBlockEntities.KINETIC_GENERATOR, RotorRenderer::new);
     }
