@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MGM",
+    "GPG",
+    "MGM"
+  ],
+  "key": {
+    "M": "minecraft:netherite_ingot",
+    "G": "#c:glass_blocks",
+    "P": "minecraft:diamond"
+  },
+  "result": {
+    "id": "redcircuit:diamond_to_netherite_tank_upgrade",
+    "count": 1
+  }
+}
