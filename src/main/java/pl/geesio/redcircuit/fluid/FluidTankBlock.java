@@ -74,14 +74,17 @@ public class FluidTankBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
-            player.displayClientMessage(describe(be.getTank().getFluid(), capacity), true);
-        }
+        if (level.isClientSide) pl.geesio.redcircuit.client.FluidTankScreen.open(pos);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
+    /** Nazwa cieczy (albo „pusty”). */
+    public static Component fluidName(FluidStack fs) {
+        return fs.isEmpty() ? Component.translatable("message.redcircuit.pump_empty") : fs.getHoverName();
+    }
+
     private static Component describe(FluidStack fs, int cap) {
-        Component name = fs.isEmpty() ? Component.translatable("message.redcircuit.pump_empty") : fs.getHoverName();
+        Component name = fluidName(fs);
         return Component.translatable("message.redcircuit.pipe", name, fs.getAmount(), cap);
     }
 
