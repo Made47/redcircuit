@@ -42,7 +42,7 @@ public abstract class EncasedWireBlock extends CableBlock {
         return neighbor.getBlock() instanceof FaceWireBlock && FaceWireBlock.hasFace(neighbor, Direction.DOWN);
     }
 
-    private BlockState withGround(LevelAccessor level, BlockPos pos, BlockState state) {
+    private BlockState withGround(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state) {
         boolean any = false;
         for (Direction dir : Direction.Plane.HORIZONTAL) {
             if (!isConnected(state, dir)) continue;
@@ -70,7 +70,11 @@ public abstract class EncasedWireBlock extends CableBlock {
 
     @Override
     protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return computeConnections(level, pos, state);
+        for (Direction d : Direction.values()) {
+            BlockPos np = pos.relative(d);
+            state = state.setValue(prop(d), canConnectTo(level, pos, state, d, np, level.getBlockState(np)));
+        }
+        return withGround(level, pos, state);
     }
 
     /** Rodzaj przewodu wg {@link WireTypes}. */
