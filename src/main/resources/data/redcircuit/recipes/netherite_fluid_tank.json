@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IGI",
+    "GTG",
+    "IGI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:netherite_ingot"
+    },
+    "G": {
+      "item": "minecraft:glass"
+    },
+    "T": {
+      "item": "redcircuit:diamond_fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:netherite_fluid_tank"
+  }
+}

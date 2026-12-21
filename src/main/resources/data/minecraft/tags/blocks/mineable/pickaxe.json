@@ -61,6 +61,11 @@
     "redcircuit:charger",
     "redcircuit:solid_fuel_generator",
     "redcircuit:macerator",
-    "redcircuit:sawmill"
+    "redcircuit:sawmill",
+    "redcircuit:iron_fluid_tank",
+    "redcircuit:silver_fluid_tank",
+    "redcircuit:gold_fluid_tank",
+    "redcircuit:diamond_fluid_tank",
+    "redcircuit:netherite_fluid_tank"
   ]
 }
