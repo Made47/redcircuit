@@ -176,6 +176,21 @@ public final class ModBlocks {
     public static final DeferredBlock<pl.geesio.redcircuit.fluid.FluidTankBlock> FLUID_TANK = BLOCKS.register("fluid_tank", RegIds.block(() -> new pl.geesio.redcircuit.fluid.FluidTankBlock(RegIds.blockProps()
                     .mapColor(MapColor.METAL).strength(1.5f).noOcclusion().sound(SoundType.GLASS)
                     .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false))));
+    public static final DeferredBlock<pl.geesio.redcircuit.fluid.FluidTankBlock> IRON_FLUID_TANK = BLOCKS.register("iron_fluid_tank", RegIds.block(() -> new pl.geesio.redcircuit.fluid.FluidTankBlock(32000, RegIds.blockProps()
+                    .mapColor(MapColor.METAL).strength(1.5f).noOcclusion().sound(SoundType.GLASS)
+                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false))));
+    public static final DeferredBlock<pl.geesio.redcircuit.fluid.FluidTankBlock> SILVER_FLUID_TANK = BLOCKS.register("silver_fluid_tank", RegIds.block(() -> new pl.geesio.redcircuit.fluid.FluidTankBlock(64000, RegIds.blockProps()
+                    .mapColor(MapColor.METAL).strength(1.5f).noOcclusion().sound(SoundType.GLASS)
+                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false))));
+    public static final DeferredBlock<pl.geesio.redcircuit.fluid.FluidTankBlock> GOLD_FLUID_TANK = BLOCKS.register("gold_fluid_tank", RegIds.block(() -> new pl.geesio.redcircuit.fluid.FluidTankBlock(128000, RegIds.blockProps()
+                    .mapColor(MapColor.METAL).strength(1.5f).noOcclusion().sound(SoundType.GLASS)
+                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false))));
+    public static final DeferredBlock<pl.geesio.redcircuit.fluid.FluidTankBlock> DIAMOND_FLUID_TANK = BLOCKS.register("diamond_fluid_tank", RegIds.block(() -> new pl.geesio.redcircuit.fluid.FluidTankBlock(256000, RegIds.blockProps()
+                    .mapColor(MapColor.METAL).strength(1.5f).noOcclusion().sound(SoundType.GLASS)
+                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false))));
+    public static final DeferredBlock<pl.geesio.redcircuit.fluid.FluidTankBlock> NETHERITE_FLUID_TANK = BLOCKS.register("netherite_fluid_tank", RegIds.block(() -> new pl.geesio.redcircuit.fluid.FluidTankBlock(512000, RegIds.blockProps()
+                    .mapColor(MapColor.METAL).strength(1.5f).noOcclusion().sound(SoundType.GLASS)
+                    .isViewBlocking((s, l, p) -> false).isSuffocating((s, l, p) -> false))));
 
     // ---------- Redstone bezprzewodowy ----------
     private static BlockBehaviour.Properties wirelessProps() {

@@ -7,7 +7,7 @@
     "IGI"
   ],
   "key": {
-    "I": "#c:ingots/iron",
+    "I": "minecraft:copper_ingot",
     "G": "#c:glass_blocks"
   },
   "result": {
