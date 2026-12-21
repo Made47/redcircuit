@@ -1,18 +1,16 @@
 package pl.geesio.redcircuit.client;
 
+import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
+import pl.geesio.redcircuit.fluid.FluidTankMenu;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
-import java.util.ArrayList;
-import java.util.List;
-import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
-import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.renderer.Sheets;
 import net.minecraft.client.renderer.SubmitNodeCollector;
-import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.client.renderer.block.FluidModel;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.blockentity.BlockEntityRendererProvider;
@@ -21,114 +19,113 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
-import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
+import net.minecraft.client.renderer.block.BlockAndTintGetter;
 import net.minecraft.util.LightCoordsUtil;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
-import pl.geesio.redcircuit.fluid.FluidTankBlock;
-import pl.geesio.redcircuit.fluid.FluidTankBlockEntity;
+import net.fabricmc.fabric.api.transfer.v1.client.fluid.FluidVariantRendering;
+import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
 import pl.geesio.redcircuit.platform.fluids.FluidStack;
+import pl.geesio.redcircuit.fluid.FluidTankBlockEntity;
+import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.world.level.material.Fluid;
+import pl.geesio.redcircuit.fluid.FluidTankBlock;
 
-/**
- * Okno zbiornika na ciecz (PPM pustą ręką): wskaźnik z cieczą, nazwa, ilość i wypełnienie.
- * Dane czyta na żywo z bloku po stronie klienta (zbiornik wysyła swój stan przy każdej zmianie).
- */
-public class FluidTankScreen extends Screen {
-    private static final int W = 210, H = 96;
-    private static final int GX = 12, GY = 24, GW = 34, GH = 62;
-    private static final int TX = 58;
-    private final BlockPos pos;
+/** Ekran akumulatora: slot ładowania (góra), rozładowania (dół) i pasek energii. */
+public class FluidTankScreen extends AbstractContainerScreen<FluidTankMenu> {
+    private static final int BG = 0xFFC6C6C6, LIGHT = 0xFFFFFFFF, DARK = 0xFF555555, SLOT = 0xFF8B8B8B;
+    private static final int BAR_X = 80, BAR_Y = 17, BAR_W = 20, BAR_H = 52;
 
-    private FluidTankScreen(Component title, BlockPos pos) {
-        super(title);
-        this.pos = pos;
+    public FluidTankScreen(FluidTankMenu menu, Inventory inventory, Component title) {
+        super(menu, inventory, title);
     }
 
-    public static void open(BlockPos pos) {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return;
-        mc.setScreen(new FluidTankScreen(mc.level.getBlockState(pos).getBlock().getName(), pos.immutable()));
+    @Override
+    public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
+        super.extractBackground(g, mouseX, mouseY, partialTick);
+        int x = leftPos, y = topPos;
+        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
+        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, LIGHT);
+        g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, DARK);
+        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, BG);
+
+        for (Slot slot : menu.slots) {
+            int sx = x + slot.x - 1, sy = y + slot.y - 1;
+            g.fill(sx, sy, sx + 18, sy + 18, DARK);
+            g.fill(sx + 1, sy + 1, sx + 18, sy + 18, LIGHT);
+            g.fill(sx + 1, sy + 1, sx + 17, sy + 17, SLOT);
+        }
+        for (int i = 0; i < 2; i++) {
+            if (!menu.getSlot(i).hasItem()) {
+                drawBucketIcon(g, i == 1, x + menu.getSlot(i).x, y + menu.getSlot(i).y);
+            }
+        }
+
+        // Strzałki: zbiornik -> wiadro (góra), wiadro -> zbiornik (dół)
+        arrow(g, x + 64, y + 21, false);
+        arrow(g, x + 64, y + 57, true);
+
+        g.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, 0xFF373737);
+        g.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF1A1A2E);
+        drawGauge(g, x + BAR_X, y + BAR_Y);
     }
 
-    private FluidTankBlockEntity tank() {
-        Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null || mc.player == null) return null;
-        if (mc.player.distanceToSqr(pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5) > 64) return null;
-        return mc.level.getBlockEntity(pos) instanceof FluidTankBlockEntity be ? be : null;
+    /** Mała strzałka: w lewo (do baterii) albo w prawo (do akumulatora). */
+    private static void arrow(GuiGraphicsExtractor g, int ax, int ay, boolean right) {
+        int c = 0xFF555555;
+        g.fill(ax + 3, ay + 3, ax + 11, ay + 5, c);
+        for (int i = 0; i < 4; i++) {
+            int px = right ? ax + 11 + i : ax + 3 - i;
+            g.fill(px, ay + i, px + 1, ay + 8 - i, c);
+        }
+    }
+
+    @Override
+    protected void extractLabels(GuiGraphicsExtractor g, int mouseX, int mouseY) {
+        super.extractLabels(g, mouseX, mouseY);
+        g.text(font, Component.translatable("gui.redcircuit.tank.to_bucket"), 104, 21, 0xFF404040, false);
+        g.text(font, Component.translatable("gui.redcircuit.tank.to_tank"), 104, 57, 0xFF404040, false);
+        String fe = fmt(menu.getAmount()) + " mB";
+        g.text(font, fe, 104, 39, 0xFF2A5FD0, false);
     }
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.extractRenderState(g, mouseX, mouseY, partialTick);
-        draw(g, mouseX, mouseY);
-    }
-
-    private void draw(GuiGraphicsExtractor g, int mouseX, int mouseY) {
-        FluidTankBlockEntity be = tank();
-        if (be == null) {
-            onClose();
-            return;
-        }
-        int x = (width - W) / 2, y = (height - H) / 2;
-        // panel w stylu bloków: grafit z kolorowym paskiem rodziny cieczy
-        g.fill(x - 1, y - 1, x + W + 1, y + H + 1, 0xFF000000);
-        g.fill(x, y, x + W, y + H, 0xFF3A3B41);
-        g.fill(x, y, x + W, y + 1, 0xFF5A5C64);
-        g.fill(x, y + 17, x + W, y + 19, 0xFF2F8FD8);
-        for (int[] r : new int[][]{{4, 4}, {W - 6, 4}, {4, H - 6}, {W - 6, H - 6}}) {
-            g.fill(x + r[0], y + r[1], x + r[0] + 2, y + r[1] + 2, 0xFF6E7079);
-        }
-        g.centeredText(font, title, x + W / 2, y + 6, 0xFFFFFFFF);
-
-        var fs = be.getTank().getFluid();
-        long cap = FluidTankBlockEntity.capacityOf(be.getBlockState());
-        long amount = fs.isEmpty() ? 0 : fs.getAmount();
-        int gx = x + GX, gy = y + GY;
-        g.fill(gx - 2, gy - 2, gx + GW + 2, gy + GH + 2, 0xFF1C1D21);
-        g.fill(gx - 1, gy - 1, gx + GW + 1, gy + GH + 1, 0xFF8C6A2E);
-        g.fill(gx, gy, gx + GW, gy + GH, 0xFF15161A);
-        int h = amount <= 0 ? 0 : (int) Math.max(1, amount * GH / Math.max(1, cap));
-        int color = 0xFF2F8FD8;
-        if (h > 0) color = drawFluid(g, be, fs, gx, gy + GH - h, GW, h);
-        // podziałka i odblask szkła
-        for (int i = 1; i < 8; i++) {
-            int ly = gy + GH - i * GH / 8;
-            g.fill(gx, ly, gx + (i % 2 == 0 ? 10 : 5), ly + 1, 0xC0D8DCE4);
-        }
-        g.fill(gx + GW - 5, gy + 2, gx + GW - 3, gy + GH - 2, 0x30FFFFFF);
-
-        int tx = x + TX;
-        g.text(font, FluidTankBlock.fluidName(fs), tx, y + 26, 0xFFFFFFFF);
-        g.text(font, Component.translatable("gui.redcircuit.tank.amount", fmt(amount), fmt(cap)), tx, y + 40, 0xFFC8CBD2);
-        g.text(font, Component.translatable("gui.redcircuit.tank.buckets", fmt(amount / 1000) + (amount % 1000 >= 100 ? "," + (amount % 1000) / 100 : "")), tx, y + 52, 0xFFC8CBD2);
-        long pct = cap <= 0 ? 0 : amount * 100 / cap;
-        g.text(font, Component.translatable("gui.redcircuit.tank.fill", pct), tx, y + 64, 0xFFC8CBD2);
-        int bw = W - TX - 12;
-        g.fill(tx, y + 75, tx + bw, y + 80, 0xFF15161A);
-        int fw = (int) (amount * bw / Math.max(1, cap));
-        if (fw > 0) g.fill(tx, y + 75, tx + fw, y + 80, color | 0xFF000000);
-        g.text(font, Component.translatable("gui.redcircuit.tank.hint"), tx, y + 84, 0xFF8E929B);
-
-        if (mouseX >= gx && mouseX < gx + GW && mouseY >= gy && mouseY < gy + GH) {
-            List<Component> tip = new ArrayList<>();
-            tip.add(FluidTankBlock.fluidName(fs));
-            tip.add(Component.translatable("gui.redcircuit.tank.amount", fmt(amount), fmt(cap)));
-            g.setComponentTooltipForNextFrame(font, tip, mouseX, mouseY);
+        int rx = mouseX - leftPos, ry = mouseY - topPos;
+        if (rx >= BAR_X && rx < BAR_X + BAR_W && ry >= BAR_Y && ry < BAR_Y + BAR_H) {
+            g.setTooltipForNextFrame(font, Component.translatable("message.redcircuit.pipe", FluidTankBlock.fluidName(fluidStack()), fmt(menu.getAmount()), fmt(menu.getCapacity())), mouseX, mouseY);
         }
     }
 
-    /** Rysuje ciecz kafelkami 16x16 od dołu, przycięte do prostokąta. Zwraca kolor cieczy. */
-    private int drawFluid(GuiGraphicsExtractor g, FluidTankBlockEntity be, FluidStack fs, int x, int y, int w, int h) {
+    @Nullable
+    private FluidStack fluidStack() {
+        Fluid f = menu.getFluid();
+        return f == null ? FluidStack.EMPTY : new FluidStack(f, menu.getAmount());
+    }
+
+    /** Ciecz w pasku: tekstura cieczy kafelkami od dołu, podziałka co 1/4. */
+    private void drawGauge(GuiGraphicsExtractor g, int bx, int by) {
+        int h = (int) ((long) menu.getAmount() * BAR_H / menu.getCapacity());
+        if (menu.getAmount() > 0) h = Math.max(1, h);
+        FluidStack fs = fluidStack();
+        if (h > 0 && !fs.isEmpty()) drawFluid(g, fs, bx, by + BAR_H - h, BAR_W, h);
+        for (int i = 1; i < 4; i++) {
+            int ly = by + BAR_H - i * BAR_H / 4;
+            g.fill(bx, ly, bx + (i == 2 ? 8 : 4), ly + 1, 0xFF8B8B8B);
+        }
+    }
+
+    private void drawFluid(GuiGraphicsExtractor g, FluidStack fs, int x, int y, int w, int h) {
         TextureAtlasSprite sprite = null;
         FluidModel model = Minecraft.getInstance().getModelManager().getFluidStateModelSet().get(fs.getFluid().defaultFluidState());
         sprite = model.stillMaterial().sprite();
         FluidVariant variant = fs.toVariant();
-        int color = be.getLevel() instanceof BlockAndTintGetter tintGetter
-        ? FluidVariantRendering.getColor(variant, tintGetter, be.getBlockPos())
+        int color = Minecraft.getInstance().level instanceof BlockAndTintGetter tintGetter
+        ? FluidVariantRendering.getColor(variant, tintGetter, Minecraft.getInstance().player.blockPosition())
         : FluidVariantRendering.getColor(variant);
         if ((color >>> 24) == 0) color |= 0xFF000000;
-        if (sprite == null) return 0xFF2F8FD8;
+        if (sprite == null) return;
         if ((color >>> 24) == 0) color |= 0xFF000000;
         g.enableScissor(x, y, x + w, y + h);
         
@@ -139,22 +136,29 @@ public class FluidTankScreen extends Screen {
         }
         
         g.disableScissor();
-        return color;
+    }
+
+    /** Szary zarys wiadra w pustym slocie (dolny slot: z cieczą). */
+    private static void drawBucketIcon(GuiGraphicsExtractor g, boolean full, int sx, int sy) {
+        int c = 0x60000000;
+        g.fill(sx + 4, sy + 2, sx + 12, sy + 3, c);
+        g.fill(sx + 3, sy + 3, sx + 4, sy + 5, c);
+        g.fill(sx + 12, sy + 3, sx + 13, sy + 5, c);
+        g.fill(sx + 2, sy + 5, sx + 14, sy + 7, c);
+        g.fill(sx + 3, sy + 7, sx + 13, sy + 12, c);
+        g.fill(sx + 4, sy + 12, sx + 12, sy + 14, c);
+        if (full) g.fill(sx + 4, sy + 6, sx + 12, sy + 8, 0x503F76E4);
+        g.fill(sx + 5, sy + 8, sx + 6, sy + 12, 0x30FFFFFF);
     }
 
     /** 12500 -> "12 500" */
     private static String fmt(long v) {
-        String s = Long.toString(v);
+        String t = Long.toString(v);
         StringBuilder b = new StringBuilder();
-        for (int i = 0; i < s.length(); i++) {
-            if (i > 0 && (s.length() - i) % 3 == 0) b.append(' ');
-            b.append(s.charAt(i));
+        for (int i = 0; i < t.length(); i++) {
+            if (i > 0 && (t.length() - i) % 3 == 0) b.append(' ');
+            b.append(t.charAt(i));
         }
         return b.toString();
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
     }
 }
