@@ -16,58 +16,61 @@ import pl.geesio.redcircuit.util.CableBlock;
  */
 public abstract class EncasedWireBlock extends CableBlock {
 
-    /** Połączenie z przewodem leżącym na ziemi obok: przewód w obudowie schodzi do ziemi (tylko wygląd). */
-    public static final BooleanProperty GROUND_NORTH = BooleanProperty.create("ground_north");
-    public static final BooleanProperty GROUND_SOUTH = BooleanProperty.create("ground_south");
-    public static final BooleanProperty GROUND_EAST = BooleanProperty.create("ground_east");
-    public static final BooleanProperty GROUND_WEST = BooleanProperty.create("ground_west");
+    /**
+     * Obok leży przewód na ziemi: przewód w obudowie schodzi do ziemi (tylko wygląd).
+     * Jedna właściwość zamiast czterech, żeby nie mnożyć liczby stanów bloku.
+     * Ramię w stronę takiego przewodu jest wtedy wyłączone w stanie, a połączenie logiczne daje {@link #linksTo}.
+     */
+    public static final BooleanProperty GROUND = BooleanProperty.create("ground");
 
     protected EncasedWireBlock(Properties properties, double thicknessPx) {
         super(properties, thicknessPx);
     }
 
-    public static BooleanProperty groundProp(Direction dir) {
-        return switch (dir) {
-            case NORTH -> GROUND_NORTH;
-            case SOUTH -> GROUND_SOUTH;
-            case EAST -> GROUND_EAST;
-            case WEST -> GROUND_WEST;
-            default -> null;
-        };
-    }
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(GROUND_NORTH, GROUND_SOUTH, GROUND_EAST, GROUND_WEST);
+        builder.add(GROUND);
     }
 
     @Override
     protected BlockState disconnected(BlockState state) {
-        return super.disconnected(state).setValue(GROUND_NORTH, false).setValue(GROUND_SOUTH, false)
-                .setValue(GROUND_EAST, false).setValue(GROUND_WEST, false);
+        return super.disconnected(state).setValue(GROUND, false);
     }
 
-    private BlockState withGround(BlockState state, Direction dir, BlockState neighbor) {
-        BooleanProperty p = groundProp(dir);
-        if (p == null) return state;
-        boolean g = isConnected(state, dir) && neighbor.getBlock() instanceof FaceWireBlock
-                && FaceWireBlock.hasFace(neighbor, Direction.DOWN);
-        return state.setValue(p, g);
+    private static boolean groundWire(BlockState neighbor) {
+        return neighbor.getBlock() instanceof FaceWireBlock && FaceWireBlock.hasFace(neighbor, Direction.DOWN);
+    }
+
+    private BlockState withGround(LevelAccessor level, BlockPos pos, BlockState state) {
+        boolean any = false;
+        for (Direction dir : Direction.Plane.HORIZONTAL) {
+            if (!isConnected(state, dir)) continue;
+            if (groundWire(level.getBlockState(pos.relative(dir)))) {
+                state = state.setValue(prop(dir), false);
+                any = true;
+            }
+        }
+        return state.setValue(GROUND, any);
+    }
+
+    /** Połączenie logiczne w kierunku {@code dir} (także z przewodem leżącym obok na ziemi). */
+    public boolean linksTo(LevelAccessor level, BlockPos pos, BlockState state, Direction dir) {
+        if (isConnected(state, dir)) return true;
+        if (!state.getValue(GROUND) || dir.getAxis().isVertical()) return false;
+        BlockPos np = pos.relative(dir);
+        BlockState ns = level.getBlockState(np);
+        return groundWire(ns) && canConnectTo(level, pos, state, dir, np, ns);
     }
 
     @Override
     public BlockState computeConnections(LevelAccessor level, BlockPos pos, BlockState state) {
-        state = super.computeConnections(level, pos, state);
-        for (Direction dir : Direction.Plane.HORIZONTAL) {
-            state = withGround(state, dir, level.getBlockState(pos.relative(dir)));
-        }
-        return state;
+        return withGround(level, pos, super.computeConnections(level, pos, state));
     }
 
     @Override
     protected BlockState updateShape(BlockState state, Direction dir, BlockState neighbor, LevelAccessor level, BlockPos pos, BlockPos neighborPos) {
-        return withGround(super.updateShape(state, dir, neighbor, level, pos, neighborPos), dir, neighbor);
+        return computeConnections(level, pos, state);
     }
 
     /** Rodzaj przewodu wg {@link WireTypes}. */
