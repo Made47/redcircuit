@@ -1,5 +1,8 @@
 package pl.geesio.redcircuit.energy;
 
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.Packet;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -29,6 +32,7 @@ public class FluidPipeBlockEntity extends BlockEntity {
         @Override
         protected void onContentsChanged() {
             setChanged();
+            syncClient();
         }
     };
     private final int[] inputCooldown = new int[6];
@@ -126,5 +130,33 @@ public class FluidPipeBlockEntity extends BlockEntity {
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         tank.readFromNBT(registries, tag.getCompound("Tank"));
+    }
+
+    private int syncKey = Integer.MIN_VALUE;
+
+    /** Wypełnienie 0..1 - do rysowania cieczy w rurze. */
+    public float fill() {
+        return tank.getFluidAmount() / (float) CAPACITY;
+    }
+
+    /** Wysyła zawartość do klienta, gdy zmieni się rodzaj płynu albo poziom (co 1/8). */
+    private void syncClient() {
+        if (level == null || level.isClientSide) return;
+        int key = tank.getFluidAmount() <= 0 ? 0
+                : 31 * System.identityHashCode(tank.getFluid().getFluid()) + 1 + tank.getFluidAmount() * 8 / CAPACITY;
+        if (key == syncKey) return;
+        syncKey = key;
+        BlockState s = getBlockState();
+        level.sendBlockUpdated(worldPosition, s, s, 2);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }
