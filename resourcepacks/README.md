@@ -7,5 +7,8 @@
 
 Wrzuć zip do folderu `resourcepacks` i włącz w Opcje → Paczki zasobów (nad paczką Faithful, jeśli jej używasz).
 
-Tekstury powstają automatycznie z tekstur 16x moda: `python3 faithful_upscale.py <textures> <wyjście> 2|4`
-(powiększenie z wygładzaniem tylko ukośnych schodków, cieniowanie krawędzi kształtów, delikatna faktura).
+Tekstury powstają z tekstur 16x moda według wytycznych Faithful 32x/64x: `python3 faithful_upscale.py <textures> <wyjście> 2|4`
+- tylko kolory z oryginalnej palety, szum scalony w czyste pola + delikatny liniowy dithering,
+- długie linie i obrysy 1 px w 32x / 2 px w 64x,
+- schodki na skosach wygładzone kolorem przejściowym z palety (anti-aliasing),
+- nity narysowane od nowa jako okrągłe z jasnym i ciemnym brzegiem.
