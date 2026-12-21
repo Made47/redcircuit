@@ -72,6 +72,11 @@ public class RedCircuitJeiPlugin implements IModPlugin {
         info(registration, ModBlocks.GOLD_FLUID_TANK.get(), "fluid_tank");
         info(registration, ModBlocks.DIAMOND_FLUID_TANK.get(), "fluid_tank");
         info(registration, ModBlocks.NETHERITE_FLUID_TANK.get(), "fluid_tank");
+        info(registration, ModItems.COPPER_TO_IRON_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registration, ModItems.IRON_TO_SILVER_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registration, ModItems.SILVER_TO_GOLD_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registration, ModItems.GOLD_TO_DIAMOND_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registration, ModItems.DIAMOND_TO_NETHERITE_TANK_UPGRADE.get(), "tank_upgrade");
         info(registration, ModBlocks.IRON_FLUID_TANK.get(), "fluid_tank");
         info(registration, ModBlocks.SILVER_FLUID_TANK.get(), "fluid_tank");
         info(registration, ModBlocks.GOLD_FLUID_TANK.get(), "fluid_tank");

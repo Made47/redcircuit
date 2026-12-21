@@ -458,5 +458,11 @@
   "block.redcircuit.silver_fluid_tank": "Srebrny zbiornik na ciecz",
   "block.redcircuit.gold_fluid_tank": "Złoty zbiornik na ciecz",
   "block.redcircuit.diamond_fluid_tank": "Diamentowy zbiornik na ciecz",
-  "block.redcircuit.netherite_fluid_tank": "Netherytowy zbiornik na ciecz"
+  "block.redcircuit.netherite_fluid_tank": "Netherytowy zbiornik na ciecz",
+  "item.redcircuit.copper_to_iron_tank_upgrade": "Ulepszenie zbiornika: z miedzianego na żelaznego",
+  "item.redcircuit.iron_to_silver_tank_upgrade": "Ulepszenie zbiornika: z żelaznego na srebrnego",
+  "item.redcircuit.silver_to_gold_tank_upgrade": "Ulepszenie zbiornika: z srebrnego na złotego",
+  "item.redcircuit.gold_to_diamond_tank_upgrade": "Ulepszenie zbiornika: z złotego na diamentowego",
+  "item.redcircuit.diamond_to_netherite_tank_upgrade": "Ulepszenie zbiornika: z diamentowego na netherytowego",
+  "jei.redcircuit.info.tank_upgrade": "PPM na postawiony zbiornik pasującego poziomu ulepsza go w miejscu. Ciecz zostaje w środku."
 }
