@@ -1,8 +1,27 @@
 {
-  "parent": "redcircuit:block/tube_center_east",
-  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/block",
   "textures": {
     "t": "redcircuit:block/tube_blue",
     "particle": "redcircuit:block/tube_blue"
-  }
+  },
+  "elements": [
+    {
+      "from": [
+        11.02,
+        5,
+        5
+      ],
+      "to": [
+        11.02,
+        11,
+        11
+      ],
+      "faces": {
+        "east": {
+          "texture": "#t"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
 }
