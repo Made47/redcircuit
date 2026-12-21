@@ -25,6 +25,7 @@ public class ItemBlockFluidTank extends ItemBlock {
         FluidStack fs = stack.hasTagCompound() ? FluidStack.loadFluidStackFromNBT(stack.getTagCompound().getCompoundTag("Fluid")) : null;
         String name = fs == null ? StatCollector.translateToLocal("message.redcircuit.pump_empty") : fs.getLocalizedName();
         tooltip.add(EnumChatFormatting.AQUA + StatCollector.translateToLocalFormatted("message.redcircuit.pipe", name,
-                fs == null ? 0 : fs.amount, TileFluidTank.CAPACITY));
+                fs == null ? 0 : fs.amount,
+                field_150939_a instanceof BlockFluidTank b ? b.capacity : TileFluidTank.CAPACITY));
     }
 }

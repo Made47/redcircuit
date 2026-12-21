@@ -41,6 +41,8 @@ public final class ModBlocks {
     public static Block powerMachineCasing, powerAlloyWire, encasedPowerAlloyWire, batteryBox, solarPanel, thermopile, generator,
             solidFuelGenerator, electricFurnace, macerator, sawmill, charger, powerAlloyFurnace, requester, manager, accelerator;
     public static Block pump, fluidPipe, fluidTank, blueprintTable;
+    /** Zbiorniki od miedzianego (fluidTank) do netherytowego. */
+    public static Block[] fluidTanks;
     /** Bramki w kolejności GateType. */
     public static final BlockGate[] GATES = new BlockGate[GateType.values().length];
 
@@ -161,6 +163,14 @@ public final class ModBlocks {
         fluidPipe = reg(new pl.geesio.redcircuit.fluid.BlockFluidPipe(), "fluid_pipe");
         fluidTank = new pl.geesio.redcircuit.fluid.BlockFluidTank();
         GameRegistry.registerBlock(fluidTank, pl.geesio.redcircuit.fluid.ItemBlockFluidTank.class, "fluid_tank");
+        String[] tiers = {"iron", "silver", "gold", "diamond", "netherite"};
+        fluidTanks = new Block[tiers.length + 1];
+        fluidTanks[0] = fluidTank;
+        for (int i = 0; i < tiers.length; i++) {
+            String n = tiers[i] + "_fluid_tank";
+            fluidTanks[i + 1] = new pl.geesio.redcircuit.fluid.BlockFluidTank(n, 32_000 << i);
+            GameRegistry.registerBlock(fluidTanks[i + 1], pl.geesio.redcircuit.fluid.ItemBlockFluidTank.class, n);
+        }
         GameRegistry.registerTileEntity(pl.geesio.redcircuit.fluid.TilePump.class, "redcircuit:pump");
         GameRegistry.registerTileEntity(pl.geesio.redcircuit.fluid.TileFluidPipe.class, "redcircuit:fluid_pipe");
         GameRegistry.registerTileEntity(pl.geesio.redcircuit.fluid.TileFluidTank.class, "redcircuit:fluid_tank");

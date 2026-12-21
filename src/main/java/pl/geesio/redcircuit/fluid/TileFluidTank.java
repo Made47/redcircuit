@@ -27,9 +27,24 @@ public class TileFluidTank extends TileEntity implements IFluidHandler {
     /** Rozbity przez gracza w trybie kreatywnym - bez przedmiotu. */
     public boolean noDrop;
 
+    public TileFluidTank() {
+    }
+
+    public TileFluidTank(int capacity) {
+        tank.setCapacity(capacity);
+    }
+
+    /** Pojemność wg rodzaju zbiornika (po wczytaniu świata płytka powstaje bez parametru). */
+    private void syncCapacity() {
+        if (worldObj != null && getBlockType() instanceof BlockFluidTank b && tank.getCapacity() != b.capacity) {
+            tank.setCapacity(b.capacity);
+        }
+    }
+
     /** Wypełnienie 0..1 (rysowanie, komparator). */
     public float fill() {
-        return tank.getFluidAmount() / (float) CAPACITY;
+        syncCapacity();
+        return tank.getFluidAmount() / (float) tank.getCapacity();
     }
 
     public int lightLevel() {
@@ -39,6 +54,7 @@ public class TileFluidTank extends TileEntity implements IFluidHandler {
 
     @Override
     public void updateEntity() {
+        syncCapacity();
         if (worldObj.isRemote) return;
         // Grawitacja: ciecz spływa do zbiornika poniżej (gazy zostają)
         if (tank.getFluidAmount() > 0 && worldObj.getTotalWorldTime() % 5 == 0 && !tank.getFluid().getFluid().isGaseous(tank.getFluid())

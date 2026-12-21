@@ -32,9 +32,19 @@ public class BlockFluidTank extends Block {
     @SideOnly(Side.CLIENT)
     private IIcon top;
 
+    /** Nazwa (do tekstur i tłumaczeń) i pojemność w mB. */
+    public final String name;
+    public final int capacity;
+
     public BlockFluidTank() {
+        this("fluid_tank", TileFluidTank.CAPACITY);
+    }
+
+    public BlockFluidTank(String name, int capacity) {
         super(Material.glass);
-        setBlockName(RedCircuit.MODID + ".fluid_tank");
+        this.name = name;
+        this.capacity = capacity;
+        setBlockName(RedCircuit.MODID + "." + name);
         setHardness(1.5F);
         setStepSound(soundTypeGlass);
         setLightOpacity(0);
@@ -53,7 +63,7 @@ public class BlockFluidTank extends Block {
 
     @Override
     public TileEntity createTileEntity(World world, int meta) {
-        return new TileFluidTank();
+        return new TileFluidTank(capacity);
     }
 
     @Override
@@ -76,7 +86,7 @@ public class BlockFluidTank extends Block {
         }
         if (!world.isRemote) {
             player.addChatComponentMessage(new ChatComponentTranslation("message.redcircuit.pipe",
-                    FluidUtil.name(t.tank.getFluid()), t.tank.getFluidAmount(), TileFluidTank.CAPACITY));
+                    FluidUtil.name(t.tank.getFluid()), t.tank.getFluidAmount(), capacity));
         }
         return true;
     }
@@ -147,8 +157,8 @@ public class BlockFluidTank extends Block {
     @Override
     @SideOnly(Side.CLIENT)
     public void registerBlockIcons(IIconRegister reg) {
-        blockIcon = reg.registerIcon(RedCircuit.MODID + ":fluid_tank_side");
-        top = reg.registerIcon(RedCircuit.MODID + ":fluid_tank_top");
+        blockIcon = reg.registerIcon(RedCircuit.MODID + ":" + name + "_side");
+        top = reg.registerIcon(RedCircuit.MODID + ":" + name + "_top");
     }
 
     @Override
