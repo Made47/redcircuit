@@ -79,6 +79,7 @@ public class RedCircuitClient {
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.MACERATOR.get(), MaceratorScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.SAWMILL.get(), SawmillScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.BATTERY_BOX.get(), BatteryBoxScreen::new);
+        net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.FLUID_TANK.get(), FluidTankScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.CHARGER.get(), ChargerScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.SOLID_FUEL_GENERATOR.get(), FuelGeneratorScreen::new);
         net.minecraft.client.gui.screens.MenuScreens.register(ModMenus.BLUEPRINT_TABLE.get(), BlueprintTableScreen::new);
