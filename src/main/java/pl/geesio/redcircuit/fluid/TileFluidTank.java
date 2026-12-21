@@ -1,5 +1,6 @@
 package pl.geesio.redcircuit.fluid;
 
+import net.minecraft.item.ItemStack;
 import net.minecraft.nbt.NBTTagCompound;
 import net.minecraft.network.NetworkManager;
 import net.minecraft.network.Packet;
@@ -17,7 +18,7 @@ import net.minecraftforge.fluids.IFluidHandler;
  * Zbiornik na ciecz: 16 000 mB (16 wiader). Ciecz spływa do zbiornika postawionego pod spodem.
  * Zawartość zostaje w przedmiocie po rozbiciu bloku.
  */
-public class TileFluidTank extends TileEntity implements IFluidHandler {
+public class TileFluidTank extends TileEntity implements IFluidHandler, net.minecraft.inventory.IInventory {
     public static final int CAPACITY = 16_000;
     private static final int FLOW_DOWN = 1_000;
 
@@ -63,6 +64,7 @@ public class TileFluidTank extends TileEntity implements IFluidHandler {
             int accepted = below.tank.fill(moving, true);
             if (accepted > 0) tank.drain(accepted, true);
         }
+        processBuckets();
         checkChanged();
     }
 
@@ -90,11 +92,27 @@ public class TileFluidTank extends TileEntity implements IFluidHandler {
     public void writeToNBT(NBTTagCompound tag) {
         super.writeToNBT(tag);
         tag.setTag("Tank", tank.writeToNBT(new NBTTagCompound()));
+        net.minecraft.nbt.NBTTagList list = new net.minecraft.nbt.NBTTagList();
+        for (int i = 0; i < slots.length; i++) {
+            if (slots[i] == null) continue;
+            NBTTagCompound st = new NBTTagCompound();
+            st.setByte("Slot", (byte) i);
+            slots[i].writeToNBT(st);
+            list.appendTag(st);
+        }
+        tag.setTag("Items", list);
     }
 
     @Override
     public void readFromNBT(NBTTagCompound tag) {
         super.readFromNBT(tag);
+        java.util.Arrays.fill(slots, null);
+        net.minecraft.nbt.NBTTagList list = tag.getTagList("Items", 10);
+        for (int i = 0; i < list.tagCount(); i++) {
+            NBTTagCompound st = list.getCompoundTagAt(i);
+            int s = st.getByte("Slot");
+            if (s >= 0 && s < slots.length) slots[s] = ItemStack.loadItemStackFromNBT(st);
+        }
         tank.setFluid(null);
         tank.readFromNBT(tag.getCompoundTag("Tank"));
     }
@@ -145,5 +163,111 @@ public class TileFluidTank extends TileEntity implements IFluidHandler {
     @Override
     public FluidTankInfo[] getTankInfo(ForgeDirection from) {
         return new FluidTankInfo[]{tank.getInfo()};
+    }
+
+    // ------------------------------------------------------------------ sloty na wiadra (jak w akumulatorze)
+
+    /** Górny slot napełnia wiadro ze zbiornika, dolny wylewa wiadro do zbiornika. */
+    public static final int DRAIN = 0, FILL = 1;
+    private final ItemStack[] slots = new ItemStack[2];
+
+    private void processBuckets() {
+        ItemStack full = slots[FILL];
+        if (full != null && !net.minecraftforge.fluids.FluidContainerRegistry.isEmptyContainer(full)) {
+            FluidStack c = net.minecraftforge.fluids.FluidContainerRegistry.getFluidForFilledItem(full);
+            ItemStack emptied = net.minecraftforge.fluids.FluidContainerRegistry.drainFluidContainer(full);
+            if (c != null && emptied != null && tank.fill(c, false) == c.amount) {
+                tank.fill(c, true);
+                slots[FILL] = emptied;
+                markDirty();
+            }
+        }
+        ItemStack empty = slots[DRAIN];
+        if (empty != null && tank.getFluid() != null && net.minecraftforge.fluids.FluidContainerRegistry.isEmptyContainer(empty)) {
+            ItemStack filled = net.minecraftforge.fluids.FluidContainerRegistry.fillFluidContainer(tank.getFluid(), empty);
+            FluidStack c = filled == null ? null : net.minecraftforge.fluids.FluidContainerRegistry.getFluidForFilledItem(filled);
+            if (c != null) {
+                FluidStack d = tank.drain(c.amount, false);
+                if (d != null && d.amount == c.amount) {
+                    tank.drain(c.amount, true);
+                    slots[DRAIN] = filled;
+                    markDirty();
+                }
+            }
+        }
+    }
+
+    public void dropBuckets() {
+        for (int i = 0; i < slots.length; i++) {
+            if (slots[i] == null) continue;
+            net.minecraft.entity.item.EntityItem e = new net.minecraft.entity.item.EntityItem(worldObj, xCoord + 0.5, yCoord + 0.5, zCoord + 0.5, slots[i]);
+            worldObj.spawnEntityInWorld(e);
+            slots[i] = null;
+        }
+    }
+
+    @Override
+    public int getSizeInventory() {
+        return slots.length;
+    }
+
+    @Override
+    public ItemStack getStackInSlot(int i) {
+        return slots[i];
+    }
+
+    @Override
+    public ItemStack decrStackSize(int i, int n) {
+        if (slots[i] == null) return null;
+        ItemStack out = slots[i].splitStack(n);
+        if (slots[i].stackSize <= 0) slots[i] = null;
+        markDirty();
+        return out;
+    }
+
+    @Override
+    public ItemStack getStackInSlotOnClosing(int i) {
+        return null;
+    }
+
+    @Override
+    public void setInventorySlotContents(int i, ItemStack stack) {
+        slots[i] = stack;
+        markDirty();
+    }
+
+    @Override
+    public String getInventoryName() {
+        return getBlockType().getUnlocalizedName() + ".name";
+    }
+
+    @Override
+    public boolean hasCustomInventoryName() {
+        return false;
+    }
+
+    @Override
+    public int getInventoryStackLimit() {
+        return 1;
+    }
+
+    @Override
+    public boolean isUseableByPlayer(net.minecraft.entity.player.EntityPlayer player) {
+        return worldObj.getTileEntity(xCoord, yCoord, zCoord) == this && player.getDistanceSq(xCoord + 0.5, yCoord + 0.5, zCoord + 0.5) <= 64;
+    }
+
+    @Override
+    public void openInventory() {
+    }
+
+    @Override
+    public void closeInventory() {
+    }
+
+    @Override
+    public boolean isItemValidForSlot(int i, ItemStack stack) {
+        if (stack == null) return false;
+        boolean empty = net.minecraftforge.fluids.FluidContainerRegistry.isEmptyContainer(stack);
+        return i == DRAIN ? empty : !empty && net.minecraftforge.fluids.FluidContainerRegistry.isFilledContainer(stack);
     }
 }

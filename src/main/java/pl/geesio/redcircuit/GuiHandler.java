@@ -16,6 +16,7 @@ public class GuiHandler implements IGuiHandler {
     /** Maszyny energii (TileEnergyInv). */
     public static final int MACHINE = 2;
     public static final int BLUEPRINT_TABLE = 3;
+    public static final int FLUID_TANK = 4;
 
     @Override
     public Object getServerGuiElement(int id, EntityPlayer player, World world, int x, int y, int z) {
@@ -31,6 +32,9 @@ public class GuiHandler implements IGuiHandler {
         }
         if (id == BLUEPRINT_TABLE && te instanceof pl.geesio.redcircuit.craft.TileBlueprintTable b) {
             return new pl.geesio.redcircuit.craft.ContainerBlueprintTable(player.inventory, b);
+        }
+        if (id == FLUID_TANK && te instanceof pl.geesio.redcircuit.fluid.TileFluidTank t) {
+            return new pl.geesio.redcircuit.fluid.ContainerFluidTank(player.inventory, t);
         }
         return null;
     }
@@ -49,6 +53,9 @@ public class GuiHandler implements IGuiHandler {
         }
         if (id == BLUEPRINT_TABLE && te instanceof pl.geesio.redcircuit.craft.TileBlueprintTable b) {
             return new pl.geesio.redcircuit.client.GuiBlueprintTable(player.inventory, b);
+        }
+        if (id == FLUID_TANK && te instanceof pl.geesio.redcircuit.fluid.TileFluidTank t) {
+            return new pl.geesio.redcircuit.client.GuiFluidTank(player.inventory, t);
         }
         return null;
     }

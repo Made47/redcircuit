@@ -21,7 +21,4 @@ public class CommonProxy {
     public void openFrequencyGui(int target, int x, int y, int z, int frequency, String titleKey) {
     }
 
-    /** Okno zbiornika na ciecz (tylko klient). */
-    public void openFluidTankGui(int x, int y, int z) {
-    }
 }

@@ -45,8 +45,4 @@ public class ClientProxy extends CommonProxy {
         Minecraft.getMinecraft().displayGuiScreen(new pl.geesio.redcircuit.client.GuiFrequency(target, x, y, z, frequency, titleKey));
     }
 
-    @Override
-    public void openFluidTankGui(int x, int y, int z) {
-        Minecraft.getMinecraft().displayGuiScreen(new pl.geesio.redcircuit.client.GuiFluidTank(x, y, z));
-    }
 }

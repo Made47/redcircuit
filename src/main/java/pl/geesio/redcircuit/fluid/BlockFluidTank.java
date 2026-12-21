@@ -84,7 +84,7 @@ public class BlockFluidTank extends Block {
             if (world.isRemote) return net.minecraftforge.fluids.FluidContainerRegistry.isContainer(player.getHeldItem());
             return FluidUtil.interact(player, t.tank);
         }
-        if (world.isRemote) pl.geesio.redcircuit.RedCircuit.proxy.openFluidTankGui(x, y, z);
+        if (!world.isRemote) player.openGui(pl.geesio.redcircuit.RedCircuit.instance, pl.geesio.redcircuit.GuiHandler.FLUID_TANK, world, x, y, z);
         return true;
     }
 
@@ -126,6 +126,7 @@ public class BlockFluidTank extends Block {
     @Override
     public void breakBlock(World world, int x, int y, int z, Block block, int meta) {
         TileFluidTank t = tile(world, x, y, z);
+        if (t != null && !world.isRemote) t.dropBuckets();
         if (t != null && !t.noDrop && !world.isRemote) {
             ItemStack drop = new ItemStack(this);
             FluidStack fs = t.tank.getFluid();
