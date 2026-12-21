@@ -73,6 +73,11 @@ public class RedCircuitJeiPlugin implements IModPlugin {
         info(registration, ModItems.ELECTRIC_CHAINSAW.get(), "electric_chainsaw");
         info(registration, ModItems.MULTIMETER.get(), "multimeter");
         info(registration, ModBlocks.FLUID_TANK.get(), "fluid_tank");
+        info(registration, ModBlocks.IRON_FLUID_TANK.get(), "fluid_tank");
+        info(registration, ModBlocks.SILVER_FLUID_TANK.get(), "fluid_tank");
+        info(registration, ModBlocks.GOLD_FLUID_TANK.get(), "fluid_tank");
+        info(registration, ModBlocks.DIAMOND_FLUID_TANK.get(), "fluid_tank");
+        info(registration, ModBlocks.NETHERITE_FLUID_TANK.get(), "fluid_tank");
         info(registration, ModBlocks.WIRELESS_TRANSMITTER.get(), "wireless_transmitter");
         info(registration, ModBlocks.WIRELESS_RECEIVER.get(), "wireless_receiver");
         info(registration, ModItems.WIRELESS_REMOTE.get(), "wireless_remote");

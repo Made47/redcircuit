@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "redcircuit:block/iron_fluid_tank"
+    }
+  }
+}
