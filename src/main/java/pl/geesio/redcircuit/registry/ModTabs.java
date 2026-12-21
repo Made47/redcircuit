@@ -59,7 +59,7 @@ public final class ModTabs {
             "igniter", "assembler", "ejector", "deployer", "block_breaker");
     private static final Set<String> ENERGY_IDS = Set.of("power_alloy_wire", "encased_power_alloy_wire", "solar_panel", "solid_fuel_generator",
             "thermopile", "generator", "windmill", "water_wheel", "battery_box", "battery", "charger",
-            "electric_furnace", "macerator", "sawmill", "power_alloy_furnace", "power_circuit", "pump", "fluid_pipe", "fluid_tank");
+            "electric_furnace", "macerator", "sawmill", "power_alloy_furnace", "power_circuit", "pump", "fluid_pipe", "fluid_tank", "iron_fluid_tank", "silver_fluid_tank", "gold_fluid_tank", "diamond_fluid_tank", "netherite_fluid_tank");
     private static final Set<String> TOOLS_IDS = Set.of("screwdriver", "wire_cutters", "multimeter", "electric_drill",
             "electric_chainsaw", "alloy_furnace", "blueprint_table", "blank_plan", "plan", "wireless_remote");
 

@@ -233,7 +233,7 @@
   "jade.redcircuit.wireless_on": "Active",
   "jade.redcircuit.wireless_off": "Inactive",
   "config.jade.plugin_redcircuit.wireless": "RedCircuit: wireless redstone",
-  "block.redcircuit.fluid_tank": "Fluid Tank",
+  "block.redcircuit.fluid_tank": "Copper Fluid Tank",
   "block.redcircuit.charger": "Charger",
   "item.redcircuit.electric_drill": "Electric Drill",
   "item.redcircuit.electric_chainsaw": "Electric Chainsaw",
@@ -331,7 +331,7 @@
   "jei.redcircuit.info.wireless_transmitter": "Place it on a block. Right-click sets the frequency (1-5000). While it receives a redstone signal it transmits on that frequency - everywhere, also in other dimensions and unloaded chunks.",
   "jei.redcircuit.info.wireless_receiver": "Right-click sets the frequency. Outputs a redstone signal (15) on all sides while any transmitter or remote is active on its frequency.",
   "jei.redcircuit.info.wireless_remote": "Hold right-click to transmit on its frequency (like holding a button). Shift + right-click sets the frequency.",
-  "jei.redcircuit.info.fluid_tank": "Holds 16 buckets of one fluid. Right-click with a bucket to fill or empty it, with an empty hand to see the contents. Pipes and pumps connect from every side; fluid flows down into a tank placed below. Keeps its contents when broken. Comparators read the level, glowing fluids (lava) give light.",
+  "jei.redcircuit.info.fluid_tank": "Holds one fluid: copper 16, iron 32, silver 64, gold 128, diamond 256, netherite 512 buckets. Each tier is crafted from the previous one. The glass walls show the fluid and its level. Right-click with a bucket to fill or empty it, with an empty hand to see the contents. Pipes and pumps connect from every side; fluid flows down into a tank placed below. Keeps its contents when broken. Comparators read the level, glowing fluids (lava) give light.",
   "jei.redcircuit.info.sawmill": "Cuts logs and stems into 6 planks (instead of 4) plus sawdust, and planks into 3 sticks. Uses 12 FE/t; has a battery slot. Sawdust burns in furnaces and 3 sawdust make 2 paper. Custom recipes: type redcircuit:sawing.",
   "jei.redcircuit.info.macerator": "Grinds ores and raw ores into 2 dusts (10% chance of a third), ingots into 1 dust, and also cobblestone, gravel, bones, blaze rods, wool and more. Dusts smelt into ingots. Uses 16 FE/t; has a battery slot. Hoppers insert from any side and take results out. Custom recipes: type redcircuit:macerating.",
   "jei.redcircuit.info.solid_fuel_generator": "Burns anything that works in a furnace (coal, wood, lava buckets...) and makes 20 FE/t while burning: one coal gives 32,000 FE. Pushes energy into neighbouring blocks (400 FE/t per side). Stops burning when its 20,000 FE buffer is full or when it gets a redstone signal. Hoppers insert fuel from the top/sides; empty buckets come out of the bottom.",
@@ -453,5 +453,10 @@
   "tag.item.c.wires.iron": "Iron Wires",
   "emi.category.redcircuit.alloying": "Alloy Furnace",
   "emi.category.redcircuit.macerating": "Macerator",
-  "emi.category.redcircuit.sawing": "Sawmill"
+  "emi.category.redcircuit.sawing": "Sawmill",
+  "block.redcircuit.iron_fluid_tank": "Iron Fluid Tank",
+  "block.redcircuit.silver_fluid_tank": "Silver Fluid Tank",
+  "block.redcircuit.gold_fluid_tank": "Gold Fluid Tank",
+  "block.redcircuit.diamond_fluid_tank": "Diamond Fluid Tank",
+  "block.redcircuit.netherite_fluid_tank": "Netherite Fluid Tank"
 }
