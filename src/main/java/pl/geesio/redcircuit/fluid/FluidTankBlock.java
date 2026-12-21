@@ -110,7 +110,7 @@ public class FluidTankBlock extends Block implements EntityBlock {
     /** Opis przedmiotu zbiornika (wywoływany przez BlockItem w ModItems - bloki nie mają już własnych podpowiedzi). */
     public static void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
         SimpleFluidContent content = stack.getOrDefault(ModDataComponents.FLUID.get(), SimpleFluidContent.EMPTY);
-        tooltip.accept(describe(content.copy(), capacity).copy().withStyle(ChatFormatting.AQUA));
+        tooltip.accept(describe(content.copy(), capacityOf(stack)).copy().withStyle(ChatFormatting.AQUA));
     }
 
     @Override
@@ -121,5 +121,10 @@ public class FluidTankBlock extends Block implements EntityBlock {
     @Override
     protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return 1.0f;
+    }
+
+    private static int capacityOf(ItemStack stack) {
+        return stack.getItem() instanceof net.minecraft.world.item.BlockItem bi && bi.getBlock() instanceof FluidTankBlock b
+                ? b.capacity() : FluidTankBlockEntity.CAPACITY;
     }
 }
