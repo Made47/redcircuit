@@ -34,7 +34,7 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("charger", () -> FabricBlockEntityTypeBuilder.create(pl.geesio.redcircuit.energy.ChargerBlockEntity::new, ModBlocks.CHARGER.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<pl.geesio.redcircuit.fluid.FluidTankBlockEntity>> FLUID_TANK =
-            BLOCK_ENTITIES.register("fluid_tank", () -> FabricBlockEntityTypeBuilder.create(pl.geesio.redcircuit.fluid.FluidTankBlockEntity::new, ModBlocks.FLUID_TANK.get()).build());
+            BLOCK_ENTITIES.register("fluid_tank", () -> FabricBlockEntityTypeBuilder.create(pl.geesio.redcircuit.fluid.FluidTankBlockEntity::new, ModBlocks.FLUID_TANK.get(), ModBlocks.IRON_FLUID_TANK.get(), ModBlocks.SILVER_FLUID_TANK.get(), ModBlocks.GOLD_FLUID_TANK.get(), ModBlocks.DIAMOND_FLUID_TANK.get(), ModBlocks.NETHERITE_FLUID_TANK.get()).build());
 
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<pl.geesio.redcircuit.wireless.WirelessBlockEntity>> WIRELESS =
             BLOCK_ENTITIES.register("wireless", () -> FabricBlockEntityTypeBuilder.create(pl.geesio.redcircuit.wireless.WirelessBlockEntity::new, ModBlocks.WIRELESS_TRANSMITTER.get(), ModBlocks.WIRELESS_RECEIVER.get()).build());

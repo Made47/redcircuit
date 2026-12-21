@@ -27,10 +27,15 @@ import pl.geesio.redcircuit.registry.ModDataComponents;
  */
 public class FluidTankBlockEntity extends BlockEntity {
     public static final int CAPACITY = 16_000;
+
+    /** Pojemność zależna od rodzaju zbiornika (miedziany, żelazny, ...). */
+    public static int capacityOf(BlockState state) {
+        return state.getBlock() instanceof FluidTankBlock b ? b.capacity() : CAPACITY;
+    }
     private static final int FLOW_DOWN = 1_000;
 
     private int lastLight = -1;
-    private final FluidTank tank = new FluidTank(CAPACITY) {
+    private final FluidTank tank = new FluidTank(capacityOf(getBlockState())) {
         @Override
         protected void onContentsChanged() {
             changed();
@@ -47,7 +52,7 @@ public class FluidTankBlockEntity extends BlockEntity {
 
     /** Wypełnienie 0..1 (do renderowania i komparatora). */
     public float fill() {
-        return tank.getFluidAmount() / (float) CAPACITY;
+        return tank.getFluidAmount() / (float) capacityOf(getBlockState());
     }
 
     public int lightLevel() {
