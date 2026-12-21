@@ -50,302 +50,1154 @@
     },
     {
       "when": {
-        "OR": [
-          {
-            "north": "false",
-            "east": "true"
-          },
-          {
-            "north": "false",
-            "west": "true"
-          }
-        ]
+        "up": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true",
+        "east": "true"
       },
       "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_north_u"
+        "model": "redcircuit:block/fluid_pipe_center_up_0"
       }
     },
     {
       "when": {
-        "OR": [
-          {
-            "north": "false",
-            "east": "false",
-            "west": "false",
-            "up": "true"
-          },
-          {
-            "north": "false",
-            "east": "false",
-            "west": "false",
-            "down": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_north_v"
-      }
-    },
-    {
-      "when": {
+        "up": "false",
         "north": "false",
-        "east": "false",
-        "west": "false",
+        "south": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_1"
+      }
+    },
+    {
+      "when": {
         "up": "false",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_north"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "south": "false",
-            "east": "true"
-          },
-          {
-            "south": "false",
-            "west": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_south_u"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "south": "false",
-            "east": "false",
-            "west": "false",
-            "up": "true"
-          },
-          {
-            "south": "false",
-            "east": "false",
-            "west": "false",
-            "down": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_south_v"
-      }
-    },
-    {
-      "when": {
+        "north": "true",
         "south": "false",
-        "east": "false",
-        "west": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_2"
+      }
+    },
+    {
+      "when": {
         "up": "false",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_south"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "east": "false",
-            "north": "true"
-          },
-          {
-            "east": "false",
-            "south": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_east_u"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "east": "false",
-            "north": "false",
-            "south": "false",
-            "up": "true"
-          },
-          {
-            "east": "false",
-            "north": "false",
-            "south": "false",
-            "down": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_east_v"
-      }
-    },
-    {
-      "when": {
-        "east": "false",
         "north": "false",
         "south": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_3"
+      }
+    },
+    {
+      "when": {
         "up": "false",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_east"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "west": "false",
-            "north": "true"
-          },
-          {
-            "west": "false",
-            "south": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_west_u"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "west": "false",
-            "north": "false",
-            "south": "false",
-            "up": "true"
-          },
-          {
-            "west": "false",
-            "north": "false",
-            "south": "false",
-            "down": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_west_v"
-      }
-    },
-    {
-      "when": {
+        "north": "true",
+        "south": "true",
         "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_4"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_5"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_6"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
         "north": "false",
         "south": "false",
-        "up": "false",
-        "down": "false"
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_west"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "up": "false",
-            "east": "true"
-          },
-          {
-            "up": "false",
-            "west": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_up_u"
-      }
-    },
-    {
-      "when": {
-        "OR": [
-          {
-            "up": "false",
-            "east": "false",
-            "west": "false",
-            "north": "true"
-          },
-          {
-            "up": "false",
-            "east": "false",
-            "west": "false",
-            "south": "true"
-          }
-        ]
-      },
-      "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_up_v"
-      }
-    },
-    {
-      "when": {
-        "up": "false",
-        "east": "false",
         "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_7"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_8"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
         "north": "false",
-        "south": "false"
+        "south": "true",
+        "west": "true",
+        "east": "false"
       },
       "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_up"
+        "model": "redcircuit:block/fluid_pipe_center_up_9"
       }
     },
     {
       "when": {
-        "OR": [
-          {
-            "down": "false",
-            "east": "true"
-          },
-          {
-            "down": "false",
-            "west": "true"
-          }
-        ]
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "true",
+        "east": "false"
       },
       "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_down_u"
+        "model": "redcircuit:block/fluid_pipe_center_up_10"
       }
     },
     {
       "when": {
-        "OR": [
-          {
-            "down": "false",
-            "east": "false",
-            "west": "false",
-            "north": "true"
-          },
-          {
-            "down": "false",
-            "east": "false",
-            "west": "false",
-            "south": "true"
-          }
-        ]
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "true",
+        "east": "false"
       },
       "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_down_v"
+        "model": "redcircuit:block/fluid_pipe_center_up_11"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_12"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_13"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "true",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_14"
+      }
+    },
+    {
+      "when": {
+        "up": "false",
+        "north": "false",
+        "south": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_up_15"
       }
     },
     {
       "when": {
         "down": "false",
-        "east": "false",
+        "south": "true",
+        "north": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_0"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_1"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_2"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_3"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
         "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_4"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_5"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_6"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_7"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_8"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_9"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_10"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_11"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_12"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_13"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "true",
+        "north": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_14"
+      }
+    },
+    {
+      "when": {
+        "down": "false",
+        "south": "false",
+        "north": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_down_15"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_0"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_1"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_2"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_3"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_4"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_5"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_6"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_7"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_8"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_9"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_10"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "true",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_11"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_12"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "true",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_13"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "true",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_14"
+      }
+    },
+    {
+      "when": {
+        "north": "false",
+        "up": "false",
+        "down": "false",
+        "east": "false",
+        "west": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_north_15"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_0"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_1"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_2"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_3"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_4"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_5"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_6"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_7"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_8"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_9"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_10"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "true",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_11"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_12"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "true",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_13"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "true",
+        "down": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_14"
+      }
+    },
+    {
+      "when": {
+        "south": "false",
+        "up": "false",
+        "down": "false",
+        "west": "false",
+        "east": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_south_15"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_0"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_1"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_2"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_3"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_4"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_5"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_6"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_7"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_8"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_9"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_10"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "true",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_11"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "true",
         "north": "false",
         "south": "false"
       },
       "apply": {
-        "model": "redcircuit:block/fluid_pipe_center_down"
+        "model": "redcircuit:block/fluid_pipe_center_west_12"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "true",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_13"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "true",
+        "down": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_14"
+      }
+    },
+    {
+      "when": {
+        "west": "false",
+        "up": "false",
+        "down": "false",
+        "north": "false",
+        "south": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_west_15"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_0"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_1"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_2"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_3"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_4"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_5"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_6"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_7"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_8"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_9"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_10"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "true",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_11"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_12"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "true",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_13"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "true",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_14"
+      }
+    },
+    {
+      "when": {
+        "east": "false",
+        "up": "false",
+        "down": "false",
+        "south": "false",
+        "north": "false"
+      },
+      "apply": {
+        "model": "redcircuit:block/fluid_pipe_center_east_15"
       }
     }
   ]
