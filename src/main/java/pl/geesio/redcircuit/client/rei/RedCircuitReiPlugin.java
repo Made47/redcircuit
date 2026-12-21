@@ -83,6 +83,11 @@ public class RedCircuitReiPlugin implements REIClientPlugin {
         info(registry, ModBlocks.GOLD_FLUID_TANK.get(), "fluid_tank");
         info(registry, ModBlocks.DIAMOND_FLUID_TANK.get(), "fluid_tank");
         info(registry, ModBlocks.NETHERITE_FLUID_TANK.get(), "fluid_tank");
+        info(registry, ModItems.COPPER_TO_IRON_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registry, ModItems.IRON_TO_SILVER_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registry, ModItems.SILVER_TO_GOLD_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registry, ModItems.GOLD_TO_DIAMOND_TANK_UPGRADE.get(), "tank_upgrade");
+        info(registry, ModItems.DIAMOND_TO_NETHERITE_TANK_UPGRADE.get(), "tank_upgrade");
         info(registry, ModBlocks.WIRELESS_TRANSMITTER.get(), "wireless_transmitter");
         info(registry, ModBlocks.WIRELESS_RECEIVER.get(), "wireless_receiver");
         info(registry, ModItems.WIRELESS_REMOTE.get(), "wireless_remote");
