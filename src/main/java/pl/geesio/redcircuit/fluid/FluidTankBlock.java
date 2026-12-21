@@ -80,7 +80,7 @@ public class FluidTankBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level.isClientSide()) pl.geesio.redcircuit.client.FluidTankScreen.open(pos);
+        if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) player.openMenu(be);
         return InteractionResult.SUCCESS;
     }
 

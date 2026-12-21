@@ -69,6 +69,7 @@ public class RedCircuitClient {
         SCREENS.registerScreen(ModMenus.MACERATOR, MaceratorScreen::new);
         SCREENS.registerScreen(ModMenus.SAWMILL, SawmillScreen::new);
         SCREENS.registerScreen(ModMenus.BATTERY_BOX, BatteryBoxScreen::new);
+        SCREENS.registerScreen(ModMenus.FLUID_TANK, FluidTankScreen::new);
         SCREENS.registerScreen(ModMenus.CHARGER, ChargerScreen::new);
         SCREENS.registerScreen(ModMenus.SOLID_FUEL_GENERATOR, FuelGeneratorScreen::new);
         SCREENS.registerScreen(ModMenus.BLUEPRINT_TABLE, BlueprintTableScreen::new);
