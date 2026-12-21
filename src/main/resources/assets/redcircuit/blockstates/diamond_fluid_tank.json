@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "redcircuit:block/diamond_fluid_tank"
+    }
+  }
+}
