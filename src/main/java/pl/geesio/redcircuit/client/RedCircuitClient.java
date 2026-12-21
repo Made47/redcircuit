@@ -79,6 +79,7 @@ public class RedCircuitClient implements ClientModInitializer {
         MenuScreens.register(ModMenus.MACERATOR.get(), MaceratorScreen::new);
         MenuScreens.register(ModMenus.SAWMILL.get(), SawmillScreen::new);
         MenuScreens.register(ModMenus.BATTERY_BOX.get(), BatteryBoxScreen::new);
+        MenuScreens.register(ModMenus.FLUID_TANK.get(), FluidTankScreen::new);
         MenuScreens.register(ModMenus.CHARGER.get(), ChargerScreen::new);
         MenuScreens.register(ModMenus.SOLID_FUEL_GENERATOR.get(), FuelGeneratorScreen::new);
         MenuScreens.register(ModMenus.BLUEPRINT_TABLE.get(), BlueprintTableScreen::new);
