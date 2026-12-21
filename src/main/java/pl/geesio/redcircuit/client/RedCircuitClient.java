@@ -62,6 +62,7 @@ public class RedCircuitClient {
         event.register(ModMenus.MACERATOR.get(), MaceratorScreen::new);
         event.register(ModMenus.SAWMILL.get(), SawmillScreen::new);
         event.register(ModMenus.BATTERY_BOX.get(), BatteryBoxScreen::new);
+        event.register(ModMenus.FLUID_TANK.get(), FluidTankScreen::new);
         event.register(ModMenus.CHARGER.get(), ChargerScreen::new);
         event.register(ModMenus.SOLID_FUEL_GENERATOR.get(), FuelGeneratorScreen::new);
         event.register(ModMenus.BLUEPRINT_TABLE.get(), BlueprintTableScreen::new);
