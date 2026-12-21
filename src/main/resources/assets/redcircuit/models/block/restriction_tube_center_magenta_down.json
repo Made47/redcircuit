@@ -1,8 +1,27 @@
 {
-  "parent": "redcircuit:block/restriction_tube_center_down",
-  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/block",
   "textures": {
     "t": "redcircuit:block/tube_magenta",
     "particle": "redcircuit:block/tube_magenta"
-  }
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        4.98,
+        5
+      ],
+      "to": [
+        11,
+        4.98,
+        11
+      ],
+      "faces": {
+        "down": {
+          "texture": "#t"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
 }

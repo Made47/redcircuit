@@ -1,8 +1,27 @@
 {
-  "parent": "redcircuit:block/restriction_tube_center_south",
-  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/block",
   "textures": {
     "t": "redcircuit:block/tube_cyan",
     "particle": "redcircuit:block/tube_cyan"
-  }
+  },
+  "elements": [
+    {
+      "from": [
+        5,
+        5,
+        11.02
+      ],
+      "to": [
+        11,
+        11,
+        11.02
+      ],
+      "faces": {
+        "south": {
+          "texture": "#t"
+        }
+      }
+    }
+  ],
+  "render_type": "minecraft:cutout"
 }

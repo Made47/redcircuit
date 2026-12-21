@@ -1,0 +1,50 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "t": "redcircuit:block/tube_c8",
+    "particle": "redcircuit:block/tube_c8"
+  },
+  "elements": [
+    {
+      "from": [
+        5.0,
+        5.0,
+        5.0
+      ],
+      "to": [
+        11.0,
+        11.0,
+        11.0
+      ],
+      "faces": {
+        "south": {
+          "texture": "#t"
+        }
+      }
+    },
+    {
+      "from": [
+        5.0,
+        5.0,
+        11.0
+      ],
+      "to": [
+        11.0,
+        11.0,
+        11.0
+      ],
+      "faces": {
+        "north": {
+          "texture": "#t",
+          "uv": [
+            11.0,
+            5.0,
+            5.0,
+            11.0
+          ]
+        }
+      }
+    }
+  ]
+}
