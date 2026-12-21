@@ -36,7 +36,7 @@ public final class RenderLayers {
             "encased_power_alloy_wire",
             "encased_signal_alloy_wire",
             "fluid_pipe",
-            "fluid_tank",
+            "fluid_tank", "iron_fluid_tank", "silver_fluid_tank", "gold_fluid_tank", "diamond_fluid_tank", "netherite_fluid_tank",
             "restriction_tube",
             "tube"
     };

@@ -37,7 +37,7 @@ public final class ModBlockEntities {
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<pl.geesio.redcircuit.fluid.FluidTankBlockEntity>> FLUID_TANK =
             BLOCK_ENTITIES.register("fluid_tank", () -> BlockEntityType.Builder.of(pl.geesio.redcircuit.fluid.FluidTankBlockEntity::new,
-                    ModBlocks.FLUID_TANK.get()).build(null));
+                    ModBlocks.FLUID_TANK.get(), ModBlocks.IRON_FLUID_TANK.get(), ModBlocks.SILVER_FLUID_TANK.get(), ModBlocks.GOLD_FLUID_TANK.get(), ModBlocks.DIAMOND_FLUID_TANK.get(), ModBlocks.NETHERITE_FLUID_TANK.get()).build(null));
 
     @SuppressWarnings("DataFlowIssue")
     public static final DeferredHolder<BlockEntityType<?>, BlockEntityType<pl.geesio.redcircuit.wireless.WirelessBlockEntity>> WIRELESS =
