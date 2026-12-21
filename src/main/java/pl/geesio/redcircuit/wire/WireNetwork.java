@@ -177,7 +177,7 @@ public final class WireNetwork {
         if (state.getBlock() instanceof EncasedWireBlock) {
             // Przewód w obudowie: sąsiedzi w kierunkach, w których ma połączenie
             for (Direction dir : Direction.values()) {
-                if (!pl.geesio.redcircuit.util.CableBlock.isConnected(state, dir)) continue;
+                if (!((EncasedWireBlock) state.getBlock()).linksTo(level, node.pos, state, dir)) continue;
                 BlockPos np = node.pos.relative(dir);
                 if (!level.isLoaded(np)) continue;
                 if (PartWires.isHost(level, np)) {
