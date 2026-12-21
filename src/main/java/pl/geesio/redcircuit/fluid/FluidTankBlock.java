@@ -91,7 +91,7 @@ public class FluidTankBlock extends Block implements EntityBlock {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
-        if (level.isClientSide) pl.geesio.redcircuit.client.FluidTankScreen.open(pos);
+        if (!level.isClientSide && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) player.openMenu(be);
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
@@ -130,5 +130,15 @@ public class FluidTankBlock extends Block implements EntityBlock {
     @Override
     protected float getShadeBrightness(BlockState state, BlockGetter level, BlockPos pos) {
         return 1.0f;
+    }
+
+    @Override
+    protected void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean movedByPiston) {
+        if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
+            for (int i = 0; i < be.getItems().getSlots(); i++) {
+                net.minecraft.world.Containers.dropItemStack(level, pos.getX(), pos.getY(), pos.getZ(), be.getItems().getStackInSlot(i));
+            }
+        }
+        super.onRemove(state, level, pos, newState, movedByPiston);
     }
 }

@@ -17,12 +17,28 @@ import pl.geesio.redcircuit.platform.fluids.capability.IFluidHandler;
 import pl.geesio.redcircuit.platform.fluids.capability.templates.FluidTank;
 import pl.geesio.redcircuit.registry.ModBlockEntities;
 import pl.geesio.redcircuit.registry.ModDataComponents;
+import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.MenuProvider;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
+import pl.geesio.redcircuit.platform.items.IItemHandler;
+import pl.geesio.redcircuit.platform.items.ItemStackHandler;
+import org.jetbrains.annotations.Nullable;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.material.Fluid;
+import pl.geesio.redcircuit.energy.BatteryHelper;
 
 /**
  * Zbiornik na ciecz: 16 000 mB (16 wiader). Ciecz spływa do zbiornika postawionego pod spodem.
  * Zawartość zostaje w przedmiocie po rozbiciu bloku.
  */
-public class FluidTankBlockEntity extends BlockEntity {
+public class FluidTankBlockEntity extends BlockEntity implements MenuProvider {
     public static final int CAPACITY = 16_000;
 
     /** Pojemność zależna od rodzaju zbiornika (miedziany, żelazny, ...). */
@@ -38,6 +54,108 @@ public class FluidTankBlockEntity extends BlockEntity {
             changed();
         }
     };
+
+
+    /** Sloty: górny napełnia wiadro z zbiornika, dolny wylewa wiadro do zbiornika (jak w akumulatorze). */
+    public static final int DRAIN = 0, FILL = 1;
+
+    private final ItemStackHandler items = new ItemStackHandler(2) {
+        @Override
+        protected void onContentsChanged(int slot) {
+            setChanged();
+        }
+
+        @Override
+        public boolean isItemValid(int slot, ItemStack stack) {
+            return mayPlace(slot, stack);
+        }
+
+        @Override
+        public int getSlotLimit(int slot) {
+            return 1;
+        }
+    };
+
+    /** Ilość i pojemność w kawałkach po 15 bitów + id cieczy (pakiet danych menu przesyła tylko short). */
+    private final ContainerData data = new ContainerData() {
+        @Override
+        public int get(int i) {
+            int a = tank.getFluidAmount(), c = capacityOf(getBlockState());
+            return switch (i) {
+                case 0 -> a & 0x7FFF;
+                case 1 -> (a >> 15) & 0x7FFF;
+                case 2 -> c & 0x7FFF;
+                case 3 -> (c >> 15) & 0x7FFF;
+                default -> tank.isEmpty() ? -1 : BuiltInRegistries.FLUID.getId(tank.getFluid().getFluid());
+            };
+        }
+
+        @Override
+        public void set(int i, int v) {
+        }
+
+        @Override
+        public int getCount() {
+            return 5;
+        }
+    };
+
+    public ItemStackHandler getItems() {
+        return items;
+    }
+
+    /** Ciecz w pełnym wiadrze (albo null dla pustego wiadra / innego przedmiotu). */
+    @Nullable
+    public static Fluid bucketFluid(ItemStack stack) {
+        if (stack.isEmpty() || stack.is(Items.BUCKET)) return null;
+        for (Fluid f : BuiltInRegistries.FLUID) {
+            if (f.isSource(f.defaultFluidState()) && bucketItem(f) == stack.getItem()) return f;
+        }
+        return null;
+    }
+
+    /** Pełne wiadro danej cieczy. */
+    @SuppressWarnings("unchecked")
+    public static Item bucketItem(Fluid f) {
+        return f.getBucket();
+    }
+
+    public static boolean mayPlace(int slot, ItemStack stack) {
+        return slot == DRAIN ? stack.is(Items.BUCKET) : bucketFluid(stack) != null;
+    }
+
+    /** Wiadra w slotach: puste napełnia z zbiornika, pełne wylewa do zbiornika. */
+    private void processBuckets() {
+        ItemStack full = items.getStackInSlot(FILL);
+        Fluid f = bucketFluid(full);
+        if (f != null) {
+            FluidStack in = new FluidStack(f, 1000);
+            if (tank.fill(in, IFluidHandler.FluidAction.SIMULATE) == 1000) {
+                tank.fill(in, IFluidHandler.FluidAction.EXECUTE);
+                items.setStackInSlot(FILL, new ItemStack(Items.BUCKET));
+            }
+        }
+        ItemStack empty = items.getStackInSlot(DRAIN);
+        if (empty.is(Items.BUCKET) && tank.getFluidAmount() >= 1000) {
+            Item filled = bucketItem(tank.getFluid().getFluid());
+            if (filled != Items.AIR && filled != Items.BUCKET
+                    && tank.drain(1000, IFluidHandler.FluidAction.SIMULATE).getAmount() == 1000) {
+                tank.drain(1000, IFluidHandler.FluidAction.EXECUTE);
+                items.setStackInSlot(DRAIN, new ItemStack(filled));
+            }
+        }
+    }
+
+    @Override
+    public Component getDisplayName() {
+        return getBlockState().getBlock().getName();
+    }
+
+    @Nullable
+    @Override
+    public AbstractContainerMenu createMenu(int id, Inventory inventory, Player player) {
+        return new FluidTankMenu(id, inventory, items, data, this);
+    }
 
     public FluidTankBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.FLUID_TANK.get(), pos, state);
@@ -74,6 +192,7 @@ public class FluidTankBlockEntity extends BlockEntity {
     }
 
     public static void tick(Level level, BlockPos pos, BlockState state, FluidTankBlockEntity be) {
+        if (!level.isClientSide) be.processBuckets();
         if (level.isClientSide || be.tank.isEmpty() || (level.getGameTime() % 5) != 0) return;
         // Grawitacja: ciecz spływa do zbiornika poniżej (gazy, np. lżejsze od powietrza, zostają)
         if (be.tank.getFluid().getFluidType().isLighterThanAir()) return;
@@ -89,12 +208,14 @@ public class FluidTankBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
+        tag.put("Items", items.serializeNBT(registries));
         tag.put("Tank", tank.writeToNBT(registries, new CompoundTag()));
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
+        if (tag.contains("Items")) BatteryHelper.loadItems(items, registries, tag.getCompound("Items"));
         tank.readFromNBT(registries, tag.getCompound("Tank"));
         if (level != null && level.isClientSide) level.getLightEngine().checkBlock(worldPosition);
     }

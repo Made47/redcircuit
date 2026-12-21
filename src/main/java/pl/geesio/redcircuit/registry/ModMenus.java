@@ -34,6 +34,9 @@ public final class ModMenus {
     public static final DeferredHolder<MenuType<?>, MenuType<BatteryBoxMenu>> BATTERY_BOX =
             MENUS.register("battery_box", () -> new MenuType<>(BatteryBoxMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
+    public static final DeferredHolder<MenuType<?>, MenuType<pl.geesio.redcircuit.fluid.FluidTankMenu>> FLUID_TANK =
+            MENUS.register("fluid_tank", () -> new MenuType<>(pl.geesio.redcircuit.fluid.FluidTankMenu::new, FeatureFlags.DEFAULT_FLAGS));
+
     public static final DeferredHolder<MenuType<?>, MenuType<pl.geesio.redcircuit.energy.FuelGeneratorMenu>> SOLID_FUEL_GENERATOR =
             MENUS.register("solid_fuel_generator", () -> new MenuType<>(pl.geesio.redcircuit.energy.FuelGeneratorMenu::new, FeatureFlags.DEFAULT_FLAGS));
 
