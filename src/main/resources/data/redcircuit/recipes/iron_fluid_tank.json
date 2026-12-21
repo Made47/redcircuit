@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IGI",
+    "GTG",
+    "IGI"
+  ],
+  "key": {
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "G": {
+      "tag": "forge:glass_blocks"
+    },
+    "T": {
+      "item": "redcircuit:fluid_tank"
+    }
+  },
+  "result": {
+    "count": 1,
+    "item": "redcircuit:iron_fluid_tank"
+  }
+}

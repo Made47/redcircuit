@@ -35,8 +35,20 @@ import java.util.List;
  */
 public class FluidTankBlock extends Block implements EntityBlock {
 
+    private final int capacity;
+
     public FluidTankBlock(Properties properties) {
+        this(FluidTankBlockEntity.CAPACITY, properties);
+    }
+
+    public FluidTankBlock(int capacity, Properties properties) {
         super(properties);
+        this.capacity = capacity;
+    }
+
+    /** Pojemność w mB. */
+    public int capacity() {
+        return capacity;
     }
 
     @Override
@@ -61,14 +73,14 @@ public class FluidTankBlock extends Block implements EntityBlock {
 
         public InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
-            player.displayClientMessage(describe(be.getTank().getFluid()), true);
+            player.displayClientMessage(describe(be.getTank().getFluid(), capacity), true);
         }
         return InteractionResult.sidedSuccess(level.isClientSide);
     }
 
-    private static Component describe(FluidStack fs) {
+    private static Component describe(FluidStack fs, int cap) {
         Component name = fs.isEmpty() ? Component.translatable("message.redcircuit.pump_empty") : fs.getDisplayName();
-        return Component.translatable("message.redcircuit.pipe", name, fs.getAmount(), FluidTankBlockEntity.CAPACITY);
+        return Component.translatable("message.redcircuit.pipe", name, fs.getAmount(), cap);
     }
 
     @Override
@@ -90,7 +102,7 @@ public class FluidTankBlock extends Block implements EntityBlock {
     @Override
     public void appendHoverText(ItemStack stack, @org.jetbrains.annotations.Nullable net.minecraft.world.level.BlockGetter context, List<Component> tooltip, TooltipFlag flag) {
         SimpleFluidContent content = ModDataComponents.FLUID.getOrDefault(stack, SimpleFluidContent.EMPTY);
-        tooltip.add(describe(content.copy()).copy().withStyle(ChatFormatting.AQUA));
+        tooltip.add(describe(content.copy(), capacity).copy().withStyle(ChatFormatting.AQUA));
     }
 
     @Override
