@@ -1,8 +1,0 @@
-{
-  "parent": "redcircuit:block/restriction_tube_center",
-  "render_type": "minecraft:cutout",
-  "textures": {
-    "t": "redcircuit:block/tube_gray",
-    "particle": "redcircuit:block/tube_gray"
-  }
-}
