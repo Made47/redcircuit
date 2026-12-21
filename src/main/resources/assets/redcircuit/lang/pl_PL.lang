@@ -289,3 +289,7 @@ item.redcircuit.iron_to_silver_tank_upgrade.name=Ulepszenie zbiornika: z żelazn
 item.redcircuit.silver_to_gold_tank_upgrade.name=Ulepszenie zbiornika: z srebrnego na złotego
 item.redcircuit.gold_to_diamond_tank_upgrade.name=Ulepszenie zbiornika: z złotego na diamentowego
 item.redcircuit.diamond_to_netherite_tank_upgrade.name=Ulepszenie zbiornika: z diamentowego na netherytowego
+gui.redcircuit.tank.amount=%s / %s mB
+gui.redcircuit.tank.fill=Wypełnienie: %s%%
+gui.redcircuit.tank.buckets=Wiader: %s
+gui.redcircuit.tank.hint=Wiadrem: nalej lub zabierz

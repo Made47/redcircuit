@@ -84,10 +84,7 @@ public class BlockFluidTank extends Block {
             if (world.isRemote) return net.minecraftforge.fluids.FluidContainerRegistry.isContainer(player.getHeldItem());
             return FluidUtil.interact(player, t.tank);
         }
-        if (!world.isRemote) {
-            player.addChatComponentMessage(new ChatComponentTranslation("message.redcircuit.pipe",
-                    FluidUtil.name(t.tank.getFluid()), t.tank.getFluidAmount(), capacity));
-        }
+        if (world.isRemote) pl.geesio.redcircuit.RedCircuit.proxy.openFluidTankGui(x, y, z);
         return true;
     }
 

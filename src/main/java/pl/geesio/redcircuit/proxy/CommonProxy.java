@@ -20,4 +20,8 @@ public class CommonProxy {
     /** Okno częstotliwości (tylko klient); target 0 = blok, 1 = trzymany pilot. */
     public void openFrequencyGui(int target, int x, int y, int z, int frequency, String titleKey) {
     }
+
+    /** Okno zbiornika na ciecz (tylko klient). */
+    public void openFluidTankGui(int x, int y, int z) {
+    }
 }
