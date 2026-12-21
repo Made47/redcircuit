@@ -49,7 +49,7 @@ public class FluidTankScreen extends Screen {
     public static void open(BlockPos pos) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
-        mc.setScreen(new FluidTankScreen(mc.level.getBlockState(pos).getBlock().getName(), pos.immutable()));
+        mc.gui.setScreen(new FluidTankScreen(mc.level.getBlockState(pos).getBlock().getName(), pos.immutable()));
     }
 
     private FluidTankBlockEntity tank() {
