@@ -39,8 +39,20 @@ import java.util.List;
  */
 public class FluidTankBlock extends Block implements EntityBlock {
 
+    private final int capacity;
+
     public FluidTankBlock(Properties properties) {
+        this(FluidTankBlockEntity.CAPACITY, properties);
+    }
+
+    public FluidTankBlock(int capacity, Properties properties) {
         super(properties);
+        this.capacity = capacity;
+    }
+
+    /** Pojemność w mB. */
+    public int capacity() {
+        return capacity;
     }
 
     @Override
@@ -69,14 +81,14 @@ public class FluidTankBlock extends Block implements EntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hit) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof FluidTankBlockEntity be) {
-            player.sendOverlayMessage(describe(be.getTank().getFluid()));
+            player.sendOverlayMessage(describe(be.getTank().getFluid(), capacity));
         }
         return InteractionResult.SUCCESS;
     }
 
-    private static Component describe(FluidStack fs) {
+    private static Component describe(FluidStack fs, int cap) {
         Component name = fs.isEmpty() ? Component.translatable("message.redcircuit.pump_empty") : fs.getHoverName();
-        return Component.translatable("message.redcircuit.pipe", name, fs.getAmount(), FluidTankBlockEntity.CAPACITY);
+        return Component.translatable("message.redcircuit.pipe", name, fs.getAmount(), cap);
     }
 
     @Override
@@ -98,7 +110,7 @@ public class FluidTankBlock extends Block implements EntityBlock {
     /** Opis przedmiotu zbiornika (wywoływany przez BlockItem w ModItems - bloki nie mają już własnych podpowiedzi). */
     public static void appendTooltip(ItemStack stack, Consumer<Component> tooltip) {
         SimpleFluidContent content = stack.getOrDefault(ModDataComponents.FLUID.get(), SimpleFluidContent.EMPTY);
-        tooltip.accept(describe(content.copy()).copy().withStyle(ChatFormatting.AQUA));
+        tooltip.accept(describe(content.copy(), capacity).copy().withStyle(ChatFormatting.AQUA));
     }
 
     @Override
