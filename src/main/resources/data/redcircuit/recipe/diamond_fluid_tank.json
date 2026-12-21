@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "IGI",
+    "GTG",
+    "IGI"
+  ],
+  "key": {
+    "I": "minecraft:diamond",
+    "G": "#c:glass_blocks",
+    "T": "redcircuit:gold_fluid_tank"
+  },
+  "result": {
+    "id": "redcircuit:diamond_fluid_tank",
+    "count": 1
+  }
+}
