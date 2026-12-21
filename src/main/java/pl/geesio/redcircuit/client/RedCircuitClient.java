@@ -66,6 +66,7 @@ public class RedCircuitClient implements ClientModInitializer {
     private static void registerRenderers() {
         blockEntityRenderer(ModBlockEntities.TUBE.get(), TubeRenderer::new);
         blockEntityRenderer(ModBlockEntities.FLUID_TANK.get(), FluidTankRenderer::new);
+        blockEntityRenderer(ModBlockEntities.FLUID_PIPE.get(), FluidPipeRenderer::new);
         blockEntityRenderer(ModBlockEntities.ACCELERATOR.get(), TubeRenderer::new);
         blockEntityRenderer(ModBlockEntities.KINETIC_GENERATOR.get(), RotorRenderer::new);
     }
