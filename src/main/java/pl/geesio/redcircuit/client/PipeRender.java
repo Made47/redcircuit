@@ -50,6 +50,7 @@ public final class PipeRender {
                 default -> rb.renderFaceXPos(block, x, y, z, icon);
             }
             // Strona wewnętrzna tej samej ściany - widoczna przez szkło z drugiej strony rury
+            if (center && icons != null && icons.length >= 12) icon = icons[side + 6];
             float si = SHADE[side ^ 1];
             t.setColorOpaque_F(r * si, g * si, b * si);
             double x0 = rb.renderMinX, x1 = rb.renderMaxX, y0 = rb.renderMinY, y1 = rb.renderMaxY, z0 = rb.renderMinZ, z1 = rb.renderMaxZ;

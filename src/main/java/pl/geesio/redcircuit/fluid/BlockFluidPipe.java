@@ -66,28 +66,39 @@ public class BlockFluidPipe extends Block implements IBoxBlock {
     }
 
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
-    private net.minecraft.util.IIcon runU, runV;
+    private net.minecraft.util.IIcon[] masks;
 
     @Override
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     public void registerBlockIcons(net.minecraft.client.renderer.texture.IIconRegister reg) {
         super.registerBlockIcons(reg);
-        runU = reg.registerIcon(RedCircuit.MODID + ":fluid_pipe_run_u");
-        runV = reg.registerIcon(RedCircuit.MODID + ":fluid_pipe_run_v");
+        masks = new net.minecraft.util.IIcon[16];
+        for (int m = 0; m < 16; m++) masks[m] = reg.registerIcon(RedCircuit.MODID + ":fluid_pipe_c" + m);
     }
 
-    /** Tekstury ścian środka zależne od kierunku biegu rury (bez poprzecznych pasków na prostych odcinkach). */
+    /** Krawędzie tekstury (wiersz 5, wiersz 10, kolumna 5, kolumna 10) -> strona świata, wg UV RenderBlocks. */
+    private static final int[][] EDGES = {
+            {2, 3, 4, 5}, // dół
+            {2, 3, 4, 5}, // góra
+            {1, 0, 5, 4}, // północ
+            {1, 0, 4, 5}, // południe
+            {1, 0, 2, 3}, // zachód
+            {1, 0, 3, 2}, // wschód
+    };
+
+    /**
+     * Tekstury ścian środka: mosiądz tylko na krawędziach, z których strony nic nie jest podłączone.
+     * Indeksy 0..5 - strona zewnętrzna, 6..11 - wewnętrzna (dla N/S/W/E odbita w poziomie).
+     */
     @cpw.mods.fml.relauncher.SideOnly(cpw.mods.fml.relauncher.Side.CLIENT)
     public net.minecraft.util.IIcon[] centerIcons(boolean[] c) {
-        // strony: 0 dół, 1 góra, 2 północ, 3 południe, 4 zachód, 5 wschód
-        boolean ax = c[4] || c[5], ay = c[0] || c[1], az = c[2] || c[3];
-        net.minecraft.util.IIcon[] out = new net.minecraft.util.IIcon[6];
+        net.minecraft.util.IIcon[] out = new net.minecraft.util.IIcon[12];
         for (int s = 0; s < 6; s++) {
-            boolean u, v;
-            if (s < 2) { u = ax; v = az; }          // góra/dół: u wzdłuż X, v wzdłuż Z
-            else if (s < 4) { u = ax; v = ay; }     // północ/południe: u wzdłuż X, v wzdłuż Y
-            else { u = az; v = ay; }                // zachód/wschód: u wzdłuż Z, v wzdłuż Y
-            out[s] = u ? runU : (v ? runV : blockIcon);
+            int m = 0;
+            for (int i = 0; i < 4; i++) if (!c[EDGES[s][i]]) m |= 1 << i;
+            out[s] = masks[m];
+            int inner = s < 2 ? m : (m & 3) | ((m >> 2 & 1) << 3) | ((m >> 3 & 1) << 2);
+            out[s + 6] = masks[inner];
         }
         return out;
     }
