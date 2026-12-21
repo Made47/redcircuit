@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "redstone",
+  "pattern": [
+    "MGM",
+    "GPG",
+    "MGM"
+  ],
+  "key": {
+    "M": "minecraft:diamond",
+    "G": "#c:glass_blocks",
+    "P": "minecraft:gold_ingot"
+  },
+  "result": {
+    "id": "redcircuit:gold_to_diamond_tank_upgrade",
+    "count": 1
+  }
+}
