@@ -458,5 +458,11 @@
   "block.redcircuit.silver_fluid_tank": "Silver Fluid Tank",
   "block.redcircuit.gold_fluid_tank": "Gold Fluid Tank",
   "block.redcircuit.diamond_fluid_tank": "Diamond Fluid Tank",
-  "block.redcircuit.netherite_fluid_tank": "Netherite Fluid Tank"
+  "block.redcircuit.netherite_fluid_tank": "Netherite Fluid Tank",
+  "item.redcircuit.copper_to_iron_tank_upgrade": "Copper to Iron Tank Upgrade",
+  "item.redcircuit.iron_to_silver_tank_upgrade": "Iron to Silver Tank Upgrade",
+  "item.redcircuit.silver_to_gold_tank_upgrade": "Silver to Gold Tank Upgrade",
+  "item.redcircuit.gold_to_diamond_tank_upgrade": "Gold to Diamond Tank Upgrade",
+  "item.redcircuit.diamond_to_netherite_tank_upgrade": "Diamond to Netherite Tank Upgrade",
+  "jei.redcircuit.info.tank_upgrade": "Right-click a placed tank of the matching tier to upgrade it in place. The fluid stays inside."
 }
