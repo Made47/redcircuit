@@ -1,5 +1,8 @@
 package pl.geesio.redcircuit.energy;
 
+import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientGamePacketListener;
+import net.minecraft.network.protocol.Packet;
 import net.neoforged.neoforge.transfer.transaction.TransactionContext;
 import net.neoforged.neoforge.transfer.transaction.RootCommitJournal;
 import net.neoforged.neoforge.transfer.fluid.FluidResource;
@@ -34,6 +37,7 @@ public class FluidPipeBlockEntity extends BlockEntity {
         @Override
         protected void onContentsChanged() {
             setChanged();
+            syncClient();
         }
     };
     private final int[] inputCooldown = new int[6];
@@ -134,5 +138,33 @@ public class FluidPipeBlockEntity extends BlockEntity {
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         tank.load(input.childOrEmpty("Tank"));
+    }
+
+    private int syncKey = Integer.MIN_VALUE;
+
+    /** Wypełnienie 0..1 - do rysowania cieczy w rurze. */
+    public float fill() {
+        return tank.getFluidAmount() / (float) CAPACITY;
+    }
+
+    /** Wysyła zawartość do klienta, gdy zmieni się rodzaj płynu albo poziom (co 1/8). */
+    private void syncClient() {
+        if (level == null || level.isClientSide()) return;
+        int key = tank.getFluidAmount() <= 0 ? 0
+                : 31 * System.identityHashCode(tank.getFluid().getFluid()) + 1 + tank.getFluidAmount() * 8 / CAPACITY;
+        if (key == syncKey) return;
+        syncKey = key;
+        BlockState s = getBlockState();
+        level.sendBlockUpdated(worldPosition, s, s, 2);
+    }
+
+    @Override
+    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+        return saveWithoutMetadata(registries);
+    }
+
+    @Override
+    public Packet<ClientGamePacketListener> getUpdatePacket() {
+        return ClientboundBlockEntityDataPacket.create(this);
     }
 }
