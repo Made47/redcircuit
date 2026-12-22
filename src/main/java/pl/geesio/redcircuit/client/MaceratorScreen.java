@@ -42,6 +42,7 @@ public class MaceratorScreen extends AbstractContainerScreen<MaceratorMenu> {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        renderBackground(g);   // w 1.20.1 gra nie rysuje tła sama
         super.render(g, mouseX, mouseY, partialTick);
         renderTooltip(g, mouseX, mouseY);
         int rx = mouseX - leftPos, ry = mouseY - topPos;
