@@ -419,27 +419,20 @@ def wireless_tip(n, on):
 
 
 def accelerator(n):
+    """Szklana obudowa: niebieska rama ze światełkami, w środku przezroczysta szyba ze skośnymi odblaskami."""
     cv = Canvas(n, seed=41)
     b = hx('2f6fd8')
-    cv.fill_px(0, 0, n, n, b)
     L = cv.L
-    cv.outline_px(0, 0, n, n, hx('163a7a'))
-    cv.bevel_px(L, L, n - L, n - L, sh(b, 35), sh(b, -35))
-    for i in range(1, 8):
-        for (x, y) in ((i * 2, 1.1), (i * 2, 14.1), (1.1, i * 2), (14.1, i * 2)):
-            X, Y = cv.p(x - 0.35), cv.p(y)
-            cv.fill_px(X, Y, X + cv.p(0.7), Y + cv.p(0.7), hx('9fd2ff'))
-    X0, X1 = cv.p(3), cv.p(13)
-    cv.fill_px(X0 - L, X0 - L, X1 + L, X1 + L, hx('163a7a'))
-    cv.fill_px(X0, X0, X1, X1, hx('1c1e24'))
-    for k in (0, 1):
-        o = 0.0 if k == 0 else 4.0
-        for t in range(0, 10, 2):
-            p0 = (3.4 + t + o * 0, 12.6 - t)
-            cv.thick([(3.6 + t * 0.9, 12.4 - t * 0.9), (4.4 + t * 0.9, 11.6 - t * 0.9)], cv.p(1.0) if n >= 64 else cv.L, hx('d2f4ff'))
-    cv.thick([(3.6, 12.4), (12.4, 3.6)], cv.L, hx('6fb0f5'))
-    for t in range(0, 9, 2):
-        cv.thick([(3.6 + t, 12.4 - t), (4.6 + t, 11.4 - t)], cv.p(1.0), hx('e8f8ff'))
+    cv.fill_px(0, 0, n, n, b)
+    cv.bevel_px(0, 0, n, n, sh(b, 35), sh(b, -40))
+    cv.rect(2, 2, 14, 14, CLEAR)
+    X0, X1 = cv.p(2), cv.p(14)
+    cv.outline_px(X0 - L, X0 - L, X1 + L, X1 + L, hx('1d4696'))
+    for v in (4, 11):
+        for (x, y) in ((v, 0), (v, 15), (0, v), (15, v)):
+            cv.rect(x, y, x + 1, y + 1, hx('9fd2ff'))
+    region = np.zeros((n, n), bool); region[X0:X1, X0:X1] = True
+    glass(cv, region)
     return cv
 
 
