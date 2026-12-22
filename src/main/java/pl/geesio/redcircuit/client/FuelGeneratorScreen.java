@@ -20,31 +20,20 @@ public class FuelGeneratorScreen extends AbstractContainerScreen<FuelGeneratorMe
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
-        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, LIGHT);
-        g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, DARK);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, BG);
+        RcGui.panel(g, x, y, imageWidth, imageHeight);
         for (Slot slot : menu.slots) {
             int sx = x + slot.x - 1, sy = y + slot.y - 1;
-            g.fill(sx, sy, sx + 18, sy + 18, DARK);
-            g.fill(sx + 1, sy + 1, sx + 18, sy + 18, LIGHT);
-            g.fill(sx + 1, sy + 1, sx + 17, sy + 17, SLOT);
+            RcGui.slot(g, sx, sy, 18);
         }
 
         // Płomień: tło (zgaszony) i wypełnienie od dołu wg pozostałego czasu spalania
         int fx = x + FLAME_X, fy = y + FLAME_Y;
-        drawFlame(g, fx, fy, FLAME, 0xFF6B6B6B);
         int h = Math.round(menu.getBurnFraction() * FLAME);
-        if (h > 0) {
-            g.enableScissor(fx, fy + FLAME - h, fx + FLAME, fy + FLAME);
-            drawFlame(g, fx, fy, FLAME, 0xFFFF9A1F);
-            g.disableScissor();
-        }
+        RcGui.flame(g, fx, fy, h);
 
-        g.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, 0xFF373737);
-        g.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF1A1A2E);
+        RcGui.bar(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H);
         int eh = (int) ((long) menu.getEnergy() * BAR_H / Math.max(1, menu.getMaxEnergy()));
-        if (eh > 0) g.fill(x + BAR_X, y + BAR_Y + BAR_H - eh, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF3A7BFF);
+        RcGui.energy(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H, eh);
     }
 
     /** Prosty płomień z prostokątów (szerszy u dołu, węższy u góry). */
