@@ -1,10 +1,11 @@
 """Przedmioty rysowane od nowa (jednostki 0..16), z obrysem i cieniowaniem światła z lewej-góry."""
+import os
 import math
 import numpy as np
 from PIL import Image
 from eng import Canvas, hx, sh, mix, CLEAR
 
-OI = '/home/claude/redcircuit/src/main/resources/assets/redcircuit/textures/item/'
+OI = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref16') + '/item/'
 
 
 def lum(c): return 0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]
@@ -240,7 +241,7 @@ def coil(n, name, wire, fine=False):
     cv.a[m & (((Y - cv.L / U) % step) < cv.L / U)] = sh(w, 30)
     light_edges(cv, sh(w, 40), sh(w, -60), sel=m)
     if fine:
-        cv.thick([(11, 10), (13.4, 10.4), (14.2, 14.8)], cv.L * 2, w)
+        cv.thick([(11, 10), (13.4, 10.4), (14.2, 14.8)], cv.p(1.0), w)
     outline(cv, hx('1c120c'))
     return cv
 
@@ -265,7 +266,7 @@ def drill(n):
     cv.poly([(9.0, 4.2), (12.4, 1.2), (14.6, 3.4), (11.6, 6.8)], hx('a8acb4'), None, lo=0.5, hi=0.5)
     cv.poly([(12.8, 1.0), (14.8, 0.2), (15.2, 1.2)], hx('d0d4dc'), None)
     cv.poly([(3.0, 9.6), (8.6, 4.0), (12.0, 7.4), (6.4, 13.0)], hx('2a2c32'), None, lo=0.5, hi=0.5)
-    cv.thick([(4.0, 10.2), (8.8, 5.4)], cv.L * 2, hx('2f6fd8'))
+    cv.thick([(4.0, 10.2), (8.8, 5.4)], cv.p(1.0), hx('2f6fd8'))
     cv.poly([(4.4, 11.2), (6.4, 13.0), (5.4, 15.4), (3.2, 14.6)], hx('22242a'), None, lo=0.5, hi=0.5)
     cv.rect(4.6, 13.4, 5.8, 14.6, hx('d8342c'))
     outline(cv, hx('101114'))
@@ -309,7 +310,7 @@ def circuit(n, power):
 
 def screwdriver(n):
     cv = Canvas(n)
-    cv.thick([(9.2, 6.8), (14.4, 1.6)], max(cv.L * 2, cv.p(1.2)), hx('b8bcc4'))
+    cv.thick([(9.2, 6.8), (14.4, 1.6)], cv.p(1.2), hx('b8bcc4'))
     cv.poly([(1.4, 12.8), (7.2, 7.0), (9.6, 9.4), (3.8, 15.2)], hx('d8342c'), None, lo=0.5, hi=0.5)
     m = mask_of(cv, hx('d8342c'))
     light_edges(cv, hx('ff7a5a'), hx('8a1a12'), sel=m)
@@ -320,11 +321,11 @@ def screwdriver(n):
 
 def wire_cutters(n):
     cv = Canvas(n)
-    w = max(cv.L * 2, cv.p(1.3))
+    w = cv.p(0.95)
     cv.thick([(2.2, 2.2), (9.6, 9.6)], w, hx('b8bcc4'))
     cv.thick([(13.8, 2.2), (6.4, 9.6)], w, hx('9a9ea6'))
-    cv.thick([(9.6, 9.6), (13.6, 14.0)], w * 1.4, hx('c8281c'))
-    cv.thick([(6.4, 9.6), (2.4, 14.0)], w * 1.4, hx('a81c14'))
+    cv.thick([(9.6, 9.6), (13.6, 14.0)], cv.p(1.25), hx('c8281c'))
+    cv.thick([(6.4, 9.6), (2.4, 14.0)], cv.p(1.25), hx('a81c14'))
     cv.ellipse(7.2, 7.2, 8.8, 8.8, hx('5a5e66'), None)
     outline(cv, hx('18191c'))
     return cv
@@ -332,7 +333,7 @@ def wire_cutters(n):
 
 def remote(n):
     cv = Canvas(n)
-    cv.thick([(10.5, 5.5), (13.0, 1.4)], cv.L * 2 if n >= 64 else cv.L, hx('9a9ea6'))
+    cv.thick([(10.5, 5.5), (13.0, 1.4)], cv.L, hx('9a9ea6'))
     cv.rect(12.4, 0.6, 13.8, 2.0, hx('e2402a'))
     cv.rect(4.5, 5, 11.5, 15, hx('3a3c42'))
     light_edges(cv, hx('5a5e66'), hx('202124'), sel=mask_of(cv, hx('3a3c42')))

@@ -1,11 +1,12 @@
 """Ściany maszyn (obudowa W2 + motywy) i logistyki, rysowane natywnie."""
+import os
 import math
 import numpy as np
 from PIL import Image
 from eng import Canvas, hx, sh, mix, CLEAR, strip
 from base import *
 
-O16 = '/home/claude/redcircuit/src/main/resources/assets/redcircuit/textures/block/'
+O16 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref16') + '/block/'
 METAL = hx('5a5e66'); METAL_HI = hx('80858e'); METAL_LO = hx('3c4047')
 BLUE = FAM['energy']; WOOD = hx('c8963e'); WOOD_D = hx('8a5f2a')
 FL = [hx('7a1c10'), hx('d8401c'), hx('f2861f'), hx('ffc93a'), hx('fff3b0')]

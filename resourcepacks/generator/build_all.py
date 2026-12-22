@@ -1,8 +1,8 @@
 import sys, os, json, glob, shutil
-sys.path.insert(0, '/home/claude/hd')
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import machines, misc, gates, items
 
-OLDT = '/tmp/rp/src1710/src/main/resources/assets/redcircuit/textures'
+OLDT = '' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref1710') + ''
 
 
 def generate(n, legacy=False):
@@ -27,8 +27,8 @@ def generate(n, legacy=False):
     return blocks, its
 
 if __name__ == '__main__':
-    MOD = '/home/claude/redcircuit/src/main/resources/assets/redcircuit/textures'
-    OLD = '/tmp/rp/src1710/src/main/resources/assets/redcircuit/textures'
+    MOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref16') + ''
+    OLD = '' + os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref1710') + ''
     for n in (32, 64):
         b, i = generate(n)
         d = f'/tmp/hd{n}'; shutil.rmtree(d, ignore_errors=True); os.makedirs(d + '/block'); os.makedirs(d + '/item')
