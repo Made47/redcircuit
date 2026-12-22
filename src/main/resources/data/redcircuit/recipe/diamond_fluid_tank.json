@@ -9,7 +9,12 @@
   "key": {
     "I": "minecraft:diamond",
     "G": "#c:glass_blocks",
-    "T": "redcircuit:gold_fluid_tank"
+    "T": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "redcircuit:gold_fluid_tank",
+      "components": {},
+      "strict": true
+    }
   },
   "result": {
     "id": "redcircuit:diamond_fluid_tank",
