@@ -20,9 +20,12 @@ def run(line_u, targets, save_master):
         if save_master:
             d = f'{OUT}/512/{kind}'; os.makedirs(d, exist_ok=True)
             img.save(f'{d}/{name}.png')
-    for fn in (machines.build, misc.build, lambda n: gates2.build(n // 2)):
+    only_gates = len(sys.argv) > 2 and sys.argv[2] == 'gates'
+    for fn in ((lambda n: gates2.build(n // 2)),) if only_gates else (machines.build, misc.build, lambda n: gates2.build(n // 2)):
         for k, v in fn(512).items(): emit('block', k, v)
         print(getattr(fn, '__module__', 'gates'), round(time.time() - t0), flush=True)
+    if only_gates:
+        print('done', line_u, round(time.time() - t0), flush=True); return
     for k, v in items2.build(512).items(): emit('item', k, v)
     # dodatki 1.7.10
     BR, BH = misc.hx('c9a24a'), misc.hx('f0cf78')

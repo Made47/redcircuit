@@ -37,7 +37,15 @@ def wires(cv, px, cb):
                 cv.bevel_px(X0, Y0, X1, Y1, sh(col, 34), sh(col, -38))
         else:
             hp = G0.scan_poly(pts) or G0.hull([(x + dx, y + dy) for (x, y) in pts for dx in (0, 1) for dy in (0, 1)])
-            cv.poly(hp, col, mix(col, GR, 0.5))
+            # symetria: strzałka odbita względem osi bramki (x=16 dla góry/dołu, y=16 dla boków)
+            cx = (bx0 + bx1) / 2; cy = (by0 + by1) / 2
+            if abs(cx - 16) <= abs(cy - 16):
+                mp = [(32 - x, y) for (x, y) in hp]
+            else:
+                mp = [(x, 32 - y) for (x, y) in hp]
+            cov = cv._cover(lambda d, s: (d.polygon([(x * s, y * s) for x, y in hp], fill=255),
+                                          d.polygon([(x * s, y * s) for x, y in mp], fill=255)))
+            cv.shade(cov, col, mix(col, GR, 0.5))
             full = np.all(cv.a == np.array(col, np.uint8), axis=2)
             up = np.zeros_like(full); up[L:] = full[:-L]
             cv.a[full & ~up] = sh(col, 40)
@@ -140,12 +148,14 @@ def gate(n, name):
     px, cb = G0.analyse(im)
     cv = Canvas(n, units=32, seed=sum(map(ord, name)))
     plate(cv)
+    box = (6.0, 8.0, 26.0, 24.0)
+    X0, Y0, X1, Y1 = cv.box(*box)
+    L = cv.L
+    if cb:
+        cv.bevel_px(X0 - L, Y0 - L, X1 + L, Y1 + L, sh(GR, -18), sh(GR, 30))
+        cv.fill_px(X0, Y0, X1, Y1, PANEL)
     wires(cv, px, cb)
     if cb:
-        box = (6.0, 8.0, 26.0, 24.0)
-        X0, Y0, X1, Y1 = cv.box(*box)
-        L = cv.L
-        cv.bevel_px(X0 - L, Y0 - L, X1 + L, Y1 + L, sh(GR, -18), sh(GR, 30))
         cv.fill_px(X0, Y0, X1, Y1, PANEL)
         inside = px[cb[1]:cb[3], cb[0]:cb[2]].reshape(-1, 4)
         cols = {}
