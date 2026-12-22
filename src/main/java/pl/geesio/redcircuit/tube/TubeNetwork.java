@@ -62,4 +62,26 @@ public final class TubeNetwork {
         }
         return 0;
     }
+
+    /** Ile sztuk pasujących do {@code match} jedzie już rurami do {@code target}. */
+    public static int inTransit(Level level, BlockPos target, BlockPos startTube, Predicate<ItemStack> match) {
+        int count = 0;
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        seen.add(startTube);
+        queue.add(startTube);
+        while (!queue.isEmpty() && seen.size() < MAX_TUBES) {
+            BlockPos tubePos = queue.poll();
+            if (!(level.getBlockEntity(tubePos) instanceof TubeBlockEntity tube)) continue;
+            for (TubeItem item : tube.getItems()) {
+                if (target.equals(item.target) && match.test(item.stack)) count += item.stack.getCount();
+            }
+            BlockState ts = level.getBlockState(tubePos);
+            for (Direction dir : Direction.values()) {
+                BlockPos np = tubePos.relative(dir);
+                if (CableBlock.isConnected(ts, dir) && level.isLoaded(np) && seen.add(np)) queue.add(np);
+            }
+        }
+        return count;
+    }
 }
