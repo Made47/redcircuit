@@ -9,7 +9,13 @@
   "key": {
     "I": "minecraft:iron_ingot",
     "G": "#c:glass_blocks",
-    "T": "redcircuit:fluid_tank"
+    "T": {
+      "fabric:type": "fabric:components",
+      "base": "redcircuit:fluid_tank",
+      "components": {
+        "!redcircuit:fluid": {}
+      }
+    }
   },
   "result": {
     "id": "redcircuit:iron_fluid_tank",
