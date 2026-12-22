@@ -1,11 +1,11 @@
 {
-  "neoforge:conditions": [
+  "conditions": [
     {
-      "type": "neoforge:mod_loaded",
+      "type": "forge:mod_loaded",
       "modid": "patchouli"
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "patchouli:shapeless_book_recipe",
   "category": "misc",
   "ingredients": [
     {
@@ -15,11 +15,5 @@
       "tag": "forge:dusts/redstone"
     }
   ],
-  "result": {
-    "count": 1,
-    "components": {
-      "patchouli:book": "redcircuit:guide"
-    },
-    "item": "patchouli:guide_book"
-  }
+  "book": "redcircuit:guide"
 }

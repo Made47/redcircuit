@@ -14,7 +14,7 @@
       "item": "minecraft:stone_pressure_plate"
     },
     "G": {
-      "tag": "forge:glass_blocks"
+      "tag": "forge:glass"
     },
     "O": {
       "item": "minecraft:observer"

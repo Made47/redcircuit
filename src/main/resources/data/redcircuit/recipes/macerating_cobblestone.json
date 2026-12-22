@@ -1,7 +1,7 @@
 {
   "type": "redcircuit:macerating",
   "ingredient": {
-    "tag": "forge:cobblestones/normal"
+    "tag": "forge:cobblestone/normal"
   },
   "result": {
     "id": "minecraft:gravel",

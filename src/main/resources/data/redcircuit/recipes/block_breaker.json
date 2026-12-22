@@ -8,7 +8,7 @@
   ],
   "key": {
     "S": {
-      "tag": "forge:cobblestones/normal"
+      "tag": "forge:cobblestone/normal"
     },
     "P": {
       "item": "minecraft:piston"

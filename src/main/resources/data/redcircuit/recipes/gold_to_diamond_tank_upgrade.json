@@ -11,7 +11,7 @@
       "item": "minecraft:diamond"
     },
     "G": {
-      "tag": "forge:glass_blocks"
+      "tag": "forge:glass"
     },
     "P": {
       "item": "minecraft:gold_ingot"
