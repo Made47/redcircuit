@@ -21,34 +21,25 @@ public class ElectricFurnaceScreen extends AbstractContainerScreen<ElectricFurna
     public void extractBackground(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         super.extractBackground(g, mouseX, mouseY, partialTick);
         int x = leftPos, y = topPos;
-        g.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        RcGui.panel(g, x, y, imageWidth, imageHeight);
+        for (net.minecraft.world.inventory.Slot s : menu.slots) RcGui.slot(g, x + s.x - 1, y + s.y - 1, 18);
 
         // Zakryj płomień; slot paliwa z tła służy teraz jako slot baterii.
-        g.fill(x + 54, y + 35, x + 76, y + 52, 0xFFC6C6C6);
         if (!menu.getSlot(2).hasItem()) drawBatteryIcon(g, x + 56, y + 53);
-        g.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, 0xFF373737);
-        g.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF1A1A2E);
+        RcGui.bar(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H);
         int max = Math.max(1, menu.getMaxEnergy());
         int h = (int) ((long) menu.getEnergy() * BAR_H / max);
-        if (h > 0) {
-            g.fill(x + BAR_X, y + BAR_Y + BAR_H - h, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF3A7BFF);
-        }
+        RcGui.energy(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H, h);
 
         // Postęp przetapiania - pasek pod strzałką.
         int maxP = Math.max(1, menu.getMaxProgress());
         int w = menu.getProgress() * 22 / maxP;
-        if (w > 0) {
-            g.fill(x + 80, y + 51, x + 80 + w, y + 54, 0xFFFF7A2E);
-        }
+        RcGui.arrow(g, x + 79, y + 34, w * 24 / 22);
     }
 
     /** Szary zarys baterii w pustym slocie. */
     static void drawBatteryIcon(GuiGraphicsExtractor g, int sx, int sy) {
-        int c = 0x60000000;
-        g.fill(sx + 6, sy + 2, sx + 10, sy + 4, c);
-        g.fill(sx + 4, sy + 4, sx + 12, sy + 14, c);
-        g.fill(sx + 7, sy + 7, sx + 9, sy + 11, 0x30FFFFFF);
-        g.fill(sx + 6, sy + 8, sx + 10, sy + 10, 0x30FFFFFF);
+        RcGui.batteryIcon(g, sx, sy);
     }
 
     @Override
