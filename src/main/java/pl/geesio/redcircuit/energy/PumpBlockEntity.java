@@ -74,7 +74,8 @@ public class PumpBlockEntity extends BlockEntity {
             if (accepted <= 0) return;
             FluidStack real = src.drain(accepted, IFluidHandler.FluidAction.EXECUTE);
             tank.fill(real, IFluidHandler.FluidAction.EXECUTE);
-            energy.setEnergy(energy.getEnergyStored() - pl.geesio.redcircuit.config.RedCircuitConfig.PUMP_FE_PER_BUCKET.get() / 2);
+            // pół stawki za kubeł, proporcjonalnie do ilości (najmniej 1 FE)
+            energy.setEnergy(energy.getEnergyStored() - Math.max(1, pl.geesio.redcircuit.config.RedCircuitConfig.PUMP_FE_PER_BUCKET.get() * real.getAmount() / 2000));
             return;
         }
 
