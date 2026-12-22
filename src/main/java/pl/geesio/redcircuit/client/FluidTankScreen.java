@@ -36,16 +36,11 @@ public class FluidTankScreen extends AbstractContainerScreen<FluidTankMenu> {
     @Override
     protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
-        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, LIGHT);
-        g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, DARK);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, BG);
+        RcGui.panel(g, x, y, imageWidth, imageHeight);
 
         for (Slot slot : menu.slots) {
             int sx = x + slot.x - 1, sy = y + slot.y - 1;
-            g.fill(sx, sy, sx + 18, sy + 18, DARK);
-            g.fill(sx + 1, sy + 1, sx + 18, sy + 18, LIGHT);
-            g.fill(sx + 1, sy + 1, sx + 17, sy + 17, SLOT);
+            RcGui.slot(g, sx, sy, 18);
         }
         for (int i = 0; i < 2; i++) {
             if (!menu.getSlot(i).hasItem()) {
@@ -57,8 +52,7 @@ public class FluidTankScreen extends AbstractContainerScreen<FluidTankMenu> {
         arrow(g, x + 64, y + 21, false);
         arrow(g, x + 64, y + 57, true);
 
-        g.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, 0xFF373737);
-        g.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF1A1A2E);
+        RcGui.bar(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H);
         drawGauge(g, x + BAR_X, y + BAR_Y);
     }
 
@@ -131,15 +125,7 @@ public class FluidTankScreen extends AbstractContainerScreen<FluidTankMenu> {
 
     /** Szary zarys wiadra w pustym slocie (dolny slot: z cieczą). */
     private static void drawBucketIcon(GuiGraphics g, boolean full, int sx, int sy) {
-        int c = 0x60000000;
-        g.fill(sx + 4, sy + 2, sx + 12, sy + 3, c);
-        g.fill(sx + 3, sy + 3, sx + 4, sy + 5, c);
-        g.fill(sx + 12, sy + 3, sx + 13, sy + 5, c);
-        g.fill(sx + 2, sy + 5, sx + 14, sy + 7, c);
-        g.fill(sx + 3, sy + 7, sx + 13, sy + 12, c);
-        g.fill(sx + 4, sy + 12, sx + 12, sy + 14, c);
-        if (full) g.fill(sx + 4, sy + 6, sx + 12, sy + 8, 0x503F76E4);
-        g.fill(sx + 5, sy + 8, sx + 6, sy + 12, 0x30FFFFFF);
+        RcGui.bucketIcon(g, sx, sy, full);
     }
 
     /** 12500 -> "12 500" */

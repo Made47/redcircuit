@@ -86,8 +86,7 @@ public class FrequencyScreen extends Screen {
     public void renderBackground(GuiGraphics g) {
         super.renderBackground(g);
         int x = (width - W) / 2, y = (height - H) / 2;
-        g.fill(x - 1, y - 1, x + W + 1, y + H + 1, 0xFF000000);
-        g.fill(x, y, x + W, y + H, 0xFF3A3A40);
+        RcGui.darkPanel(g, x - 1, y - 1, W + 2, H + 2);
         g.fill(x + 4, y + 24, x + W - 4, y + 25, 0xFF5A5A62);
     }
 
