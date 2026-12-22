@@ -282,8 +282,7 @@ public class GuiGate extends GuiScreen {
     public void drawScreen(int mouseX, int mouseY, float partialTick) {
         drawDefaultBackground();
         int x = (width - W) / 2, y = (height - h) / 2;
-        drawRect(x - 1, y - 1, x + W + 1, y + h + 1, 0xFF000000);
-        drawRect(x, y, x + W, y + h, 0xFF3A3A40);
+        RcGui.darkPanel(x - 1, y - 1, W + 2, h + 2);
         drawRect(x + 4, y + 22, x + W - 4, y + 23, 0xFF5A5A62);
 
         drawCenteredString(fontRendererObj, tr("tile.redcircuit." + type.getSerializedName() + "_gate.name"),

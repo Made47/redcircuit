@@ -56,23 +56,17 @@ public class GuiBlueprintTable extends GuiContainer {
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
         int x = guiLeft, y = guiTop;
-        drawRect(x, y, x + xSize, y + ySize, 0xFF000000);
-        drawRect(x + 1, y + 1, x + xSize - 1, y + ySize - 1, LIGHT);
-        drawRect(x + 3, y + 3, x + xSize - 1, y + ySize - 1, DARK);
-        drawRect(x + 3, y + 3, x + xSize - 3, y + ySize - 3, BG);
+        RcGui.panel(x, y, xSize, ySize);
         for (int i = 0; i < inventorySlots.inventorySlots.size(); i++) {
             Slot slot = (Slot) inventorySlots.inventorySlots.get(i);
             boolean big = i == ContainerBlueprintTable.RESULT;
             int sx = x + slot.xDisplayPosition - (big ? 5 : 1), sy = y + slot.yDisplayPosition - (big ? 5 : 1);
             int size = big ? 26 : 18;
-            drawRect(sx, sy, sx + size, sy + size, DARK);
-            drawRect(sx + 1, sy + 1, sx + size, sy + size, LIGHT);
-            drawRect(sx + 1, sy + 1, sx + size - 1, sy + size - 1, SLOT);
+            RcGui.slot(sx, sy, size);
         }
         // Strzałka siatka -> wynik
         int ax = x + 110, ay = y + 40;
-        drawRect(ax, ay, ax + 16, ay + 4, DARK);
-        for (int i = 0; i < 5; i++) drawRect(ax + 16 + i, ay - 4 + i, ax + 17 + i, ay + 8 - i, DARK);
+        RcGui.arrow(ax - 1, ay - 6, 0);
         GL11.glColor4f(1F, 1F, 1F, 1F);
     }
 }

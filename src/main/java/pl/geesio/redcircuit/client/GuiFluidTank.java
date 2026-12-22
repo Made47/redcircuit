@@ -52,22 +52,16 @@ public class GuiFluidTank extends GuiContainer {
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
         int x = guiLeft, y = guiTop;
-        drawRect(x, y, x + xSize, y + ySize, 0xFF000000);
-        drawRect(x + 1, y + 1, x + xSize - 1, y + ySize - 1, LIGHT);
-        drawRect(x + 3, y + 3, x + xSize - 1, y + ySize - 1, DARK);
-        drawRect(x + 3, y + 3, x + xSize - 3, y + ySize - 3, BG);
+        RcGui.panel(x, y, xSize, ySize);
         for (int i = 0; i < inventorySlots.inventorySlots.size(); i++) {
             Slot slot = (Slot) inventorySlots.inventorySlots.get(i);
             int sx = x + slot.xDisplayPosition - 1, sy = y + slot.yDisplayPosition - 1;
-            drawRect(sx, sy, sx + 18, sy + 18, DARK);
-            drawRect(sx + 1, sy + 1, sx + 18, sy + 18, LIGHT);
-            drawRect(sx + 1, sy + 1, sx + 17, sy + 17, SLOT);
+            RcGui.slot(sx, sy, 18);
             if (i < 2 && !slot.getHasStack()) drawBucketIcon(x + slot.xDisplayPosition, y + slot.yDisplayPosition, i == 1);
         }
         arrow(x + 64, y + 21, false);
         arrow(x + 64, y + 57, true);
-        drawRect(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, 0xFF373737);
-        drawRect(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF1A1A2E);
+        RcGui.bar(x + BAR_X, y + BAR_Y, BAR_W, BAR_H);
         FluidStack fs = te.tank.getFluid();
         int amount = te.tank.getFluidAmount(), cap = Math.max(1, te.tank.getCapacity());
         int h = amount <= 0 ? 0 : Math.max(1, (int) ((long) amount * BAR_H / cap));
@@ -88,15 +82,7 @@ public class GuiFluidTank extends GuiContainer {
     }
 
     private void drawBucketIcon(int sx, int sy, boolean full) {
-        int c = 0x60000000;
-        drawRect(sx + 4, sy + 2, sx + 12, sy + 3, c);
-        drawRect(sx + 3, sy + 3, sx + 4, sy + 5, c);
-        drawRect(sx + 12, sy + 3, sx + 13, sy + 5, c);
-        drawRect(sx + 2, sy + 5, sx + 14, sy + 7, c);
-        drawRect(sx + 3, sy + 7, sx + 13, sy + 12, c);
-        drawRect(sx + 4, sy + 12, sx + 12, sy + 14, c);
-        if (full) drawRect(sx + 4, sy + 6, sx + 12, sy + 8, 0x503F76E4);
-        drawRect(sx + 5, sy + 8, sx + 6, sy + 12, 0x30FFFFFF);
+        RcGui.bucketIcon(sx, sy, full);
     }
 
     /** Ciecz kafelkami 16x16 od dołu (górne kafelki przycięte). */

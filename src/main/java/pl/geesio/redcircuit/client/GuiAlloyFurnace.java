@@ -43,49 +43,33 @@ public class GuiAlloyFurnace extends GuiContainer {
     @Override
     protected void drawGuiContainerBackgroundLayer(float partialTicks, int mouseX, int mouseY) {
         int x = guiLeft, y = guiTop;
-        drawRect(x, y, x + xSize, y + ySize, 0xFF000000);
-        drawRect(x + 1, y + 1, x + xSize - 1, y + ySize - 1, LIGHT);
-        drawRect(x + 3, y + 3, x + xSize - 1, y + ySize - 1, DARK);
-        drawRect(x + 3, y + 3, x + xSize - 3, y + ySize - 3, BG);
+        RcGui.panel(x, y, xSize, ySize);
 
         for (Object o : inventorySlots.inventorySlots) {
             Slot slot = (Slot) o;
             boolean big = slot.xDisplayPosition == ContainerAlloyFurnace.OUT_X && slot.yDisplayPosition == ContainerAlloyFurnace.OUT_Y;
             int sx = x + slot.xDisplayPosition - (big ? 5 : 1), sy = y + slot.yDisplayPosition - (big ? 5 : 1);
             int size = big ? 26 : 18;
-            drawRect(sx, sy, sx + size, sy + size, DARK);
-            drawRect(sx + 1, sy + 1, sx + size, sy + size, LIGHT);
-            drawRect(sx + 1, sy + 1, sx + size - 1, sy + size - 1, SLOT);
+            RcGui.slot(sx, sy, size);
         }
 
         if (furnace.electric) {
             // Pasek energii nad slotem baterii
-            drawRect(x + EBAR_X - 1, y + EBAR_Y - 1, x + EBAR_X + EBAR_W + 1, y + EBAR_Y + EBAR_H + 1, 0xFF373737);
-            drawRect(x + EBAR_X, y + EBAR_Y, x + EBAR_X + EBAR_W, y + EBAR_Y + EBAR_H, 0xFF1A1A2E);
+            RcGui.bar(x + EBAR_X, y + EBAR_Y, EBAR_W, EBAR_H);
             int eh = (int) ((long) furnace.clientEnergy * EBAR_H / TileAlloyFurnace.ENERGY_CAPACITY);
-            if (eh > 0) drawRect(x + EBAR_X, y + EBAR_Y + EBAR_H - eh, x + EBAR_X + EBAR_W, y + EBAR_Y + EBAR_H, 0xFF3A7BFF);
+            RcGui.energy(x + EBAR_X, y + EBAR_Y, EBAR_W, EBAR_H, eh);
             if (furnace.getStackInSlot(TileAlloyFurnace.FUEL) == null) {
                 GuiEnergyMachine.drawBatteryIcon(x + ContainerAlloyFurnace.FUEL_X, y + ContainerAlloyFurnace.FUEL_Y);
             }
         } else {
         // Płomień: wysokość = pozostałe paliwo
-        drawRect(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF8B8B8B);
-        int h = (int) ((long) furnace.burnTime * BAR_H / Math.max(1, furnace.burnTotal));
-        if (furnace.burnTime > 0 && h > 0) {
-            drawRect(x + BAR_X + 2, y + BAR_Y + BAR_H - h, x + BAR_X + BAR_W - 2, y + BAR_Y + BAR_H, 0xFFFF8A1C);
-            drawRect(x + BAR_X + 5, y + BAR_Y + BAR_H - Math.max(1, h * 2 / 3), x + BAR_X + BAR_W - 5, y + BAR_Y + BAR_H, 0xFFFFE04A);
-        }
+                int h = (int) ((long) furnace.burnTime * BAR_H / Math.max(1, furnace.burnTotal));
+        RcGui.flame(x + BAR_X, y + BAR_Y, furnace.burnTime > 0 ? h : 0);
         }
 
         // Strzałka postępu
         int ax = x + 90, ay = y + 35, aw = 24;
-        drawRect(ax, ay + 6, ax + aw - 6, ay + 10, DARK);
-        for (int i = 0; i < 6; i++) drawRect(ax + aw - 6 + i, ay + 2 + i, ax + aw - 5 + i, ay + 14 - i, DARK);
-        int p = furnace.progress * aw / Math.max(1, furnace.cookTime);
-        if (p > 0) {
-            drawRect(ax, ay + 6, ax + Math.min(p, aw - 6), ay + 10, LIGHT);
-            for (int i = 0; i < 6 && aw - 6 + i < p; i++) drawRect(ax + aw - 6 + i, ay + 2 + i, ax + aw - 5 + i, ay + 14 - i, LIGHT);
-        }
+        RcGui.arrow(ax, ay, furnace.progress * aw / Math.max(1, furnace.cookTime));
         GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
     }
 }
