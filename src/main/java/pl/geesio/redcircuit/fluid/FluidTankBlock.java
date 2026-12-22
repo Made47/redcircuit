@@ -64,6 +64,8 @@ public class FluidTankBlock extends Block implements EntityBlock {
 
         public ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player,
                                               InteractionHand hand, BlockHitResult hit) {
+        // ulepszenie obsługuje przedmiot (useOn) - nie otwieraj okna
+        if (stack.getItem() instanceof TankUpgradeItem) return ItemInteractionResult.SKIP_DEFAULT_BLOCK_INTERACTION;
         if (!FluidUtil.getFluidHandler(stack).isPresent()) return ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;
         if (FluidUtil.interactWithFluidHandler(player, hand, level, pos, hit.getDirection())) {
             return ItemInteractionResult.sidedSuccess(level.isClientSide);
