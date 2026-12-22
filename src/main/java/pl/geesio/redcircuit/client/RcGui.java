@@ -32,6 +32,7 @@ public final class RcGui {
         t.addVertexWithUV(x + w, y, 0, u1, v0);
         t.addVertexWithUV(x, y, 0, u0, v0);
         t.draw();
+        GL11.glDisable(GL11.GL_BLEND);
     }
 
     private static void nine(int x, int y, int w, int h, int u, int v, int s, int b) {

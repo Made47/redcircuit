@@ -29,7 +29,7 @@ public class ItemTankUpgrade extends Item {
     public boolean onItemUseFirst(ItemStack stack, EntityPlayer player, World world, int x, int y, int z, int side, float hx, float hy, float hz) {
         Block src = ModBlocks.fluidTanks[from], dst = ModBlocks.fluidTanks[from + 1];
         if (world.getBlock(x, y, z) != src) return false;
-        if (world.isRemote) return true;
+        if (world.isRemote) return false;   // true na kliencie blokuje wysłanie kliknięcia do serwera
         TileFluidTank old = BlockFluidTank.tile(world, x, y, z);
         FluidStack fluid = old == null || old.tank.getFluid() == null ? null : old.tank.getFluid().copy();
         if (old != null) old.noDrop = true;

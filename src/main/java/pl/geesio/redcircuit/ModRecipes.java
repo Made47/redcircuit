@@ -243,8 +243,8 @@ public final class ModRecipes {
             add(new ItemStack(tankUpgrades[i]), "MGM", "GPG", "MGM", 'M', upMats[i + 1], 'G', "blockGlass", 'P', upMats[i]);
         }
         for (int i = 0; i < tankMats.length; i++) {
-            add(new ItemStack(ModBlocks.fluidTanks[i + 1]), "IGI", "GTG", "IGI", 'I', tankMats[i], 'G', "blockGlass",
-                    'T', new ItemStack(ModBlocks.fluidTanks[i]));
+            GameRegistry.addRecipe(new pl.geesio.redcircuit.fluid.TankRecipe(new ItemStack(ModBlocks.fluidTanks[i + 1]), "IGI", "GTG", "IGI", 'I', tankMats[i], 'G', "blockGlass",
+                    'T', new ItemStack(ModBlocks.fluidTanks[i])));
         }
         add(new ItemStack(ModBlocks.pump), "IBI", "GMG", "IWI", 'I', I, 'B', Items.bucket, 'G', "gearBrass", 'M', PC, 'W', AW);
         add(new ItemStack(ModBlocks.fluidPipe, 8), "BGB", 'B', "ingotBrass", 'G', "blockGlass");
