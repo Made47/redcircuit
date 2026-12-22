@@ -68,7 +68,9 @@ public final class ModBlocks {
         return RegIds.blockProps()
                 .mapColor(MapColor.STONE)
                 .strength(2.0f, 6.0f)
-                .sound(BlockSoundSets.STONE);
+                .sound(BlockSoundSets.STONE)
+                // maszyna nie przekazuje sygnału dalej, żeby nie uruchamiała sąsiedniej
+                .isRedstoneConductor((s, l, p) -> false);
     }
 
 
@@ -206,10 +208,11 @@ public final class ModBlocks {
             BLOCKS.register("wireless_receiver", RegIds.block(() -> new pl.geesio.redcircuit.wireless.WirelessReceiverBlock(wirelessProps())));
 
     // ---------- Lampy ----------
+    /** Lampa nie przekazuje sygnału dalej, żeby nie zapalała sąsiedniej. */
     private static BlockBehaviour.Properties lampProps() {
         return RegIds.blockProps().strength(0.3f).sound(BlockSoundSets.GLASS)
                 .lightLevel(s -> s.getValue(LampBlock.LIT) ? 15 : 0)
-                .isRedstoneConductor((s, l, p) -> true);
+                .isRedstoneConductor((s, l, p) -> false);
     }
 
     public static final List<DeferredBlock<LampBlock>> LAMPS = new ArrayList<>();
@@ -285,9 +288,9 @@ public final class ModBlocks {
     public static final DeferredBlock<ElectricFurnaceBlock> ELECTRIC_FURNACE = BLOCKS.register("electric_furnace", RegIds.block(() -> new ElectricFurnaceBlock(machineProps()
                     .lightLevel(s -> s.getValue(ElectricFurnaceBlock.LIT) ? 13 : 0))));
     /** Obudowa maszyny energetycznej - składnik maszyn na energię. */
-    public static final DeferredBlock<Block> POWER_MACHINE_CASING = BLOCKS.register("power_machine_casing", RegIds.block(() -> new Block(machineProps().sound(BlockSoundSets.METAL))));
+    public static final DeferredBlock<Block> POWER_MACHINE_CASING = BLOCKS.register("power_machine_casing", RegIds.block(() -> new Block(machineProps().isRedstoneConductor((s, l, p) -> true).sound(BlockSoundSets.METAL))));
     /** Obudowa maszyny sygnałowej - składnik maszyn sterowanych redstone (bez energii). */
-    public static final DeferredBlock<Block> SIGNAL_MACHINE_CASING = BLOCKS.register("signal_machine_casing", RegIds.block(() -> new Block(machineProps().sound(BlockSoundSets.METAL))));
+    public static final DeferredBlock<Block> SIGNAL_MACHINE_CASING = BLOCKS.register("signal_machine_casing", RegIds.block(() -> new Block(machineProps().isRedstoneConductor((s, l, p) -> true).sound(BlockSoundSets.METAL))));
     public static final DeferredBlock<pl.geesio.redcircuit.energy.SawmillBlock> SAWMILL = BLOCKS.register("sawmill", RegIds.block(() -> new pl.geesio.redcircuit.energy.SawmillBlock(machineProps().sound(BlockSoundSets.METAL))));
     public static final DeferredBlock<pl.geesio.redcircuit.energy.MaceratorBlock> MACERATOR = BLOCKS.register("macerator", RegIds.block(() -> new pl.geesio.redcircuit.energy.MaceratorBlock(machineProps().sound(BlockSoundSets.METAL))));
 }
