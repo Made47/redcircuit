@@ -85,6 +85,14 @@ public class TileManager extends TileEntity implements IItemAcceptor, IEnergyRec
             if (p == null) continue;
             int need = p.stackSize - InvUtil.count(inv, side, p);
             if (need <= 0) continue;
+            // to, co już jedzie rurami, nie jest zamawiane drugi raz; zamawiaj tylko tyle, ile się zmieści
+            need -= TubeNetwork.inTransit(worldObj, self, front, s -> InvUtil.stackable(p, s));
+            if (need <= 0) continue;
+            ItemStack want = p.copy();
+            want.stackSize = need;
+            ItemStack rest = InvUtil.insert(inv, want, side, true);
+            if (rest != null) need -= rest.stackSize;
+            if (need <= 0) continue;
             int sent = TubeNetwork.fetch(worldObj, self, front, Collections.singleton(self.offset(facing.getOpposite())),
                     s -> InvUtil.stackable(p, s), Math.min(need, p.getMaxStackSize()));
             if (sent > 0) {

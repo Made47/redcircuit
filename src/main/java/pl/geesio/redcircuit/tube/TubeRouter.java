@@ -23,6 +23,13 @@ public final class TubeRouter {
 
     private static final int MAX_VISITED = 2048;
 
+    /** Ostatnie szukanie trasy doszło do niezaładowanego chunka - cel może być dalej. */
+    private static boolean hitUnloaded;
+
+    public static boolean hitUnloaded() {
+        return hitUnloaded;
+    }
+
     private static final class Entry {
         final Pos pos;
         final ForgeDirection first;
@@ -36,10 +43,11 @@ public final class TubeRouter {
     }
 
     public static ForgeDirection route(World world, Pos start, TubeItem item) {
+        hitUnloaded = false;
         if (item.target != null) {
             // Przedmiot zamówiony - jedzie tylko do zamawiającego
             ForgeDirection d = search(world, start, item, false);
-            if (d != null) return d;
+            if (d != null || hitUnloaded) return d;
             item.target = null;   // cel nieosiągalny - zachowuj się jak zwykły przedmiot
         }
         // Najpierw z pominięciem strony wejścia (żeby nie zawracać), potem bez ograniczeń
@@ -75,7 +83,10 @@ public final class TubeRouter {
 
     private static void push(World world, Pos np, ForgeDirection first, int cost, TubeItem item,
                              PriorityQueue<Entry> queue, Map<Pos, Integer> best) {
-        if (!world.blockExists(np.x, np.y, np.z)) return;
+        if (!world.blockExists(np.x, np.y, np.z)) {
+            hitUnloaded = true;
+            return;
+        }
         Block b = world.getBlock(np.x, np.y, np.z);
         if (!(b instanceof BlockTube tube)) return;
         TileEntity te = world.getTileEntity(np.x, np.y, np.z);

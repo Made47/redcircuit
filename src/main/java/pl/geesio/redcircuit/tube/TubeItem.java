@@ -20,6 +20,8 @@ public class TubeItem {
     public float speed = TileTube.SPEED;
     /** Cel podróży (zamówienie Requestera) - null = najbliższy inwentarz. */
     public Pos target;
+    /** Czeka w rurze, aż załaduje się dalsza część trasy (nie zapisywane). */
+    boolean waiting;
 
     public TubeItem(ItemStack stack, ForgeDirection from, int color) {
         this.stack = stack;

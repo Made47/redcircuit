@@ -59,8 +59,10 @@ public class TilePump extends TileEntity implements IEnergyReceiver {
             int accepted = tank.fill(sim, false);
             if (accepted <= 0) return;
             FluidStack real = src.drain(facing, accepted, true);
+            if (real == null || real.amount <= 0) return;
             tank.fill(real, true);
-            energy.use(cost / 2);
+            // pół stawki za kubeł, proporcjonalnie do ilości (najmniej 1 RF)
+            energy.use(Math.max(1, cost * real.amount / 2000));
             markDirty();
             return;
         }

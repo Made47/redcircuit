@@ -63,4 +63,25 @@ public final class TubeNetwork {
         }
         return 0;
     }
+
+    /** Ile sztuk pasujących do {@code match} jedzie już rurami do {@code target}. */
+    public static int inTransit(World world, Pos target, Pos startTube, Predicate<ItemStack> match) {
+        int count = 0;
+        Set<Pos> seen = new HashSet<>();
+        ArrayDeque<Pos> queue = new ArrayDeque<>();
+        seen.add(startTube);
+        queue.add(startTube);
+        while (!queue.isEmpty() && seen.size() < MAX_TUBES) {
+            Pos tp = queue.poll();
+            if (!(world.getTileEntity(tp.x, tp.y, tp.z) instanceof TileTube tube)) continue;
+            for (TubeItem item : tube.getItems()) {
+                if (target.equals(item.target) && match.test(item.stack)) count += item.stack.stackSize;
+            }
+            for (ForgeDirection dir : Dirs.ALL) {
+                Pos np = tp.offset(dir);
+                if (BlockTube.connected(world, tp.x, tp.y, tp.z, dir) && world.blockExists(np.x, np.y, np.z) && seen.add(np)) queue.add(np);
+            }
+        }
+        return count;
+    }
 }

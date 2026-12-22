@@ -99,7 +99,17 @@ public class TileTube extends TileEntity implements IItemAcceptor, ISidedInvento
             item.progress += item.speed;
 
             if (item.to == null && item.progress >= 0.5F) {
+                if (item.waiting && (worldObj.getTotalWorldTime() & 15) != 0) {
+                    item.progress = 0.5F;
+                    continue;
+                }
                 item.to = TubeRouter.route(worldObj, new Pos(xCoord, yCoord, zCoord), item);
+                item.waiting = item.to == null && TubeRouter.hitUnloaded();
+                if (item.waiting) {
+                    // Trasa prowadzi do niezaładowanego chunka - poczekaj, zamiast wyrzucać przedmiot.
+                    item.progress = 0.5F;
+                    continue;
+                }
                 dirty = true;
                 if (item.to == null) {
                     // Nie ma dokąd iść - wyrzuć przedmiot

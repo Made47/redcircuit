@@ -21,8 +21,8 @@ import java.util.Set;
  * <p>
  * Węzeł sieci to (pozycja, kanał). Przewody ze stopu sygnałowego i izolowane mają jeden węzeł (kanał -1),
  * kabel wiązkowy ma 16 węzłów (kanały 0..15). Spójna składowa grafu dostaje jeden poziom sygnału
- * = maksimum z zewnętrznych wejść redstone. Przy spadku sygnału sieć jest najpierw gaszona
- * (żeby pył redstone zasilany przez przewód nie "zatrzasnął" sygnału).
+ * = maksimum z zewnętrznych wejść redstone (z pyłu: osłabione o 1). Przy spadku sygnału sieć i połączony
+ * z nią pył są gaszone razem i liczone od nowa, żeby nie "zatrzasnęły" sygnału między sobą.
  */
 public final class WireNetwork {
     private WireNetwork() {}
@@ -254,7 +254,7 @@ public final class WireNetwork {
 
         int[] input = computeInput(world, nodes);
         int target = input[0];
-        int reliable = input[1];   // wejścia bez pyłu redstone (pył może być zasilany przez nas)
+        int reliable = input[1]; // wejścia bez pyłu redstone (pył może być zasilany przez nas)
         int maxCurrent = 0;
         boolean changed = false;
         for (Node n : nodes) {
@@ -262,24 +262,190 @@ public final class WireNetwork {
             if (cur != target) changed = true;
             maxCurrent = Math.max(maxCurrent, cur);
         }
-        boolean suspicious = target > reliable && maxCurrent > 0 && target <= maxCurrent;
-        if (!changed && !suspicious) return;
+        if (!changed) return;
 
         Set<Pos> previous = currentComponent;
         currentComponent = positions;
         try {
-            if (reliable < maxCurrent && (target < maxCurrent || suspicious)) {
-                // Faza 1: obniż sieć do pewnego poziomu, żeby sprzężenia zwrotne zniknęły.
-                setAll(world, nodes, reliable);
+            if (target < maxCurrent && reliable < target) {
+                settleWithDust(world, nodes, positions);
+            } else {
+                setAll(world, nodes, target);
                 notifyAll(world, nodes, positions);
-                target = computeInput(world, nodes)[0];
-                if (target == reliable) return;
             }
-            setAll(world, nodes, target);
-            notifyAll(world, nodes, positions);
         } finally {
             currentComponent = previous;
         }
+    }
+
+    /**
+     * Gasi sieć razem z całym połączonym pyłem redstone (i sieciami za nim), a potem podnosi wszystko
+     * do poziomu wynikającego z prawdziwych źródeł. Sąsiedzi są powiadamiani dopiero o wyniku.
+     */
+    private static void settleWithDust(World world, List<Node> nodes, Set<Pos> positions) {
+        List<List<Node>> comps = new ArrayList<>();
+        comps.add(nodes);
+        List<Pos> dust = new ArrayList<>();
+        collectDust(world, comps, dust);
+
+        int[] before = new int[comps.size()], value = new int[comps.size()];
+        for (int i = 0; i < value.length; i++) {
+            for (Node n : comps.get(i)) {
+                positions.add(n.pos);
+                before[i] = Math.max(before[i], getValue(world, n));
+            }
+            value[i] = computeInput(world, comps.get(i))[1];
+        }
+        int[] dustBefore = new int[dust.size()];
+        for (int i = 0; i < dustBefore.length; i++) {
+            dustBefore[i] = dustPower(world, dust.get(i));
+            setDust(world, dust.get(i), 0);
+        }
+        for (int i = 0; i < value.length; i++) setAll(world, comps.get(i), value[i]);
+
+        boolean raised = true;
+        while (raised) {   // wartości tylko rosną (najwyżej do 15), więc pętla zawsze się kończy
+            raised = false;
+            for (Pos p : dust) {
+                int t = dustLevel(world, p);
+                if (t > dustPower(world, p)) {
+                    setDust(world, p, t);
+                    raised = true;
+                }
+            }
+            for (int i = 0; i < value.length; i++) {
+                int t = computeInput(world, comps.get(i))[0];
+                if (t > value[i]) {
+                    value[i] = t;
+                    setAll(world, comps.get(i), t);
+                    raised = true;
+                }
+            }
+        }
+
+        for (int i = 0; i < value.length; i++) {
+            if (value[i] != before[i]) notifyAll(world, comps.get(i), positions);
+        }
+        for (int i = 0; i < dustBefore.length; i++) {
+            Pos p = dust.get(i);
+            if (!isDust(world, p) || dustPower(world, p) == dustBefore[i]) continue;
+            world.notifyBlocksOfNeighborChange(p.x, p.y, p.z, Blocks.redstone_wire);
+            for (ForgeDirection d : Dirs.ALL) {
+                Pos np = p.offset(d);
+                world.notifyBlocksOfNeighborChange(np.x, np.y, np.z, Blocks.redstone_wire);
+            }
+        }
+    }
+
+    private static boolean isDust(World world, Pos p) {
+        return world.getBlock(p.x, p.y, p.z) == Blocks.redstone_wire;
+    }
+
+    private static boolean solid(World world, Pos p) {
+        return world.getBlock(p.x, p.y, p.z).isNormalCube(world, p.x, p.y, p.z);
+    }
+
+    private static Pos up(Pos p) {
+        return p.offset(ForgeDirection.UP);
+    }
+
+    private static Pos down(Pos p) {
+        return p.offset(ForgeDirection.DOWN);
+    }
+
+    private static void setDust(World world, Pos p, int power) {
+        if (dustPower(world, p) != power) world.setBlockMetadataWithNotify(p.x, p.y, p.z, power, 2);
+    }
+
+    /** Poziom pyłu liczony tak jak w grze: źródła obok albo sąsiedni pył minus 1. */
+    private static int dustLevel(World world, Pos p) {
+        int best = 0;
+        for (ForgeDirection d : Dirs.ALL) {
+            Pos np = p.offset(d);
+            if (world.blockExists(np.x, np.y, np.z)) best = Math.max(best, signalWithoutDust(world, np, d, world.getIndirectPowerLevelTo(np.x, np.y, np.z, d.ordinal())));
+        }
+        boolean coveredAbove = solid(world, up(p));
+        for (ForgeDirection d : Dirs.ALL) {
+            if (d.offsetY != 0) continue;
+            Pos np = p.offset(d);
+            if (!world.blockExists(np.x, np.y, np.z)) continue;
+            best = Math.max(best, dustPower(world, np) - 1);
+            if (solid(world, np)) {
+                if (!coveredAbove) best = Math.max(best, dustPower(world, up(np)) - 1);
+            } else {
+                best = Math.max(best, dustPower(world, down(np)) - 1);
+            }
+        }
+        return best;
+    }
+
+    private static int dustPower(World world, Pos p) {
+        return isDust(world, p) ? world.getBlockMetadata(p.x, p.y, p.z) : 0;
+    }
+
+    /** Zbiera pył połączony z siecią oraz sieci przewodów, do których ten pył może oddać sygnał (także przez blok). */
+    private static void collectDust(World world, List<List<Node>> comps, List<Pos> dustOut) {
+        Set<Node> known = new HashSet<>(comps.get(0));
+        Set<Pos> seen = new HashSet<>();
+        ArrayDeque<Pos> queue = new ArrayDeque<>();
+        for (Node n : comps.get(0)) if (n.ch < 0 && seen.add(n.pos)) queue.add(n.pos);
+        while (!queue.isEmpty() && seen.size() < MAX_NODES) {
+            Pos p = queue.poll();
+            boolean dust = isDust(world, p);
+            if (dust) dustOut.add(p);
+            for (ForgeDirection d : Dirs.ALL) {
+                Pos np = p.offset(d);
+                if (!world.blockExists(np.x, np.y, np.z)) continue;
+                visitDust(world, np, dust, comps, known, seen, queue);
+                if (solid(world, np)) {
+                    for (ForgeDirection e : Dirs.ALL) {
+                        if (e != d.getOpposite()) visitDust(world, np.offset(e), dust, comps, known, seen, queue);
+                    }
+                }
+                if (dust && d.offsetY == 0) {
+                    visitDust(world, up(np), false, comps, known, seen, queue);
+                    visitDust(world, down(np), false, comps, known, seen, queue);
+                }
+            }
+        }
+    }
+
+    private static void visitDust(World world, Pos p, boolean wires, List<List<Node>> comps, Set<Node> known,
+                                  Set<Pos> seen, ArrayDeque<Pos> queue) {
+        if (seen.contains(p) || !world.blockExists(p.x, p.y, p.z)) return;
+        if (isDust(world, p)) {
+            seen.add(p);
+            queue.add(p);
+            return;
+        }
+        if (!wires) return;
+        List<Node> starts = new ArrayList<>();
+        if (WireTypes.isSignal(WireTypes.typeAt(world, p.x, p.y, p.z))) {
+            starts.add(new Node(p, -1, -1));
+        } else if (PartWires.isHost(world, p)) {
+            for (int f = 0; f < 6; f++) if (WireTypes.isSignal(PartWires.wireAt(world, p, f))) starts.add(new Node(p, -1, f));
+        }
+        for (Node start : starts) {
+            if (known.contains(start)) continue;
+            List<Node> c = collect(world, start);
+            known.addAll(c);
+            comps.add(c);
+            for (Node n : c) if (n.ch < 0 && seen.add(n.pos)) queue.add(n.pos);
+        }
+    }
+
+    /** Sygnał z bloku {@code np} bez udziału pyłu redstone (także pyłu zasilającego ten blok). */
+    private static int signalWithoutDust(World world, Pos np, ForgeDirection d, int full) {
+        if (full == 0 || isDust(world, np)) return 0;
+        Block b = world.getBlock(np.x, np.y, np.z);
+        if (!b.shouldCheckWeakPower(world, np.x, np.y, np.z, d.ordinal())) return full;
+        int best = 0;
+        for (ForgeDirection e : Dirs.ALL) {
+            Pos q = np.offset(e);
+            if (!world.blockExists(q.x, q.y, q.z) || isDust(world, q)) continue;
+            best = Math.max(best, world.isBlockProvidingPowerTo(q.x, q.y, q.z, e.ordinal()));
+        }
+        return Math.min(best, full);
     }
 
     /** {najsilniejsze wejście, najsilniejsze wejście z pominięciem pyłu redstone}. */
@@ -304,8 +470,10 @@ public final class WireNetwork {
                     if (!world.blockExists(np.x, np.y, np.z)) continue;
                     if (WireTypes.isRedstone(WireTypes.typeAt(world, np.x, np.y, np.z))) continue;
                     int s = world.getIndirectPowerLevelTo(np.x, np.y, np.z, d.ordinal());
-                    if (s > best) best = s;
-                    if (world.getBlock(np.x, np.y, np.z) != Blocks.redstone_wire && s > bestReliable) bestReliable = s;
+                    if (s <= bestReliable) continue;
+                    int sure = signalWithoutDust(world, np, d, s);
+                    bestReliable = Math.max(bestReliable, sure);
+                    best = Math.max(best, Math.max(sure, s - 1));   // pył osłabia o 1, jak kolejny kawałek pyłu
                     if (bestReliable >= 15) return new int[]{15, 15};
                 }
             }
