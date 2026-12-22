@@ -65,7 +65,7 @@ Redstone wires without signal loss, logic gates, pneumatic tubes with sorting an
     # The type of the dependency. Can be one of "required", "optional", "incompatible" or "discouraged" (case insensitive).
     # 'required' requires the mod to exist, 'optional' does not
     # 'incompatible' will prevent the game from loading when the mod exists, and 'discouraged' will show a warning
-    type="required" #mandatory
+    mandatory=true
     # Optional field describing why the dependency is required or why it is incompatible
     # reason="..."
     # The version range of the dependency
@@ -80,7 +80,7 @@ Redstone wires without signal loss, logic gates, pneumatic tubes with sorting an
 # Jade - opcjonalnie: dodatkowe informacje po najechaniu na blok
 [[dependencies.${mod_id}]]
     modId="jade"
-    type="optional"
+    mandatory=false
     versionRange="[11,)"
     ordering="NONE"
     side="BOTH"
@@ -90,21 +90,21 @@ Redstone wires without signal loss, logic gates, pneumatic tubes with sorting an
 # Here's another dependency
 [[dependencies.${mod_id}]]
     modId="patchouli"
-    type="optional"
+    mandatory=false
     versionRange="[0,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="computercraft"
-    type="optional"
+    mandatory=false
     versionRange="[1.113,)"
     ordering="NONE"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
     modId="minecraft"
-    type="required"
+    mandatory=true
     # This version range declares a minimum of the current minecraft version up to but not including the next major version
     versionRange="${minecraft_version_range}"
     ordering="NONE"
