@@ -25,14 +25,22 @@ public final class TubeRouter {
 
     private static final int MAX_VISITED = 2048;
 
+    /** Ostatnie szukanie trasy doszło do niezaładowanego chunka - cel może być dalej. */
+    private static boolean hitUnloaded;
+
+    public static boolean hitUnloaded() {
+        return hitUnloaded;
+    }
+
     private record Entry(BlockPos pos, Direction first, int cost) {}
 
     @Nullable
     public static Direction route(Level level, BlockPos start, TubeItem item) {
+        hitUnloaded = false;
         if (item.target != null) {
             // Przedmiot zamówiony przez Requester - jedzie tylko do niego.
             Direction d = search(level, start, item, false);
-            if (d != null) return d;
+            if (d != null || hitUnloaded) return d;
             item.target = null;   // cel nieosiągalny - zachowuj się jak zwykły przedmiot
         }
         // Najpierw szukaj z pominięciem strony wejścia (żeby nie zawracać), potem bez ograniczeń.
@@ -74,7 +82,10 @@ public final class TubeRouter {
 
     private static void push(Level level, BlockPos np, Direction first, int cost, TubeItem item,
                              PriorityQueue<Entry> queue, Map<BlockPos, Integer> best) {
-        if (!level.isLoaded(np)) return;
+        if (!level.isLoaded(np)) {
+            hitUnloaded = true;
+            return;
+        }
         BlockState ns = level.getBlockState(np);
         if (!(ns.getBlock() instanceof TubeBlock tube) || !TubeBlock.passable(ns, item.color)) return;
         int c = cost + tube.routeCost();

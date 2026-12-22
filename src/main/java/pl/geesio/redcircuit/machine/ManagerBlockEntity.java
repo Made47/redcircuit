@@ -98,6 +98,11 @@ public class ManagerBlockEntity extends BlockEntity {
             if (p.isEmpty()) continue;
             int need = p.getCount() - count(inv, p);
             if (need <= 0) continue;
+            // to, co już jedzie rurami, nie jest zamawiane drugi raz; zamawiaj tylko tyle, ile się zmieści
+            need -= TubeNetwork.inTransit(level, pos, front, s -> ItemStack.isSameItemSameComponents(p, s));
+            if (need <= 0) continue;
+            need -= ItemHandlerHelper.insertItem(inv, p.copyWithCount(need), true).getCount();
+            if (need <= 0) continue;
             int sent = TubeNetwork.fetch(level, pos, front, Set.of(pos.relative(facing.getOpposite())),
                     s -> ItemStack.isSameItemSameComponents(p, s), Math.min(need, p.getMaxStackSize()));
             if (sent > 0) {
