@@ -58,6 +58,9 @@ public class RedCircuit implements ModInitializer {
             if (stack.getItem() instanceof ScrewdriverItem screwdriver) {
                 return screwdriver.onItemUseFirst(stack, new UseOnContext(player, hand, hit));
             }
+            if (stack.getItem() instanceof pl.geesio.redcircuit.tool.MultimeterItem meter) {
+                return meter.onItemUseFirst(stack, new UseOnContext(player, hand, hit));
+            }
             return InteractionResult.PASS;
         });
 

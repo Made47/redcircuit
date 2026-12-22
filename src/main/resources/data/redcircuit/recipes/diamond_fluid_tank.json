@@ -14,7 +14,11 @@
       "item": "minecraft:glass"
     },
     "T": {
-      "item": "redcircuit:gold_fluid_tank"
+      "fabric:type": "fabric:nbt",
+      "base": {
+        "item": "redcircuit:gold_fluid_tank"
+      },
+      "strict": true
     }
   },
   "result": {
