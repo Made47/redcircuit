@@ -9,7 +9,12 @@
   "key": {
     "I": "minecraft:gold_ingot",
     "G": "#c:glass_blocks",
-    "T": "redcircuit:silver_fluid_tank"
+    "T": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "redcircuit:silver_fluid_tank",
+      "components": {},
+      "strict": true
+    }
   },
   "result": {
     "id": "redcircuit:gold_fluid_tank",
