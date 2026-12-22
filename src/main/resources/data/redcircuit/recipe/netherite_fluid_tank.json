@@ -9,7 +9,13 @@
   "key": {
     "I": "minecraft:netherite_ingot",
     "G": "#c:glass_blocks",
-    "T": "redcircuit:diamond_fluid_tank"
+    "T": {
+      "fabric:type": "fabric:components",
+      "base": "redcircuit:diamond_fluid_tank",
+      "components": {
+        "!redcircuit:fluid": {}
+      }
+    }
   },
   "result": {
     "id": "redcircuit:netherite_fluid_tank",

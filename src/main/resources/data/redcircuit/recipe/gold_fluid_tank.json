@@ -9,7 +9,13 @@
   "key": {
     "I": "minecraft:gold_ingot",
     "G": "#c:glass_blocks",
-    "T": "redcircuit:silver_fluid_tank"
+    "T": {
+      "fabric:type": "fabric:components",
+      "base": "redcircuit:silver_fluid_tank",
+      "components": {
+        "!redcircuit:fluid": {}
+      }
+    }
   },
   "result": {
     "id": "redcircuit:gold_fluid_tank",
