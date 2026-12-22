@@ -155,6 +155,10 @@ public class BlueprintTableMenu extends AbstractContainerMenu {
         for (ItemStack rest : remaining) {
             if (rest.isEmpty()) continue;
             ItemStack left = rest.copy();
+            // Narzędzie (piła, nożyce) wraca na swoje pole w siatce, żeby receptura się nie rozsypała
+            for (int i = 0; i < 9 && !left.isEmpty(); i++) {
+                if (grid.getStackInSlot(i).isEmpty() && items.get(i).getItem() == left.getItem()) left = grid.insertItem(i, left, false);
+            }
             for (int s = 0; s < storage.getSlots() && !left.isEmpty(); s++) {
                 left = storage.insertItem(s, left, false);
             }
