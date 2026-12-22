@@ -56,7 +56,7 @@ public class AlloyFurnaceMenu extends AbstractContainerMenu {
             addSlot(new SlotItemHandler(items, AlloyFurnaceBlockEntity.FUEL, FUEL_X, FUEL_Y) {
                 @Override
                 public boolean mayPlace(ItemStack stack) {
-                    return stack.getBurnTime(RecipeType.SMELTING) > 0;
+                    return net.minecraftforge.common.ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0;
                 }
             });
         } else {
@@ -111,7 +111,7 @@ public class AlloyFurnaceMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(stack, invStart, invEnd, true)) return ItemStack.EMPTY;
         } else {
             boolean moved = false;
-            if (electric ? BatteryHelper.isBattery(stack) : stack.getBurnTime(RecipeType.SMELTING) > 0) {
+            if (electric ? BatteryHelper.isBattery(stack) : net.minecraftforge.common.ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0) {
                 moved = moveItemStackTo(stack, 10, 11, false);
             }
             if (!moved && !moveItemStackTo(stack, 0, 9, false)) return ItemStack.EMPTY;
