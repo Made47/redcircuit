@@ -14,7 +14,13 @@
       "tag": "c:glass_blocks"
     },
     "T": {
-      "item": "redcircuit:iron_fluid_tank"
+      "fabric:type": "fabric:components",
+      "base": {
+        "item": "redcircuit:iron_fluid_tank"
+      },
+      "components": {
+        "!redcircuit:fluid": {}
+      }
     }
   },
   "result": {

@@ -9,6 +9,7 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,6 +27,13 @@ import pl.geesio.redcircuit.wire.RedWireBlock;
 public class MultimeterItem extends Item {
     public MultimeterItem(Properties properties) {
         super(properties.stacksTo(1));
+    }
+
+    /** Bloki moda: pomiar przed interakcją z blokiem, inaczej maszyny otwierałyby okno zamiast pomiaru. */
+    public InteractionResult onItemUseFirst(ItemStack stack, UseOnContext ctx) {
+        BlockState state = ctx.getLevel().getBlockState(ctx.getClickedPos());
+        boolean ours = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("redcircuit");
+        return ours ? useOn(ctx) : InteractionResult.PASS;
     }
 
     @Override
