@@ -32,7 +32,7 @@ import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.world.level.material.Fluid;
 import pl.geesio.redcircuit.fluid.FluidTankBlock;
 
-/** Ekran akumulatora: slot ładowania (góra), rozładowania (dół) i pasek energii. */
+/** Okno zbiornika: slot napełniania wiadra (góra), opróżniania (dół) i wskaźnik cieczy. */
 public class FluidTankScreen extends AbstractContainerScreen<FluidTankMenu> {
     private static final int BG = 0xFFC6C6C6, LIGHT = 0xFFFFFFFF, DARK = 0xFF555555, SLOT = 0xFF8B8B8B;
     private static final int BAR_X = 80, BAR_Y = 17, BAR_W = 20, BAR_H = 52;

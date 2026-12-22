@@ -9,7 +9,13 @@
   "key": {
     "I": "redcircuit:silver_ingot",
     "G": "#c:glass_blocks",
-    "T": "redcircuit:iron_fluid_tank"
+    "T": {
+      "fabric:type": "fabric:components",
+      "base": "redcircuit:iron_fluid_tank",
+      "components": {
+        "!redcircuit:fluid": {}
+      }
+    }
   },
   "result": {
     "id": "redcircuit:silver_fluid_tank",
