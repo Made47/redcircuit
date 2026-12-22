@@ -11,7 +11,7 @@
       "item": "minecraft:gold_ingot"
     },
     "G": {
-      "tag": "forge:glass_blocks"
+      "tag": "forge:glass"
     },
     "T": {
       "type": "forge:nbt",

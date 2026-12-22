@@ -11,7 +11,7 @@
       "tag": "minecraft:planks"
     },
     "C": {
-      "tag": "forge:cobblestones/normal"
+      "tag": "forge:cobblestone/normal"
     },
     "T": {
       "item": "minecraft:piston"

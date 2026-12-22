@@ -8,7 +8,7 @@
   ],
   "key": {
     "S": {
-      "tag": "forge:strings"
+      "tag": "forge:string"
     },
     "I": {
       "tag": "redcircuit:insulated_wires"
