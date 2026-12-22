@@ -165,7 +165,7 @@ public class AlloyFurnaceBlockEntity extends BlockEntity implements MenuProvider
         } else {
             if (canWork && be.burnTime <= 0) {
                 ItemStack fuel = be.items.getStackInSlot(FUEL);
-                int burn = fuel.getBurnTime(RecipeType.SMELTING);
+                int burn = net.minecraftforge.common.ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
                 if (burn > 0) {
                     be.burnTime = be.burnDuration = burn;
                     ItemStack rest = fuel.hasCraftingRemainingItem() ? fuel.getCraftingRemainingItem() : ItemStack.EMPTY;
@@ -216,7 +216,7 @@ public class AlloyFurnaceBlockEntity extends BlockEntity implements MenuProvider
                 if (side == Direction.DOWN || slot == OUTPUT) return stack;
                 boolean fuelSide = !electric && side != Direction.UP;
                 if (fuelSide) {
-                    if (slot != FUEL || stack.getBurnTime(RecipeType.SMELTING) <= 0) return stack;
+                    if (slot != FUEL || net.minecraftforge.common.ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) <= 0) return stack;
                 } else if (slot >= INPUTS) {
                     return stack;
                 }

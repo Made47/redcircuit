@@ -73,7 +73,7 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
     }
 
     public static boolean isFuel(ItemStack stack) {
-        return stack.getBurnTime(RecipeType.SMELTING) > 0;
+        return net.minecraftforge.common.ForgeHooks.getBurnTime(stack, RecipeType.SMELTING) > 0;
     }
 
     public ModEnergyStorage getEnergy() {
@@ -96,7 +96,7 @@ public class FuelGeneratorBlockEntity extends BlockEntity implements MenuProvide
         // Nowe paliwo tylko, gdy jest miejsce na energię i brak sygnału redstone
         if (be.burnTime <= 0 && !powered && be.energy.getEnergyStored() + rate <= CAPACITY) {
             ItemStack fuel = be.items.getStackInSlot(0);
-            int time = fuel.getBurnTime(RecipeType.SMELTING);
+            int time = net.minecraftforge.common.ForgeHooks.getBurnTime(fuel, RecipeType.SMELTING);
             if (time > 0) {
                 be.burnTime = be.burnTotal = time;
                 ItemStack remainder = fuel.getCraftingRemainingItem();   // np. pusty kubeł po lawie
