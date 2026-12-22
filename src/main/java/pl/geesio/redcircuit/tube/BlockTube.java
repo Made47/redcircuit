@@ -230,7 +230,10 @@ public class BlockTube extends Block {
         base = reg.registerIcon(RedCircuit.MODID + ":" + texture());
         blockIcon = base;
         masks = new IIcon[16];
-        for (int m = 0; m < 16; m++) masks[m] = reg.registerIcon(RedCircuit.MODID + ":" + texture() + "_c" + m);
+        // Akcelerator ma jeden środek (cewki) dla każdego układu połączeń
+        for (int m = 0; m < 16; m++) {
+            masks[m] = reg.registerIcon(RedCircuit.MODID + ":" + texture() + (kind == Kind.ACCELERATOR ? "_core" : "_c" + m));
+        }
         painted = new IIcon[16];
         String[] colors = pl.geesio.redcircuit.light.BlockLamp.COLORS;
         for (int i = 0; i < 16; i++) painted[i] = reg.registerIcon(RedCircuit.MODID + ":tube_" + colors[i]);
