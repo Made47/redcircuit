@@ -13,10 +13,11 @@ def run(line_u, targets, save_master):
     groups = []
     def emit(kind, name, img):
         design = img
-        img = eng.finish_master(img, seed=sum(map(ord, name)))
+        tile = name.startswith(('insulated_', 'signal_alloy_o', 'power_alloy_wire', 'bundled', 'encased_', 'fluid_pipe', 'tube', 'restriction_tube'))
+        img = eng.finish_master(img, seed=sum(map(ord, name)), tile=tile)
         for t in targets:
             d = f'{OUT}/{t}/{kind}'; os.makedirs(d, exist_ok=True)
-            eng.downscale(img, t, colors=COLORS[t], design=design).save(f'{d}/{name}.png')
+            eng.downscale(design, t, colors=COLORS[t], design=design).save(f'{d}/{name}.png')
         if save_master:
             d = f'{OUT}/512/{kind}'; os.makedirs(d, exist_ok=True)
             img.save(f'{d}/{name}.png')

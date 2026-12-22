@@ -6,7 +6,7 @@ Współrzędne w jednostkach: 0..16 na bok tekstury (bramki: 0..32 przy podstawi
 - depth shading: jasna góra/lewa, ciemny dół/prawa,
 - metal: liniowy dithering (poziome smugi), bez samotnych pikseli.
 """
-import os
+import math
 import numpy as np
 from PIL import Image, ImageDraw
 
@@ -41,6 +41,14 @@ class Canvas:
         return int(round(u * self.U))
 
     def box(self, x0, y0, x1, y1):
+        if self.n >= 256:
+            # wzorzec: krawędzie na siatce pikseli celu (1 j. dla 16x, 0,5 j. dla 32x/64x/512x), min. 1 piksel celu
+            g = LINE_U * self.units / 16
+            q = lambda v: math.floor(v / g + 0.5) * g
+            X0, Y0, X1, Y1 = q(x0), q(y0), q(x1), q(y1)
+            if X1 <= X0: X1 = X0 + g
+            if Y1 <= Y0: Y1 = Y0 + g
+            return self.p(X0), self.p(Y0), self.p(X1), self.p(Y1)
         return self.p(x0), self.p(y0), self.p(x1), self.p(y1)
 
     # ---------------------------------------------------------------- prymitywy pikselowe
@@ -162,8 +170,9 @@ def strip(frames):
 
 
 # ------------------------------------------------------------------ tryb master (512) i zmniejszanie
-def finish_master(img, seed=0):
+def finish_master(img, seed=0, tile=False):
     """Detale tylko w 512: szczotkowany metal (poziome, skorelowane włókna) i miękkie światło z lewej-góry."""
+    if tile: return img            # przewody i rury: bez włókien i światła, żeby nie było szwów między blokami
     a = np.asarray(img.convert('RGBA')).astype(np.float32)
     h, w = a.shape[:2]
     rng = np.random.default_rng(seed)
