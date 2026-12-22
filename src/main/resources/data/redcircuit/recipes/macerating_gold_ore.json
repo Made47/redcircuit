@@ -1,7 +1,7 @@
 {
   "type": "redcircuit:macerating",
   "ingredient": {
-    "tag": "c:gold_ores"
+    "tag": "minecraft:gold_ores"
   },
   "result": {
     "id": "redcircuit:gold_dust",

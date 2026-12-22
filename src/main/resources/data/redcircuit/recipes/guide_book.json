@@ -7,7 +7,7 @@
       ]
     }
   ],
-  "type": "minecraft:crafting_shapeless",
+  "type": "patchouli:shapeless_book_recipe",
   "category": "misc",
   "ingredients": [
     {
@@ -17,11 +17,5 @@
       "tag": "c:redstone_dusts"
     }
   ],
-  "result": {
-    "count": 1,
-    "components": {
-      "patchouli:book": "redcircuit:guide"
-    },
-    "item": "patchouli:guide_book"
-  }
+  "book": "redcircuit:guide"
 }

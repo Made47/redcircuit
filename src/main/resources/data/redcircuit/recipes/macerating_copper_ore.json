@@ -1,7 +1,7 @@
 {
   "type": "redcircuit:macerating",
   "ingredient": {
-    "tag": "c:copper_ores"
+    "tag": "minecraft:copper_ores"
   },
   "result": {
     "id": "redcircuit:copper_dust",

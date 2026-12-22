@@ -1,7 +1,7 @@
 {
   "type": "redcircuit:macerating",
   "ingredient": {
-    "tag": "c:coal_ores"
+    "tag": "minecraft:coal_ores"
   },
   "result": {
     "id": "minecraft:coal",

@@ -1,7 +1,7 @@
 {
   "type": "redcircuit:macerating",
   "ingredient": {
-    "tag": "c:iron_ores"
+    "tag": "minecraft:iron_ores"
   },
   "result": {
     "id": "redcircuit:iron_dust",
