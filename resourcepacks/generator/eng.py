@@ -32,7 +32,7 @@ class Canvas:
         self.U = n / units           # pikseli na jednostkę
         self.L = max(1, n // 32) if units == 16 else max(1, n // 64)  # grubość linii
         if n >= 256:
-            self.L = max(1, int(round(self.U * LINE_U)))
+            self.L = max(1, int(round(n / 16 * LINE_U)))   # linia liczona względem siatki 16 (1 piksel celu)
         self.a = np.zeros((n, n, 4), np.uint8)
         self.seed = seed
 

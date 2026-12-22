@@ -7,24 +7,23 @@ COLORS = {16: 24, 32: 28, 64: 32}
 
 def run(line_u, targets, save_master):
     eng.LINE_U = line_u
-    import base, machines, misc, gates, items, build_all
-    for m in (base, machines, misc, gates, items, build_all): importlib.reload(m)
+    import base, machines, misc, gates, items, build_all, gates2, items2
+    for m in (base, machines, misc, gates, items, build_all, gates2, items2): importlib.reload(m)
     t0 = time.time()
     groups = []
     def emit(kind, name, img):
         design = img
         img = eng.finish_master(img, seed=sum(map(ord, name)))
-        gate = img.width > 512
         for t in targets:
             d = f'{OUT}/{t}/{kind}'; os.makedirs(d, exist_ok=True)
-            eng.downscale(img, t * (2 if gate else 1), colors=COLORS[t], design=design).save(f'{d}/{name}.png')
+            eng.downscale(img, t, colors=COLORS[t], design=design).save(f'{d}/{name}.png')
         if save_master:
             d = f'{OUT}/512/{kind}'; os.makedirs(d, exist_ok=True)
             img.save(f'{d}/{name}.png')
-    for fn in (machines.build, misc.build, gates.build):
+    for fn in (machines.build, misc.build, lambda n: gates2.build(n // 2)):
         for k, v in fn(512).items(): emit('block', k, v)
-        print(fn.__module__, round(time.time() - t0), flush=True)
-    for k, v in items.build(512).items(): emit('item', k, v)
+        print(getattr(fn, '__module__', 'gates'), round(time.time() - t0), flush=True)
+    for k, v in items2.build(512).items(): emit('item', k, v)
     # dodatki 1.7.10
     BR, BH = misc.hx('c9a24a'), misc.hx('f0cf78')
     emit('block', 'fluid_pipe_run_u', misc.pipe(512, BH, BR, BR, 3).image())

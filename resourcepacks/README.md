@@ -1,6 +1,6 @@
 # Tekstury RedCircuit – 16x (w modzie), 32x / 64x / 512x (opcjonalne paczki)
 
-Wszystkie tekstury są rysowane wektorowo w **512 px** (bramki 1024 px) z dodatkowymi detalami
+Wszystkie tekstury są rysowane wektorowo w **512 px** z dodatkowymi detalami
 (szczotkowany metal, miękkie światło, nacięcia nitów) i **zmniejszane** do 16/32/64:
 w każdym pikselu wybierany jest dominujący kolor projektu (ostre piksele, bez rozmycia), a przy
 remisie rzadszy kolor, żeby drobne detale nie znikały. Dla 16x używany jest osobny wzorzec 512
