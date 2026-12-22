@@ -23,6 +23,8 @@ public class TubeItem {
     /** Cel podróży (np. Requester, który zamówił przedmiot) - null = najbliższy inwentarz. */
     @Nullable
     public net.minecraft.core.BlockPos target;
+    /** Czeka w rurze, aż załaduje się dalsza część trasy (nie zapisywane). */
+    boolean waiting;
 
     public TubeItem(ItemStack stack, Direction from, int color) {
         this.stack = stack;
