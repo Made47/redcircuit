@@ -23,9 +23,10 @@ import java.util.Set;
  * kabel wiązkowy ma 16 węzłów (kanały 0..15). Spójna składowa grafu dostaje jeden poziom
  * sygnału = maksimum z zewnętrznych wejść redstone.
  * <p>
- * Aby uniknąć "zatrzaśnięcia" przez sprzężenie zwrotne (np. pył redstone zasilany z przewodu
- * oddaje sygnał z powrotem), przy spadku sygnału najpierw cała sieć jest gaszona do 0,
- * sąsiedzi są powiadamiani, a dopiero potem wejścia są liczone ponownie.
+ * Aby uniknąć "zatrzaśnięcia" przez sprzężenie zwrotne (pył redstone zasilany z przewodu oddaje
+ * sygnał z powrotem), sygnał z pyłu wchodzi do sieci osłabiony o 1 - jak do kolejnego kawałka pyłu.
+ * Przy spadku sygnału sieć i cały połączony z nią pył są gaszone i liczone od nowa od prawdziwych
+ * źródeł. Pył liczymy tu sami, bo gra kolejkuje powiadomienia sąsiadów i przeliczyłaby go za późno.
  */
 public final class WireNetwork {
     private WireNetwork() {}
@@ -239,28 +240,180 @@ public final class WireNetwork {
             if (cur != target) changed = true;
             maxCurrent = Math.max(maxCurrent, cur);
         }
-        // Pył redstone, który daje najsilniejszy sygnał, może jedynie odbijać nasz własny sygnał.
-        boolean suspicious = target > reliable && maxCurrent > 0 && target <= maxCurrent;
-        if (!changed && !suspicious) return;
+        if (!changed) return;
 
         Set<BlockPos> previous = currentComponent;
         currentComponent = positions;
         try {
-            if (reliable < maxCurrent && (target < maxCurrent || suspicious)) {
-                // Faza 1: obniż sieć do pewnego poziomu, żeby sprzężenia zwrotne zniknęły.
-                setAll(level, nodes, reliable);
+            if (target < maxCurrent && reliable < target) {
+                settleWithDust(level, nodes, positions);
+            } else {
+                setAll(level, nodes, target);
                 notifyAll(level, nodes, positions);
-                target = computeInput(level, nodes)[0];
-                if (target == reliable) return;
             }
-            setAll(level, nodes, target);
-            notifyAll(level, nodes, positions);
         } finally {
             currentComponent = previous;
         }
     }
 
-    /** Zwraca {najsilniejsze wejście, najsilniejsze wejście z pominięciem pyłu redstone}. */
+    /**
+     * Gasi sieć razem z całym połączonym pyłem redstone (i sieciami za nim), a potem podnosi wszystko
+     * do poziomu wynikającego z prawdziwych źródeł. Sąsiedzi są powiadamiani dopiero o wyniku.
+     */
+    private static void settleWithDust(Level level, List<Node> nodes, Set<BlockPos> positions) {
+        List<List<Node>> comps = new ArrayList<>();
+        comps.add(nodes);
+        List<BlockPos> dust = new ArrayList<>();
+        collectDust(level, comps, dust);
+
+        int[] before = new int[comps.size()], value = new int[comps.size()];
+        for (int i = 0; i < value.length; i++) {
+            for (Node n : comps.get(i)) {
+                positions.add(n.pos);
+                before[i] = Math.max(before[i], getValue(level, n));
+            }
+            value[i] = computeInput(level, comps.get(i))[1];
+        }
+        int[] dustBefore = new int[dust.size()];
+        for (int i = 0; i < dustBefore.length; i++) {
+            dustBefore[i] = level.getBlockState(dust.get(i)).getValue(RedstoneWireBlock.POWER);
+            setDust(level, dust.get(i), 0);
+        }
+        for (int i = 0; i < value.length; i++) setAll(level, comps.get(i), value[i]);
+
+        boolean raised = true;
+        while (raised) {   // wartości tylko rosną (najwyżej do 15), więc pętla zawsze się kończy
+            raised = false;
+            for (BlockPos p : dust) {
+                int t = dustLevel(level, p);
+                if (t > level.getBlockState(p).getValue(RedstoneWireBlock.POWER)) {
+                    setDust(level, p, t);
+                    raised = true;
+                }
+            }
+            for (int i = 0; i < value.length; i++) {
+                int t = computeInput(level, comps.get(i))[0];
+                if (t > value[i]) {
+                    value[i] = t;
+                    setAll(level, comps.get(i), t);
+                    raised = true;
+                }
+            }
+        }
+
+        for (int i = 0; i < value.length; i++) {
+            if (value[i] != before[i]) notifyAll(level, comps.get(i), positions);
+        }
+        for (int i = 0; i < dustBefore.length; i++) {
+            BlockPos p = dust.get(i);
+            BlockState s = level.getBlockState(p);
+            if (!(s.getBlock() instanceof RedstoneWireBlock) || s.getValue(RedstoneWireBlock.POWER) == dustBefore[i]) continue;
+            level.updateNeighborsAt(p, s.getBlock());
+            for (Direction d : Direction.values()) level.updateNeighborsAt(p.relative(d), s.getBlock());
+        }
+    }
+
+    private static void setDust(Level level, BlockPos p, int power) {
+        BlockState s = level.getBlockState(p);
+        if (s.getValue(RedstoneWireBlock.POWER) != power) {
+            level.setBlock(p, s.setValue(RedstoneWireBlock.POWER, power), Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE);
+        }
+    }
+
+    /** Poziom pyłu liczony tak jak w grze: źródła obok albo sąsiedni pył minus 1. */
+    private static int dustLevel(Level level, BlockPos p) {
+        int best = 0;
+        for (Direction d : Direction.values()) {
+            BlockPos np = p.relative(d);
+            if (level.isLoaded(np)) best = Math.max(best, signalWithoutDust(level, np, d, level.getSignal(np, d)));
+        }
+        boolean coveredAbove = level.getBlockState(p.above()).isRedstoneConductor(level, p.above());
+        for (Direction d : Direction.Plane.HORIZONTAL) {
+            BlockPos np = p.relative(d);
+            if (!level.isLoaded(np)) continue;
+            best = Math.max(best, dustPower(level, np) - 1);
+            if (level.getBlockState(np).isRedstoneConductor(level, np)) {
+                if (!coveredAbove) best = Math.max(best, dustPower(level, np.above()) - 1);
+            } else {
+                best = Math.max(best, dustPower(level, np.below()) - 1);
+            }
+        }
+        return best;
+    }
+
+    private static int dustPower(Level level, BlockPos p) {
+        BlockState s = level.getBlockState(p);
+        return s.getBlock() instanceof RedstoneWireBlock ? s.getValue(RedstoneWireBlock.POWER) : 0;
+    }
+
+    /** Zbiera pył połączony z siecią oraz sieci przewodów, do których ten pył może oddać sygnał (także przez blok). */
+    private static void collectDust(Level level, List<List<Node>> comps, List<BlockPos> dustOut) {
+        Set<Node> known = new HashSet<>(comps.get(0));
+        Set<BlockPos> seen = new HashSet<>();
+        ArrayDeque<BlockPos> queue = new ArrayDeque<>();
+        for (Node n : comps.get(0)) if (n.ch < 0 && seen.add(n.pos)) queue.add(n.pos);
+        while (!queue.isEmpty() && seen.size() < MAX_NODES) {
+            BlockPos p = queue.poll();
+            boolean dust = level.getBlockState(p).getBlock() instanceof RedstoneWireBlock;
+            if (dust) dustOut.add(p);
+            for (Direction d : Direction.values()) {
+                BlockPos np = p.relative(d);
+                if (!level.isLoaded(np)) continue;
+                visitDust(level, np, dust, comps, known, seen, queue);
+                if (level.getBlockState(np).isRedstoneConductor(level, np)) {
+                    for (Direction e : Direction.values()) {
+                        if (e != d.getOpposite()) visitDust(level, np.relative(e), dust, comps, known, seen, queue);
+                    }
+                }
+                if (dust && d.getAxis().isHorizontal()) {
+                    visitDust(level, np.above(), false, comps, known, seen, queue);
+                    visitDust(level, np.below(), false, comps, known, seen, queue);
+                }
+            }
+        }
+    }
+
+    private static void visitDust(Level level, BlockPos p, boolean wires, List<List<Node>> comps, Set<Node> known,
+                                  Set<BlockPos> seen, ArrayDeque<BlockPos> queue) {
+        if (seen.contains(p) || !level.isLoaded(p)) return;
+        Block b = level.getBlockState(p).getBlock();
+        if (b instanceof RedstoneWireBlock) {
+            seen.add(p);
+            queue.add(p);
+            return;
+        }
+        if (!wires) return;
+        List<Node> starts = new ArrayList<>();
+        if (WireTypes.isSignal(WireTypes.typeOf(b))) {
+            starts.add(new Node(p, -1, -1));
+        } else if (PartWires.isHost(level, p)) {
+            for (int f = 0; f < 6; f++) if (WireTypes.isSignal(PartWires.wireAt(level, p, f))) starts.add(new Node(p, -1, f));
+        }
+        for (Node start : starts) {
+            if (known.contains(start)) continue;
+            List<Node> c = collect(level, start);
+            known.addAll(c);
+            comps.add(c);
+            for (Node n : c) if (n.ch < 0 && seen.add(n.pos)) queue.add(n.pos);
+        }
+    }
+
+    /** Sygnał z bloku {@code np} bez udziału pyłu redstone (także pyłu zasilającego ten blok). */
+    private static int signalWithoutDust(Level level, BlockPos np, Direction d, int full) {
+        BlockState s = level.getBlockState(np);
+        if (full == 0 || s.getBlock() instanceof RedstoneWireBlock) return 0;
+        if (!s.isRedstoneConductor(level, np)) return full;
+        int best = s.getSignal(level, np, d);
+        for (Direction e : Direction.values()) {
+            BlockPos q = np.relative(e);
+            if (!level.isLoaded(q)) continue;
+            BlockState qs = level.getBlockState(q);
+            if (!(qs.getBlock() instanceof RedstoneWireBlock)) best = Math.max(best, qs.getDirectSignal(level, q, e));
+        }
+        return Math.min(best, full);
+    }
+
+    /** Zwraca {najsilniejsze wejście (pył liczony z osłabieniem o 1), najsilniejsze wejście z pominięciem pyłu}. */
     private static int[] computeInput(Level level, List<Node> nodes) {
         int best = 0;
         int bestReliable = 0;
@@ -281,8 +434,10 @@ public final class WireNetwork {
                     Block nb = level.getBlockState(np).getBlock();
                     if (WireTypes.isRedstone(WireTypes.typeOf(nb))) continue;
                     int s = level.getSignal(np, d);
-                    if (s > best) best = s;
-                    if (!(nb instanceof RedstoneWireBlock) && s > bestReliable) bestReliable = s;
+                    if (s <= bestReliable) continue;
+                    int sure = signalWithoutDust(level, np, d, s);
+                    bestReliable = Math.max(bestReliable, sure);
+                    best = Math.max(best, Math.max(sure, s - 1));
                     if (bestReliable >= 15) return new int[]{15, 15};
                 }
             }
