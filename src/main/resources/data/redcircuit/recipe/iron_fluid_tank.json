@@ -14,7 +14,10 @@
       "tag": "c:glass_blocks"
     },
     "T": {
-      "item": "redcircuit:fluid_tank"
+      "type": "neoforge:components",
+      "items": "redcircuit:fluid_tank",
+      "components": {},
+      "strict": true
     }
   },
   "result": {

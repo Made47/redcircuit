@@ -18,7 +18,10 @@ public final class RcGui {
     /** Wycinek atlasu (u, v, uw, vh) rozciągnięty na prostokąt (x, y, w, h). */
     public static void draw(GuiGraphics g, int x, int y, int w, int h, int u, int v, int uw, int vh) {
         if (w <= 0 || h <= 0) return;
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();   // ikony pustych slotów są półprzezroczyste
+        com.mojang.blaze3d.systems.RenderSystem.defaultBlendFunc();
         g.blit(TEX, x, y, w, h, (float) u, (float) v, uw, vh, TW, TH);
+        com.mojang.blaze3d.systems.RenderSystem.disableBlend();
     }
 
     /** 9-slice: kwadrat s x s w atlasie z ramką b. */
