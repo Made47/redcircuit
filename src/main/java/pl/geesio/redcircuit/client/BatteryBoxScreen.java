@@ -21,16 +21,11 @@ public class BatteryBoxScreen extends AbstractContainerScreen<BatteryBoxMenu> {
         int mouseX = g.mouseX(), mouseY = g.mouseY();
         super.extractBackground(g);
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
-        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, LIGHT);
-        g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, DARK);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, BG);
+        RcGui.panel(g, x, y, imageWidth, imageHeight);
 
         for (Slot slot : menu.slots) {
             int sx = x + slot.x - 1, sy = y + slot.y - 1;
-            g.fill(sx, sy, sx + 18, sy + 18, DARK);
-            g.fill(sx + 1, sy + 1, sx + 18, sy + 18, LIGHT);
-            g.fill(sx + 1, sy + 1, sx + 17, sy + 17, SLOT);
+            RcGui.slot(g, sx, sy, 18);
         }
         for (int i = 0; i < 2; i++) {
             if (!menu.getSlot(i).hasItem()) {
@@ -42,10 +37,9 @@ public class BatteryBoxScreen extends AbstractContainerScreen<BatteryBoxMenu> {
         arrow(g, x + 64, y + 21, false);
         arrow(g, x + 64, y + 57, true);
 
-        g.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, 0xFF373737);
-        g.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF1A1A2E);
+        RcGui.bar(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H);
         int h = (int) ((long) menu.getEnergy() * BAR_H / Math.max(1, menu.getMaxEnergy()));
-        if (h > 0) g.fill(x + BAR_X, y + BAR_Y + BAR_H - h, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF3A7BFF);
+        RcGui.energy(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H, h);
     }
 
     /** Mała strzałka: w lewo (do baterii) albo w prawo (do akumulatora). */
