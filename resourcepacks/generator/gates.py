@@ -5,7 +5,7 @@ from PIL import Image, ImageFont
 from eng import Canvas, hx, sh, mix, CLEAR
 from base import GR, DARK, GR_T, rivet
 
-O16 = '/home/claude/redcircuit/src/main/resources/assets/redcircuit/textures/block/'
+O16 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref16') + '/block/'
 FONT = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf'
 LABEL = {'and': 'AND', 'or': 'OR', 'nand': 'NAND', 'nor': 'NOR', 'xor': 'XOR', 'xnor': 'XNOR', 'not': 'NOT',
          'buffer': 'BUF', 'toggle': 'TGL', 'randomizer': 'RND', 'rs_latch': 'RS', 'sequencer': 'SEQ', 'pulse': 'PLS',
@@ -183,7 +183,16 @@ def gate(n, name):
         k = kind_of(name)
         if cols and k:
             tc = max(cols, key=cols.get)[:3] + (255,)
-            text(cv, LABEL[k], (cb[0] + 0.6, cb[1] + 0.8, cb[2] - 0.6, cb[3] - 0.6), tc)
+            import eng
+            if cv.n >= 256 and eng.LINE_U >= 1.0:
+                # wzorzec dla 16x: pikselowe litery na siatce bramki (z obecnego napisu)
+                for y in range(cb[1], cb[3]):
+                    for x in range(cb[0], cb[2]):
+                        c = tuple(px[y, x])
+                        if c[3] and abs(c[0] - 40) + abs(c[1] - 40) + abs(c[2] - 42) >= 10:
+                            cv.rect(x, y, x + 1, y + 1, c[:3] + (255,))
+            else:
+                text(cv, LABEL[k], (cb[0] + 0.6, cb[1] + 0.8, cb[2] - 0.6, cb[3] - 0.6), tc)
     return cv
 
 
@@ -202,7 +211,7 @@ def wireless_top(n, name):
     # fale
     for cx in (9.5, 22.5):
         pts = [(cx + 7 * math.cos(a), 10.5 - 6 * math.sin(a)) for a in np.linspace(0.15, math.pi - 0.15, 24)]
-        cv.thick(pts, L * 2, acc, mix(acc, GR, 0.5))
+        cv.thick(pts, cv.p(1.0), acc, mix(acc, GR, 0.5))
     # urządzenie
     X0, Y0, X1, Y1 = cv.box(12, 11, 20, 24)
     cv.fill_px(X0, Y0, X1, Y1, hx('1c1d21'))

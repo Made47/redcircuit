@@ -1,4 +1,5 @@
 """Wspólne elementy: obudowa W2, obudowa logistyki, nity, wnęki."""
+import os
 import math
 import numpy as np
 from eng import Canvas, hx, sh, mix, CLEAR
@@ -26,7 +27,7 @@ def stripe(cv, c, y0u=0, y1u=4):
     cv.fill_px(L, Y0, n - L, Y1, STR_D)
     period = 4 * U; wdt = 2 * U
     for k in range(-3, 8):
-        x = k * period
+        x = k * period + 0.5 * U   # krawędzie skosu przez środki pikseli 16x
         pts = [(x / U, Y1 / U), (x / U + wdt / U, Y1 / U), (x / U + wdt / U + (Y1 - Y0) / U, Y0 / U), (x / U + (Y1 - Y0) / U, Y0 / U)]
         cov = cv._cover(lambda d, s: d.polygon([(px * s, py * s) for px, py in pts], fill=255))
         band = np.zeros((n, n), bool); band[Y0:Y1, L:n - L] = True
@@ -64,6 +65,9 @@ def rivet(cv, ux, uy, d=1.75, bg=GR):
             else:
                 c = mid
             cv.set(x, y, c)
+    if U >= 16:
+        # nacięcie łba (tylko w 512): skośna szczelina
+        cv.thick([(ux + 1 - d * 0.28, uy + 1 + d * 0.28), (ux + 1 + d * 0.28, uy + 1 - d * 0.28)], max(2, U * 0.16), dk)
 
 
 def casing(n, fam=None, seed=0, stripe_on=True, rivets=True, avoid=None):

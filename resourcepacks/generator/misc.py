@@ -1,11 +1,12 @@
 """Przewody, obudowane przewody, rury (z maskami), zbiorniki, lampy, rudy, elementy specjalne."""
+import os
 import math, random
 import numpy as np
 from PIL import Image
 from eng import Canvas, hx, sh, mix, CLEAR, strip
 from base import *
 
-O16 = '/home/claude/redcircuit/src/main/resources/assets/redcircuit/textures/block/'
+O16 = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref16') + '/block/'
 DYES = ['white', 'orange', 'magenta', 'light_blue', 'yellow', 'lime', 'pink', 'gray', 'light_gray', 'cyan', 'purple',
         'blue', 'brown', 'green', 'red', 'black']
 DYE = {'white': 'e8e8e8', 'orange': 'f07613', 'magenta': 'bd44b3', 'light_blue': '3aafd9', 'yellow': 'f8c527',
@@ -111,12 +112,13 @@ def encased(n, core_cv, thick):
             cv.fill_px(C0 - L, 0, C1 + L, n, DARK); cv.a[:, C0:C1] = core[:, C0:C1]
     cv.a[C0:C1, :] = core[C0:C1, :]
     # opaski mocujące na łączeniach bloków (jasna obudowa, przyciemniona żyła)
-    for edge in (0, n - L * 2):
+    cw = cv.p(1.0)
+    for edge in (0, n - cw):
         for horiz in (True, False):
             if horiz:
-                seg = cv.a[A + L:B - L, edge:edge + 2 * L]
+                seg = cv.a[A + L:B - L, edge:edge + cw]
             else:
-                seg = cv.a[edge:edge + 2 * L, A + L:B - L]
+                seg = cv.a[edge:edge + cw, A + L:B - L]
             inside = ~np.all(seg == np.array(DARK, np.uint8), axis=2)
             isc = np.zeros(seg.shape[:2], bool)
             if horiz: isc[C0 - (A + L):C1 - (A + L), :] = True
@@ -434,10 +436,10 @@ def accelerator(n):
         o = 0.0 if k == 0 else 4.0
         for t in range(0, 10, 2):
             p0 = (3.4 + t + o * 0, 12.6 - t)
-            cv.thick([(3.6 + t * 0.9, 12.4 - t * 0.9), (4.4 + t * 0.9, 11.6 - t * 0.9)], max(cv.L, 2 * cv.L if n >= 64 else cv.L), hx('d2f4ff'))
+            cv.thick([(3.6 + t * 0.9, 12.4 - t * 0.9), (4.4 + t * 0.9, 11.6 - t * 0.9)], cv.p(1.0) if n >= 64 else cv.L, hx('d2f4ff'))
     cv.thick([(3.6, 12.4), (12.4, 3.6)], cv.L, hx('6fb0f5'))
     for t in range(0, 9, 2):
-        cv.thick([(3.6 + t, 12.4 - t), (4.6 + t, 11.4 - t)], cv.L * 2 if n >= 64 else cv.L * 2, hx('e8f8ff'))
+        cv.thick([(3.6 + t, 12.4 - t), (4.6 + t, 11.4 - t)], cv.p(1.0), hx('e8f8ff'))
     return cv
 
 
