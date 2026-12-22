@@ -12,8 +12,9 @@
     "T": {
       "neoforge:ingredient_type": "neoforge:components",
       "items": "redcircuit:silver_fluid_tank",
-      "components": {},
-      "strict": true
+      "components": {
+        "!redcircuit:fluid": {}
+      }
     }
   },
   "result": {
