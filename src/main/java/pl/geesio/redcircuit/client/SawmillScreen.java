@@ -21,42 +21,26 @@ public class SawmillScreen extends AbstractContainerScreen<SawmillMenu> {
         int mouseX = g.mouseX(), mouseY = g.mouseY();
         super.extractBackground(g);
         int x = leftPos, y = topPos;
-        g.fill(x, y, x + imageWidth, y + imageHeight, 0xFF000000);
-        g.fill(x + 1, y + 1, x + imageWidth - 1, y + imageHeight - 1, LIGHT);
-        g.fill(x + 3, y + 3, x + imageWidth - 1, y + imageHeight - 1, DARK);
-        g.fill(x + 3, y + 3, x + imageWidth - 3, y + imageHeight - 3, BG);
+        RcGui.panel(g, x, y, imageWidth, imageHeight);
         for (Slot slot : menu.slots) {
             int sx = x + slot.x - 1, sy = y + slot.y - 1;
-            g.fill(sx, sy, sx + 18, sy + 18, DARK);
-            g.fill(sx + 1, sy + 1, sx + 18, sy + 18, LIGHT);
-            g.fill(sx + 1, sy + 1, sx + 17, sy + 17, SLOT);
+            RcGui.slot(g, sx, sy, 18);
         }
         if (!menu.getSlot(3).hasItem()) ElectricFurnaceScreen.drawBatteryIcon(g, x + 56, y + 53);
 
         // Tarcza piły między wejściem a baterią
         int cx = x + 64, cy = y + 44;
-        g.fill(cx - 5, cy - 1, cx + 6, cy + 2, 0xFF8A8A8A);
-        g.fill(cx - 1, cy - 5, cx + 2, cy + 6, 0xFF8A8A8A);
-        g.fill(cx - 3, cy - 3, cx + 4, cy + 4, 0xFFA8A8A8);
-        g.fill(cx - 1, cy - 1, cx + 2, cy + 2, 0xFF505050);
+        RcGui.saw(g, cx - 5, cy - 5);
 
         // Strzałka postępu
         int ax = x + 80, ay = y + 35;
-        g.fill(ax, ay + 6, ax + 16, ay + 10, 0xFF8B8B8B);
-        for (int i = 0; i < 6; i++) g.fill(ax + 16 + i, ay + 2 + i, ax + 17 + i, ay + 14 - i, 0xFF8B8B8B);
         int max = Math.max(1, menu.getMaxProgress());
         int w = menu.getProgress() * 22 / max;
-        if (w > 0) {
-            g.enableScissor(ax, ay, ax + w, ay + 16);
-            g.fill(ax, ay + 6, ax + 16, ay + 10, 0xFFFFFFFF);
-            for (int i = 0; i < 6; i++) g.fill(ax + 16 + i, ay + 2 + i, ax + 17 + i, ay + 14 - i, 0xFFFFFFFF);
-            g.disableScissor();
-        }
+        RcGui.arrow(g, ax, ay, w * 24 / 22);
 
-        g.fill(x + BAR_X - 1, y + BAR_Y - 1, x + BAR_X + BAR_W + 1, y + BAR_Y + BAR_H + 1, 0xFF373737);
-        g.fill(x + BAR_X, y + BAR_Y, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF1A1A2E);
+        RcGui.bar(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H);
         int h = (int) ((long) menu.getEnergy() * BAR_H / Math.max(1, menu.getMaxEnergy()));
-        if (h > 0) g.fill(x + BAR_X, y + BAR_Y + BAR_H - h, x + BAR_X + BAR_W, y + BAR_Y + BAR_H, 0xFF3A7BFF);
+        RcGui.energy(g, x + BAR_X, y + BAR_Y, BAR_W, BAR_H, h);
     }
 
     @Override
