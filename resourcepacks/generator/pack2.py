@@ -1,7 +1,7 @@
 """Paczki 32x/64x/512x (nowe wersje i 1.7.10) z gotowych plików /tmp/hdm/<rozmiar>."""
 import os, json, glob, shutil, zipfile
 from PIL import Image
-MOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref16') + ''; OLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref1710') + ''
+MOD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref16'); OLD = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'ref1710')
 G = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out'); OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 for res in (32, 64, 512):
     for legacy in (False, True):
@@ -19,6 +19,8 @@ for res in (32, 64, 512):
             os.makedirs(os.path.dirname(f'{T}/{rel}'), exist_ok=True)
             shutil.copy(s, f'{T}/{rel}')
             if os.path.exists(f + '.mcmeta'): shutil.copy(f + '.mcmeta', f'{T}/{rel}.mcmeta')
+        os.makedirs(f'{T}/gui', exist_ok=True)
+        shutil.copy(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'out', 'gui', f'widgets_{res}x.png'), f'{T}/gui/widgets.png')
         meta = {'pack': {'pack_format': 1, 'description': f'RedCircuit {res}x'}} if legacy else \
                {'pack': {'pack_format': 15, 'supported_formats': [15, 999], 'min_format': 15, 'max_format': 999, 'description': f'RedCircuit {res}x'}}
         json.dump(meta, open(f'{root}/pack.mcmeta', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
