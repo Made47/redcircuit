@@ -75,6 +75,7 @@ public class FrequencyScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
+        renderBackground(g);   // w 1.20.1 gra nie rysuje tła sama
         super.render(g, mouseX, mouseY, partialTick);
         int x = (width - W) / 2, y = (height - H) / 2;
         g.drawCenteredString(font, title, width / 2, y + 10, 0xFFFFFF);
