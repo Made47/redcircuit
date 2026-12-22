@@ -9,7 +9,12 @@
   "key": {
     "I": "minecraft:iron_ingot",
     "G": "#c:glass_blocks",
-    "T": "redcircuit:fluid_tank"
+    "T": {
+      "neoforge:ingredient_type": "neoforge:components",
+      "items": "redcircuit:fluid_tank",
+      "components": {},
+      "strict": true
+    }
   },
   "result": {
     "id": "redcircuit:iron_fluid_tank",
