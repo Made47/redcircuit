@@ -160,4 +160,10 @@ public abstract class BlockFacing extends Block implements ITubeConnectable, pl.
     public IIcon getIcon(IBlockAccess world, int x, int y, int z, int s) {
         return icon(s, facing(world, x, y, z).ordinal());
     }
+
+    /** Blok nie przekazuje dalej sygnału, który go zasila - sąsiednie lampy i maszyny działają niezależnie. */
+    @Override
+    public boolean shouldCheckWeakPower(net.minecraft.world.IBlockAccess world, int x, int y, int z, int side) {
+        return false;
+    }
 }

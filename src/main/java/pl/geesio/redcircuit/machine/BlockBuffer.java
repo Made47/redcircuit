@@ -72,4 +72,10 @@ public class BlockBuffer extends Block {
         if (te != null) InvUtil.dropAll(world, x, y, z, te.items);
         super.breakBlock(world, x, y, z, block, meta);
     }
+
+    /** Blok nie przekazuje dalej sygnału, który go zasila - sąsiednie lampy i maszyny działają niezależnie. */
+    @Override
+    public boolean shouldCheckWeakPower(net.minecraft.world.IBlockAccess world, int x, int y, int z, int side) {
+        return false;
+    }
 }

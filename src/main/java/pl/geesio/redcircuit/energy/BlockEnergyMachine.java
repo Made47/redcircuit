@@ -197,4 +197,10 @@ public class BlockEnergyMachine extends Block {
         int meta = world.getBlockMetadata(x, y, z);
         return icon(s, meta, meta & 7);
     }
+
+    /** Blok nie przekazuje dalej sygnału, który go zasila - sąsiednie lampy i maszyny działają niezależnie. */
+    @Override
+    public boolean shouldCheckWeakPower(net.minecraft.world.IBlockAccess world, int x, int y, int z, int side) {
+        return false;
+    }
 }

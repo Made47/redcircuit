@@ -156,4 +156,10 @@ public class BlockLamp extends Block implements ItemBlockMeta.IMetaNames, BlockR
     public IIcon getIcon(int side, int meta) {
         return icons[meta & 15];
     }
+
+    /** Blok nie przekazuje dalej sygnału, który go zasila - sąsiednie lampy i maszyny działają niezależnie. */
+    @Override
+    public boolean shouldCheckWeakPower(net.minecraft.world.IBlockAccess world, int x, int y, int z, int side) {
+        return false;
+    }
 }
