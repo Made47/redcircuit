@@ -106,7 +106,17 @@ public class TubeBlockEntity extends BlockEntity {
             item.progress += item.speed;
 
             if (item.to == null && item.progress >= 0.5f) {
+                if (item.waiting && (level.getGameTime() & 15) != 0) {
+                    item.progress = 0.5f;
+                    continue;
+                }
                 item.to = TubeRouter.route(level, pos, item);
+                item.waiting = item.to == null && TubeRouter.hitUnloaded();
+                if (item.waiting) {
+                    // Trasa prowadzi do niezaładowanego chunka - poczekaj, zamiast wyrzucać przedmiot.
+                    item.progress = 0.5f;
+                    continue;
+                }
                 dirty = true;
                 if (item.to == null) {
                     // Nie ma dokąd iść - wyrzuć przedmiot.
