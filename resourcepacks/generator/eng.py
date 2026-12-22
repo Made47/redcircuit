@@ -1,4 +1,4 @@
-"""Silnik natywnego rysowania tekstur RedCircuit w 32/64 px (zasady Faithful).
+"""Silnik natywnego rysowania tekstur RedCircuit w 32/64 px.
 
 Współrzędne w jednostkach: 0..16 na bok tekstury (bramki: 0..32 przy podstawie 32 px).
 - linie/obrysy mają stałą grubość L = 1 px (32x) / 2 px (64x),

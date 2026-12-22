@@ -11,7 +11,7 @@ for res in (32, 64):
     for legacy in (False, True):
         b, it = build_all.generate(res, legacy)
         src = OLD if legacy else MOD
-        name = f'RedCircuit-Faithful-{res}x' + ('-1.7.10' if legacy else '')
+        name = f'RedCircuit-{res}x' + ('-1.7.10' if legacy else '')
         root = f'/tmp/rp/{name}'; shutil.rmtree(root, ignore_errors=True)
         T = f'{root}/assets/redcircuit/textures'
         miss = []
@@ -27,7 +27,7 @@ for res in (32, 64):
             os.makedirs(os.path.dirname(f'{T}/{rel}'), exist_ok=True)
             img.save(f'{T}/{rel}')
             if os.path.exists(f + '.mcmeta'): shutil.copy(f + '.mcmeta', f'{T}/{rel}.mcmeta')
-        desc = f'RedCircuit – Faithful {res}x (rysowane natywnie)'
+        desc = f'RedCircuit {res}x'
         meta = {'pack': {'pack_format': 1, 'description': desc}} if legacy else \
                {'pack': {'pack_format': 15, 'supported_formats': [15, 999], 'min_format': 15, 'max_format': 999, 'description': desc}}
         json.dump(meta, open(f'{root}/pack.mcmeta', 'w', encoding='utf-8'), ensure_ascii=False, indent=2)
