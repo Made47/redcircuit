@@ -323,8 +323,7 @@ public class GateScreen extends Screen {
     public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partialTick) {
         super.renderBackground(g, mouseX, mouseY, partialTick);
         int x = (width - W) / 2, y = (height - h) / 2;
-        g.fill(x - 1, y - 1, x + W + 1, y + h + 1, 0xFF000000);
-        g.fill(x, y, x + W, y + h, 0xFF3A3A40);
+        RcGui.darkPanel(g, x - 1, y - 1, W + 2, h + 2);
         g.fill(x + 4, y + 22, x + W - 4, y + 23, 0xFF5A5A62);
     }
 
