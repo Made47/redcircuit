@@ -8,7 +8,7 @@
   ],
   "key": {
     "I": {
-      "item": "redcircuit:silver_ingot"
+      "tag": "forge:ingots/silver"
     },
     "G": {
       "tag": "forge:glass"
