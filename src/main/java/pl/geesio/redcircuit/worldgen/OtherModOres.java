@@ -46,9 +46,9 @@ public final class OtherModOres {
         if (id.startsWith(RedCircuit.MODID + ":") || id.startsWith("minecraft:")) return false;
         TagKey<Block> tag = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "ores/" + ore));
         boolean vanillaType = false;
-        List<ConfiguredFeature<?, ?>> parts = feature.value().getFeatures().toList();
-        for (ConfiguredFeature<?, ?> part : parts) {
-            if (!(part.config() instanceof OreConfiguration config)) continue;
+        List<Holder<ConfiguredFeature<?, ?>>> parts = feature.value().getFeatures().toList();
+        for (Holder<ConfiguredFeature<?, ?>> part : parts) {
+            if (!(part.value().config() instanceof OreConfiguration config)) continue;
             vanillaType = true;
             for (OreConfiguration.TargetBlockState target : config.targetStates) {
                 BlockState state = target.state;
