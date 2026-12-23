@@ -7,7 +7,7 @@
     "MGM"
   ],
   "key": {
-    "M": "redcircuit:silver_ingot",
+    "M": "#c:ingots/silver",
     "G": "#c:glass_blocks",
     "P": "minecraft:iron_ingot"
   },
