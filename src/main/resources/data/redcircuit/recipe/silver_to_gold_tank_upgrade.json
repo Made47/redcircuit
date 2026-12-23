@@ -9,7 +9,7 @@
   "key": {
     "M": "minecraft:gold_ingot",
     "G": "#c:glass_blocks",
-    "P": "redcircuit:silver_ingot"
+    "P": "#c:ingots/silver"
   },
   "result": {
     "id": "redcircuit:silver_to_gold_tank_upgrade",
