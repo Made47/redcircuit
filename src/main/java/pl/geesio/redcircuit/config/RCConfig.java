@@ -9,6 +9,8 @@ public final class RCConfig {
     private RCConfig() {}
 
     public static boolean genCopper = true, genTin = true, genSilver = true, genAzurite = true;
+    /** Nie generuj miedzi/cyny/srebra, gdy inny mod ma już taką rudę. */
+    public static boolean autoDisableDuplicates = true;
     public static int copperVeins = 12, tinVeins = 10, silverVeins = 4, azuriteVeins = 6;
 
     /** Produkcja energii (RF/t) i zużycie maszyn - jak w konfiguracji wersji 1.21. */
@@ -26,6 +28,8 @@ public final class RCConfig {
         genTin = cfg.get(w, "generate_tin", true, "Ruda cyny / tin ore").getBoolean(true);
         genSilver = cfg.get(w, "generate_silver", true, "Ruda srebra / silver ore").getBoolean(true);
         genAzurite = cfg.get(w, "generate_azurite", true, "Ruda azurytu / azurite ore").getBoolean(true);
+        autoDisableDuplicates = cfg.get(w, "auto_disable_duplicate_ores", true,
+                "Nie generuj miedzi, cyny i srebra, gdy inny mod ma już taką rudę / skip copper, tin and silver when another mod has that ore").getBoolean(true);
         copperVeins = cfg.get(w, "copper_veins_per_chunk", 12, "Żyły miedzi na chunk", 0, 64).getInt(12);
         tinVeins = cfg.get(w, "tin_veins_per_chunk", 10, "Żyły cyny na chunk", 0, 64).getInt(10);
         silverVeins = cfg.get(w, "silver_veins_per_chunk", 4, "Żyły srebra na chunk", 0, 64).getInt(4);
