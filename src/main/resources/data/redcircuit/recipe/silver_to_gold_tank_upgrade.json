@@ -14,7 +14,7 @@
       "tag": "c:glass_blocks"
     },
     "P": {
-      "item": "redcircuit:silver_ingot"
+      "tag": "c:ingots/silver"
     }
   },
   "result": {

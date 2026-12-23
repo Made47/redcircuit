@@ -27,9 +27,18 @@ public record ConfiguredOreModifier(HolderSet<Biome> biomes, HolderSet<PlacedFea
 
     @Override
     public void modify(Holder<Biome> biome, Phase phase, ModifiableBiomeInfo.BiomeInfo.Builder builder) {
-        if (phase != Phase.ADD || !biomes.contains(biome) || !RedCircuitConfig.oreEnabled(ore)) return;
+        if (!biomes.contains(biome) || !RedCircuitConfig.oreEnabled(ore)) return;
         var gen = builder.getGenerationSettings();
-        for (Holder<PlacedFeature> f : features) gen.addFeature(step, f);
+        if (phase == Phase.ADD) {
+            for (Holder<PlacedFeature> f : features) gen.addFeature(step, f);
+        } else if (phase == Phase.AFTER_EVERYTHING && RedCircuitConfig.yieldsToOtherMods(ore)) {
+            // Wszystkie mody dodały już swoje rudy: wycofaj naszą z biomów, które mają cudzą.
+            for (GenerationStep.Decoration s : GenerationStep.Decoration.values()) {
+                if (!OtherModOres.anyGenerates(gen.getFeatures(s), ore)) continue;
+                gen.getFeatures(step).removeIf(features::contains);
+                return;
+            }
+        }
     }
 
     @Override
