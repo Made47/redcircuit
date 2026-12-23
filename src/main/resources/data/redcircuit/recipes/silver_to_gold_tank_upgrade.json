@@ -14,7 +14,7 @@
       "tag": "forge:glass"
     },
     "P": {
-      "item": "redcircuit:silver_ingot"
+      "tag": "forge:ingots/silver"
     }
   },
   "result": {

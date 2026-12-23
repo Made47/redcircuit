@@ -18,6 +18,7 @@ public final class RedCircuitConfig {
 
     public static final ForgeConfigSpec SPEC;
     private static final Map<String, ForgeConfigSpec.BooleanValue> ORE_ENABLED = new LinkedHashMap<>();
+    private static final ForgeConfigSpec.BooleanValue AUTO_DISABLE_DUPLICATES;
 
     public static final ForgeConfigSpec.IntValue SOLAR_FE;
     public static final ForgeConfigSpec.IntValue SOLID_FUEL_GENERATOR_FE;
@@ -45,6 +46,8 @@ public final class RedCircuitConfig {
             ORE_ENABLED.put(ore, b.comment("Generuj: " + ore + " (false = wyłączone, np. gdy inny mod dodaje tę rudę)")
                     .define("generate_" + ore, true));
         }
+        AUTO_DISABLE_DUPLICATES = b.comment("Nie generuj cyny i srebra tam, gdzie generuje je już inny mod / Skip tin and silver where another mod already generates them")
+                .define("auto_disable_duplicate_ores", true);
         b.pop();
 
         b.comment("Produkcja energii (FE/t) / Energy generation").push("generators");
@@ -75,5 +78,10 @@ public final class RedCircuitConfig {
     public static boolean oreEnabled(String ore) {
         ForgeConfigSpec.BooleanValue v = ORE_ENABLED.get(ore);
         return v == null || v.get();
+    }
+
+    /** Czy ustąpić innym modom z tą rudą. Azuryt jest tylko nasz, więc nigdy nie ustępuje. */
+    public static boolean yieldsToOtherMods(String ore) {
+        return !ore.equals("azurite") && AUTO_DISABLE_DUPLICATES.get();
     }
 }
