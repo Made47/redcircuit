@@ -7,7 +7,7 @@
     "IGI"
   ],
   "key": {
-    "I": "redcircuit:silver_ingot",
+    "I": "#c:ingots/silver",
     "G": "#c:glass_blocks",
     "T": {
       "neoforge:ingredient_type": "neoforge:components",
