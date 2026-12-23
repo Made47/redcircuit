@@ -14,7 +14,7 @@
       "item": "minecraft:glass"
     },
     "P": {
-      "item": "redcircuit:silver_ingot"
+      "tag": "c:silver_ingots"
     }
   },
   "result": {
