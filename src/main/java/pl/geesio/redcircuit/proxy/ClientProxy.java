@@ -33,6 +33,8 @@ public class ClientProxy extends CommonProxy {
                 new pl.geesio.redcircuit.client.RenderFluidTank());
         cpw.mods.fml.client.registry.ClientRegistry.bindTileEntitySpecialRenderer(pl.geesio.redcircuit.fluid.TileFluidPipe.class,
                 new pl.geesio.redcircuit.client.RenderFluidPipe());
+        net.minecraftforge.client.MinecraftForgeClient.registerItemRenderer(pl.geesio.redcircuit.item.ModItems.electricDrill,
+                new pl.geesio.redcircuit.client.RenderDrill());
     }
 
     @Override
