@@ -10,11 +10,9 @@
           "name": "redcircuit:wireless_receiver"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "redcircuit:blocks/wireless_receiver"
