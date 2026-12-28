@@ -4,12 +4,12 @@
     "tag": "forge:ores/azurite"
   },
   "result": {
-    "id": "redcircuit:azurite",
+    "id": "redcircuit:azurite_dust",
     "count": 6
   },
   "time": 200,
   "bonus": {
-    "id": "redcircuit:azurite",
+    "id": "redcircuit:azurite_dust",
     "count": 1
   },
   "bonus_chance": 0.5

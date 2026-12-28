@@ -35,7 +35,7 @@ Every ore also has a deepslate variant and generates in the Overworld. Fortune a
 |---|---|---|---|
 | Tin | 0 – 80 | stone | raw tin → tin ingot |
 | Silver | -48 – 32 | iron | raw silver → silver ingot |
-| Azurite | -64 – 16 | iron | 4–5 azurite (like redstone) |
+| Azurite | -64 – 16 | iron | 4–5 azurite dust (like redstone) |
 
 Raw materials and ores are smelted in a furnace or blast furnace. **Power alloy** is made from a silver ingot + 4 azurite, only in the alloy furnace.
 Items have `c:` tags (e.g. `c:ingots/tin`), so they work in other mods' recipes.
