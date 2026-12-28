@@ -5,7 +5,7 @@
       "ingredient": "#c:ingots/silver"
     },
     {
-      "ingredient": "#c:dusts/azurite",
+      "ingredient": "#redcircuit:azurite",
       "count": 4
     }
   ],
