@@ -24,7 +24,8 @@
             "items": [
               "redcircuit:raw_tin",
               "redcircuit:raw_silver",
-              "redcircuit:azurite"
+              "redcircuit:azurite",
+              "redcircuit:azurite_dust"
             ]
           }
         ]
