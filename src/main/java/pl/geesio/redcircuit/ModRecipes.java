@@ -18,6 +18,9 @@ import static pl.geesio.redcircuit.item.ModItems.*;
 
 /** Słownik rud (OreDictionary - odpowiednik tagów c:) i receptury. */
 public final class ModRecipes {
+    /** Azurytowy kryształ albo pył. */
+    public static final String ANY_AZURITE = "redcircuitAzurite";
+
     private ModRecipes() {}
 
     public static void registerOreDictionary() {
@@ -50,7 +53,11 @@ public final class ModRecipes {
         ore("dustCopper", copperDust);
         ore("dustTin", tinDust);
         ore("dustSilver", silverDust);
-        ore("dustAzurite", azurite);
+        ore("gemAzurite", azurite);
+        ore("dustAzurite", azuriteDust);
+        // Receptury przyjmują kryształ i pył
+        ore(ANY_AZURITE, azurite);
+        ore(ANY_AZURITE, azuriteDust);
 
         ore("gearStone", stoneGear);
         ore("gearCopper", copperGear);
@@ -66,7 +73,7 @@ public final class ModRecipes {
         storage(BlockStorage.COPPER, "ingotCopper", copperIngot);
         storage(BlockStorage.TIN, "ingotTin", tinIngot);
         storage(BlockStorage.SILVER, "ingotSilver", silverIngot);
-        storage(BlockStorage.AZURITE, "dustAzurite", azurite);
+        storage(BlockStorage.AZURITE, "gemAzurite", azurite);
         storage(BlockStorage.BRASS, "ingotBrass", brassIngot);
         storage(BlockStorage.STEEL, "ingotSteel", steelIngot);
         nuggets("nuggetCopper", copperNugget, "ingotCopper", copperIngot);
@@ -214,7 +221,7 @@ public final class ModRecipes {
         add(new ItemStack(AW, 12), "III", 'I', B);
         add(new ItemStack(ModBlocks.encasedPowerAlloyWire, 8), "WWW", "WSW", "WWW", 'W', AW, 'S', new ItemStack(Blocks.stone_slab, 1, 0));
         GameRegistry.addShapelessRecipe(new ItemStack(AW), ModBlocks.encasedPowerAlloyWire);
-        add(new ItemStack(battery), " C ", "TNT", "TNT", 'C', "ingotCopper", 'T', "ingotTin", 'N', "dustAzurite");
+        add(new ItemStack(battery), " C ", "TNT", "TNT", 'C', "ingotCopper", 'T', "ingotTin", 'N', ANY_AZURITE);
         add(new ItemStack(ModBlocks.batteryBox), "IBI", "BRB", "IBI", 'I', I, 'B', B, 'R', Blocks.redstone_block);
         add(new ItemStack(ModBlocks.charger), "IAI", "ABA", "IWI", 'I', I, 'A', B, 'B', battery, 'W', AW);
         add(new ItemStack(ModBlocks.solarPanel), "GGG", "LBL", "SSS", 'G', "blockGlass", 'L', "gemLapis", 'B', B,

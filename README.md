@@ -20,7 +20,7 @@ Build template: [GTNH ExampleMod1.7.10](https://github.com/GTNewHorizons/Example
 ## Stage 1-2 (done)
 - Ores: copper, tin, silver, azurite (azurite drops 4-5 dust, like redstone). Config: `config/redcircuit.cfg`.
 - Ingots: copper, tin, silver, brass, steel, signal alloy, power alloy; nuggets, dusts, gears, storage blocks.
-- OreDictionary (`ingotCopper`, `dustAzurite`, `gearIron`...) – works with other mods.
+- OreDictionary (`ingotCopper`, `gemAzurite`, `dustAzurite`, `gearIron`...) – works with other mods.
 - **Alloy Furnace** (8 bricks): 3x3 grid, any fuel, hoppers (top: ingredients, sides: fuel, bottom: output).
   - 3 copper + 1 tin → 4 brass; 1 copper + 4 redstone → signal alloy;
   - 1 silver + 4 azurite → power alloy; 1 iron + 2 coal → steel.

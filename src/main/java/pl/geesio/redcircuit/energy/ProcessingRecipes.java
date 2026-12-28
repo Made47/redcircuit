@@ -96,6 +96,7 @@ public final class ProcessingRecipes {
         mac("ingotCopper", st(ModItems.copperDust, 1), null, 0F, 100);
         mac("ingotTin", st(ModItems.tinDust, 1), null, 0F, 100);
         mac("ingotSilver", st(ModItems.silverDust, 1), null, 0F, 100);
+        mac("gemAzurite", st(ModItems.azuriteDust, 1), null, 0F, 100);
         mac("cobblestone", st(Blocks.gravel, 1), null, 0F, 100);
         mac(st(Blocks.stone, 1), st(Blocks.cobblestone, 1), null, 0F, 100);
         mac(st(Blocks.gravel, 1), st(Blocks.sand, 1), st(Items.flint, 1), 0.1F, 100);

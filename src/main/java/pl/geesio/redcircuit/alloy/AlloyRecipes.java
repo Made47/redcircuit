@@ -44,7 +44,7 @@ public final class AlloyRecipes {
         add(new ItemStack(ModItems.signalAlloyIngot), 200,
                 AlloyIngredient.ore("ingotCopper", 1), AlloyIngredient.ore("dustRedstone", 4));
         add(new ItemStack(ModItems.powerAlloyIngot), 200,
-                AlloyIngredient.ore("ingotSilver", 1), AlloyIngredient.ore("dustAzurite", 4));
+                AlloyIngredient.ore("ingotSilver", 1), AlloyIngredient.ore(pl.geesio.redcircuit.ModRecipes.ANY_AZURITE, 4));
         add(new ItemStack(ModItems.steelIngot), 400,
                 AlloyIngredient.ore("ingotIron", 1), AlloyIngredient.item(new ItemStack(Items.coal, 1, OreDictionary.WILDCARD_VALUE), 2));
     }

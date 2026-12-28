@@ -26,7 +26,7 @@ Szablon budowania: [GTNH ExampleMod1.7.10](https://github.com/GTNewHorizons/Exam
 ## Etap 1-2 (gotowe)
 - Rudy: miedź, cyna, srebro, azuryt (azuryt wypada jako pył 4-5 szt., jak redstone). Konfiguracja: `config/redcircuit.cfg`.
 - Sztabki: miedź, cyna, srebro, mosiądz, stal, stop sygnałowy, stop energetyczny; bryłki, pyły, zębatki, bloki materiałów.
-- OreDictionary (`ingotCopper`, `dustAzurite`, `gearIron`...) - współpraca z innymi modami.
+- OreDictionary (`ingotCopper`, `gemAzurite`, `dustAzurite`, `gearIron`...) - współpraca z innymi modami.
 - **Piec do stopów** (8 cegieł): siatka 3x3, dowolne paliwo, lejki (góra: składniki, boki: paliwo, dół: wynik).
   - 3 miedź + 1 cyna → 4 mosiądz; 1 miedź + 4 redstone → stop sygnałowy;
   - 1 srebro + 4 azuryt → stop energetyczny; 1 żelazo + 2 węgle → stal.

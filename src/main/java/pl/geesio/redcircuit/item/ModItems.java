@@ -14,7 +14,7 @@ public final class ModItems {
 
     public static Item copperIngot, tinIngot, silverIngot, brassIngot, steelIngot, signalAlloyIngot, powerAlloyIngot;
     public static Item copperNugget, tinNugget, silverNugget;
-    public static Item ironDust, goldDust, copperDust, tinDust, silverDust, azurite;
+    public static Item ironDust, goldDust, copperDust, tinDust, silverDust, azuriteDust, azurite;
     public static Item stoneGear, copperGear, goldGear, ironGear, brassGear, silverGear, diamondGear;
     public static Item circuitPlate, screwdriver;
     public static Item wirelessRemote;
@@ -43,6 +43,7 @@ public final class ModItems {
         copperDust = simple("copper_dust");
         tinDust = simple("tin_dust");
         silverDust = simple("silver_dust");
+        azuriteDust = simple("azurite_dust");
         azurite = simple("azurite");
 
         stoneGear = simple("stone_gear");
