@@ -10,18 +10,21 @@
           "name": "redcircuit:insulated_wire_purple"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "redcircuit:insulated_wire_purple",
-          "properties": {
-            "north": "true"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "redcircuit:insulated_wire_purple",
+            "state": {
+              "north": "true"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     {
       "rolls": 1,
@@ -32,18 +35,21 @@
           "name": "redcircuit:insulated_wire_purple"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "redcircuit:insulated_wire_purple",
-          "properties": {
-            "south": "true"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "redcircuit:insulated_wire_purple",
+            "state": {
+              "south": "true"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     {
       "rolls": 1,
@@ -54,18 +60,21 @@
           "name": "redcircuit:insulated_wire_purple"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "redcircuit:insulated_wire_purple",
-          "properties": {
-            "east": "true"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "redcircuit:insulated_wire_purple",
+            "state": {
+              "east": "true"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     {
       "rolls": 1,
@@ -76,18 +85,21 @@
           "name": "redcircuit:insulated_wire_purple"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "redcircuit:insulated_wire_purple",
-          "properties": {
-            "west": "true"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "redcircuit:insulated_wire_purple",
+            "state": {
+              "west": "true"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     {
       "rolls": 1,
@@ -98,18 +110,21 @@
           "name": "redcircuit:insulated_wire_purple"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "redcircuit:insulated_wire_purple",
-          "properties": {
-            "up": "true"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "redcircuit:insulated_wire_purple",
+            "state": {
+              "up": "true"
+            }
           }
-        }
-      ]
+        ]
+      }
     },
     {
       "rolls": 1,
@@ -120,18 +135,21 @@
           "name": "redcircuit:insulated_wire_purple"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        },
-        {
-          "condition": "minecraft:block_state_property",
-          "block": "redcircuit:insulated_wire_purple",
-          "properties": {
-            "down": "true"
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "redcircuit:insulated_wire_purple",
+            "state": {
+              "down": "true"
+            }
           }
-        }
-      ]
+        ]
+      }
     }
   ],
   "random_sequence": "redcircuit:blocks/insulated_wire_purple"
