@@ -1,0 +1,11 @@
+{
+  "type": "redcircuit:macerating",
+  "ingredient": {
+    "tag": "c:azurite_gems"
+  },
+  "result": {
+    "id": "redcircuit:azurite_dust",
+    "count": 1
+  },
+  "time": 100
+}

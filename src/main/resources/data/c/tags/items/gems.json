@@ -1,3 +1,8 @@
 {
-  "values": []
+  "values": [
+    {
+      "id": "#c:azurite_gems",
+      "required": false
+    }
+  ]
 }
