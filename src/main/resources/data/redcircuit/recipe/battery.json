@@ -9,7 +9,7 @@
   "key": {
     "C": "#c:ingots/copper",
     "T": "#c:ingots/tin",
-    "N": "#c:dusts/azurite"
+    "N": "#redcircuit:azurite"
   },
   "result": {
     "id": "redcircuit:battery",

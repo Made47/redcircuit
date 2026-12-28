@@ -160,7 +160,7 @@ Directional machines are placed like the extractor – by clicking the block tha
 - `[generators]` – FE/t: solid fuel generator, solar panel, thermopile (per pair), windmill (minimum/maximum), water wheel (flowing/still water, maximum).
 - `[machines]` – consumption: electric furnace, power alloy furnace (FE/t), pump (FE/bucket), Requester and Manager (FE per operation).
 
-**Common tags** – recipes use `c:` tags instead of specific items (`#c:ingots/tin`, `#c:ingots/silver`, `#c:ingots/copper`, `#c:dusts/redstone`, `#c:gems/diamond`, `#c:glass_blocks`, `#c:chests/wooden`, `#c:dyes/...` etc.), so tin, silver or brass from other mods (Mekanism, Thermal, Create…) work in recipes and alloy furnaces. The mod also provides its own tags: `c:ingots/signal_alloy`, `c:ingots/power_alloy`, `c:dusts/azurite`, `c:gears/*`, `c:wires/copper|iron`, plus ores, raw materials, nuggets and storage blocks.
+**Common tags** – recipes use `c:` tags instead of specific items (`#c:ingots/tin`, `#c:ingots/silver`, `#c:ingots/copper`, `#c:dusts/redstone`, `#c:gems/diamond`, `#c:glass_blocks`, `#c:chests/wooden`, `#c:dyes/...` etc.), so tin, silver or brass from other mods (Mekanism, Thermal, Create…) work in recipes and alloy furnaces. The mod also provides its own tags: `c:ingots/signal_alloy`, `c:ingots/power_alloy`, `c:gems/azurite`, `c:dusts/azurite`, `c:gears/*`, `c:wires/copper|iron`, plus ores, raw materials, nuggets and storage blocks.
 
 **KubeJS / CraftTweaker** – alloy furnace recipes are a regular `redcircuit:alloying` type (JSON in a datapack), so they can be added and removed with scripts. Ready examples are in `examples/`:
 - `examples/kubejs/server_scripts/redcircuit_alloying.js` – `event.custom({type: 'redcircuit:alloying', ...})`, `event.remove(...)`,
