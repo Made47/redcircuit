@@ -10,11 +10,9 @@
           "name": "redcircuit:rs_latch_gate"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "redcircuit:blocks/rs_latch_gate"

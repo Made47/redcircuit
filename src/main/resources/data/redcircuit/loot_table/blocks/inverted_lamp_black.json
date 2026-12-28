@@ -10,11 +10,9 @@
           "name": "redcircuit:inverted_lamp_black"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "redcircuit:blocks/inverted_lamp_black"
