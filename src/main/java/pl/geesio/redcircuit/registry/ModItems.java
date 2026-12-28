@@ -98,6 +98,7 @@ public final class ModItems {
     public static final DeferredItem<Item> COPPER_DUST = ITEMS.registerSimpleItem("copper_dust");
     public static final DeferredItem<Item> TIN_DUST = ITEMS.registerSimpleItem("tin_dust");
     public static final DeferredItem<Item> SILVER_DUST = ITEMS.registerSimpleItem("silver_dust");
+    public static final DeferredItem<Item> AZURITE_DUST = ITEMS.registerSimpleItem("azurite_dust");
     public static final DeferredItem<Item> SAWDUST = ITEMS.registerSimpleItem("sawdust");
 
     // Przedmiot (BlockItem) dla każdego zarejestrowanego bloku.
