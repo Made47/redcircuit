@@ -29,7 +29,7 @@
             },
             {
               "type": "minecraft:item",
-              "name": "redcircuit:azurite",
+              "name": "redcircuit:azurite_dust",
               "functions": [
                 {
                   "function": "minecraft:set_count",
