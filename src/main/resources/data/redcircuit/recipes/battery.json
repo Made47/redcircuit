@@ -14,7 +14,7 @@
       "tag": "forge:ingots/tin"
     },
     "N": {
-      "tag": "forge:dusts/azurite"
+      "tag": "redcircuit:azurite"
     }
   },
   "result": {
