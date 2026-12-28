@@ -8,9 +8,9 @@
         {
           "type": "minecraft:item",
           "name": "redcircuit:netherite_fluid_tank",
-          "functions": [
+          "modifier": [
             {
-              "function": "minecraft:copy_components",
+              "type": "minecraft:copy_components",
               "source": "block_entity",
               "include": [
                 "redcircuit:fluid"
@@ -19,11 +19,9 @@
           ]
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "redcircuit:blocks/fluid_tank"

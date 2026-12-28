@@ -10,11 +10,9 @@
           "name": "redcircuit:encased_insulated_wire_cyan"
         }
       ],
-      "conditions": [
-        {
-          "condition": "minecraft:survives_explosion"
-        }
-      ]
+      "condition": {
+        "type": "minecraft:survives_explosion"
+      }
     }
   ],
   "random_sequence": "redcircuit:blocks/encased_insulated_wire_cyan"
