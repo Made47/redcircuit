@@ -73,7 +73,7 @@ public final class ModRecipes {
         storage(BlockStorage.COPPER, "ingotCopper", copperIngot);
         storage(BlockStorage.TIN, "ingotTin", tinIngot);
         storage(BlockStorage.SILVER, "ingotSilver", silverIngot);
-        storage(BlockStorage.AZURITE, "gemAzurite", azurite);
+        storage(BlockStorage.AZURITE, ANY_AZURITE, azuriteDust);
         storage(BlockStorage.BRASS, "ingotBrass", brassIngot);
         storage(BlockStorage.STEEL, "ingotSteel", steelIngot);
         nuggets("nuggetCopper", copperNugget, "ingotCopper", copperIngot);

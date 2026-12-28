@@ -86,7 +86,7 @@ public final class ProcessingRecipes {
         mac("oreCopper", st(ModItems.copperDust, 2), st(ModItems.copperDust, 1), 0.1F, 200);
         mac("oreTin", st(ModItems.tinDust, 2), st(ModItems.tinDust, 1), 0.1F, 200);
         mac("oreSilver", st(ModItems.silverDust, 2), st(ModItems.silverDust, 1), 0.1F, 200);
-        mac("oreAzurite", st(ModItems.azurite, 6), st(ModItems.azurite, 1), 0.5F, 200);
+        mac("oreAzurite", st(ModItems.azuriteDust, 6), st(ModItems.azuriteDust, 1), 0.5F, 200);
         mac("oreCoal", st(Items.coal, 2), st(Items.coal, 1), 0.25F, 200);
         mac("oreLapis", st(Items.dye, 8, 4), null, 0F, 200);
         mac("oreRedstone", st(Items.redstone, 6), st(Items.redstone, 1), 0.5F, 200);

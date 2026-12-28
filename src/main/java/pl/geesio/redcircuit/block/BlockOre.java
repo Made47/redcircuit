@@ -73,7 +73,7 @@ public class BlockOre extends Block implements ItemBlockMeta.IMetaNames {
         if (meta != AZURITE) return super.getDrops(world, x, y, z, meta, fortune);
         ArrayList<ItemStack> drops = new ArrayList<>();
         int count = 4 + world.rand.nextInt(2) + (fortune > 0 ? world.rand.nextInt(fortune + 1) : 0);
-        drops.add(new ItemStack(ModItems.azurite, count));
+        drops.add(new ItemStack(ModItems.azuriteDust, count));
         return drops;
     }
 
