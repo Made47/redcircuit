@@ -42,7 +42,7 @@ Każda ruda ma też wersję głębinową (deepslate) i generuje się w Overworld
 |---|---|---|---|
 | Cyna | 0 – 80 | kamienny | surowa cyna → sztabka cyny |
 | Srebro | -48 – 32 | żelazny | surowe srebro → sztabka srebra |
-| Azuryt | -64 – 16 | żelazny | 4–5 azurytu (jak redstone) |
+| Azuryt | -64 – 16 | żelazny | 4–5 pyłu azurytu (jak redstone) |
 
 Surowce i rudy przetapia się w piecu lub piecu hutniczym. **Stop energetyczny** robi się tak: sztabka srebra + 4 azuryt, wyłącznie w piecu do stopów.
 Przedmioty mają tagi `c:` (np. `c:ingots/tin`), więc działają w recepturach innych modów.
