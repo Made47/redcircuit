@@ -51,6 +51,7 @@ def line(cv, pts, c, w_u=None):
 
 
 MAT = {  # baza, jasny, ciemny, połysk
+    'azurite': ('2f86e0', '6fb6ff', '1a4fa0', 'd8f0ff'),
     'brass': ('d9b048', 'f2d27a', '9a7424', 'fff0b8'), 'copper': ('d27a44', 'f0a070', '8e4520', 'ffd0b0'),
     'diamond': ('4fd8d0', '9af2ec', '1f9a96', 'e8fffd'), 'gold': ('f0c33c', 'ffe27a', 'b0861a', 'fff6c8'),
     'iron': ('c4c8ce', 'e8ebef', '868b93', 'ffffff'), 'netherite': ('4d4549', '6e6469', '2a2427', '948a8f'),
@@ -467,7 +468,7 @@ def build(n):
         out[f'{m}_gear'] = gear(n, m)
     for m in ('copper', 'diamond', 'gold', 'iron', 'netherite', 'silver', 'stone'):
         out[f'{m}_handsaw'] = handsaw(n, m)
-    for m in ('copper', 'gold', 'iron', 'silver', 'tin'):
+    for m in ('azurite', 'copper', 'gold', 'iron', 'silver', 'tin'):
         out[f'{m}_dust'] = dust(n, m)
     out['sawdust'] = dust(n, 'wood', sparkle=False)
     out['azurite'] = azurite(n)
